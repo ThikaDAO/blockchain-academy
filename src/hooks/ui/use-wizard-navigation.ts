@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useMemo } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import type { WizardStepId, StepCompletion, StepStatus } from "~/components/studio/wizard/types";
+import type { WizardStepId, StepCompletion, StepStatus } from "~/ui/components/studio/wizard/types";
 
 const STEP_ORDER: WizardStepId[] = [
   "credential",

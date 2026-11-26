@@ -3,7 +3,7 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import {
   AndamioBadge,
   AndamioButton,
@@ -20,24 +20,24 @@ import {
   AndamioSectionHeader,
   AndamioSeparator,
   AndamioText,
-} from "~/components/andamio";
-import { ContentDisplay } from "~/components/content-display";
-import { ContentEditor, ContentViewer } from "~/components/editor";
-import { PendingIcon, TokenIcon, TeacherIcon, EditIcon, SuccessIcon, ContributorIcon, CredentialIcon, AlertIcon, OnChainIcon, RefreshIcon, CourseIcon, LockedIcon } from "~/components/icons";
+} from "~/ui/components/andamio";
+import { ContentDisplay } from "~/ui/components/content-display";
+import { ContentEditor, ContentViewer } from "~/ui/components/editor";
+import { PendingIcon, TokenIcon, TeacherIcon, EditIcon, SuccessIcon, ContributorIcon, CredentialIcon, AlertIcon, OnChainIcon, RefreshIcon, CourseIcon, LockedIcon } from "~/ui/components/icons";
 import type { JSONContent } from "@tiptap/core";
 import { computeAssignmentInfoHash } from "@andamio/core/hashing";
-import { formatLovelace } from "~/lib/cardano-utils";
-import { formatCommitmentStatus, formatTaskStatus } from "~/lib/format-status";
-import { TaskCommit, TaskAction, ProjectCredentialClaim } from "~/components/tx";
-import { ConnectWalletPrompt } from "~/components/auth/connect-wallet-prompt";
+import { formatLovelace } from "~/client-server/cardano-utils";
+import { formatCommitmentStatus, formatTaskStatus } from "~/data/format-status";
+import { TaskCommit, TaskAction, ProjectCredentialClaim } from "~/ui/components/tx";
+import { ConnectWalletPrompt } from "~/ui/components/auth/connect-wallet-prompt";
 import { useProjectTask, useProject, useProjectTasks, projectKeys } from "~/hooks/api/project/use-project";
 import { useContributorCommitment, useContributorCommitments, projectContributorKeys } from "~/hooks/api/project/use-project-contributor";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { getTransactionExplorerUrl } from "~/lib/constants";
 import { useStudentCompletionsForPrereqs } from "~/hooks/api/course/use-student-completions-for-prereqs";
-import { checkProjectEligibility } from "~/lib/project-eligibility";
-import { PrerequisiteList } from "~/components/project/prerequisite-list";
+import { checkProjectEligibility } from "~/data/project-eligibility";
+import { PrerequisiteList } from "~/ui/components/project/prerequisite-list";
 
 // ── Pure helpers (no component state dependency) ──────────────────────────
 

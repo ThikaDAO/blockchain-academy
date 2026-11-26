@@ -20,18 +20,18 @@
  */
 
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-// Import directly from gateway.ts to avoid circular dependency with ~/types/generated
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+// Import directly from gateway.ts to avoid circular dependency with ~/data/types/generated
 import type {
   MergedCourseModuleItem,
   MergedCourseModulesResponse,
   RegisterModuleResponse,
-} from "~/types/generated/gateway";
+} from "~/data/types/generated/gateway";
 
 import type { JSONContent } from "@tiptap/core";
 import { courseKeys } from "./use-course";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
-import { isJSONContent } from "~/lib/assignment-status";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
+import { isJSONContent } from "~/data/assignment-status";
 
 // =============================================================================
 // App-Level Types (exported for components)

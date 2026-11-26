@@ -94,7 +94,7 @@ andamio-app-template/
 Wallet connect triggers JWT auth automatically. Use `RequireAuth` to gate pages:
 
 ```typescript
-import { RequireAuth } from "~/components/auth/require-auth";
+import { RequireAuth } from "~/ui/components/auth/require-auth";
 
 <RequireAuth title="Studio" description="Connect to access">
   <StudioContent />
@@ -106,7 +106,7 @@ import { RequireAuth } from "~/components/auth/require-auth";
 Types are generated from the gateway spec — never define API types locally:
 
 ```typescript
-import { type CourseResponse } from "~/types/generated";
+import { type CourseResponse } from "~/data/types/generated";
 
 const { data, isLoading, error } = useAndamioFetch<CourseResponse[]>({
   endpoint: "/course/owner/courses/list",
@@ -132,7 +132,7 @@ Semantic colors only. Never hardcoded Tailwind colors:
 Always import from the centralized icon system:
 
 ```typescript
-import { CredentialIcon, CourseIcon } from "~/components/icons";
+import { CredentialIcon, CourseIcon } from "~/ui/components/icons";
 ```
 
 ### How Transactions Work

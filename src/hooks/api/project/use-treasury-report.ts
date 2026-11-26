@@ -9,8 +9,8 @@ import {
   type TreasuryReportSummary,
   type MonthlyTreasuryEntry,
   type TaskActivityEntry,
-} from "~/lib/treasury-report-utils";
-import { slotToDate } from "~/lib/cardano-utils";
+} from "~/data/treasury-report-utils";
+import { slotToDate } from "~/client-server/cardano-utils";
 
 export interface DateRange {
   start: Date;

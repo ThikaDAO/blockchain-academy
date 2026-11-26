@@ -35,13 +35,13 @@ BUILD → SIGN → SUBMIT → REGISTER → WATCH
 
 ```bash
 # The main TX execution hook
-cat src/hooks/tx/use-transaction.ts
+cat src/client-server/tx/use-transaction.ts
 
 # Real-time SSE tracking (preferred)
-cat src/hooks/tx/use-tx-stream.ts
+cat src/client-server/tx/use-tx-stream.ts
 
 # Polling fallback
-cat src/hooks/tx/use-tx-watcher.ts
+cat src/client-server/tx/use-tx-watcher.ts
 ```
 
 ### 2. See TX types and endpoints
@@ -73,7 +73,7 @@ grep -r "useTxStream" src/
 Real-time updates via Server-Sent Events:
 
 ```typescript
-import { useTxStream } from "~/hooks/tx/use-tx-stream";
+import { useTxStream } from "~/client-server/tx/use-tx-stream";
 
 const { status, isSuccess, isFailed } = useTxStream(txHash);
 
@@ -85,7 +85,7 @@ const { status, isSuccess, isFailed } = useTxStream(txHash);
 Polling every 15 seconds:
 
 ```typescript
-import { useTxWatcher } from "~/hooks/tx/use-tx-watcher";
+import { useTxWatcher } from "~/client-server/tx/use-tx-watcher";
 
 const { status, isSuccess } = useTxWatcher(txHash, {
   onComplete: (status) => {
@@ -139,10 +139,10 @@ The state machine, retry logic, and SSE plumbing are all reusable — you only w
 
 | File | Purpose |
 |------|---------|
-| `~/hooks/tx/use-tx-stream.ts` | SSE-based TX tracking |
-| `~/hooks/tx/use-tx-watcher.ts` | Polling-based TX tracking |
-| `~/hooks/tx/use-transaction.ts` | TX execution hook |
-| `~/config/transaction-schemas.ts` | Zod validation |
+| `~/client-server/tx/use-tx-stream.ts` | SSE-based TX tracking |
+| `~/client-server/tx/use-tx-watcher.ts` | Polling-based TX tracking |
+| `~/client-server/tx/use-transaction.ts` | TX execution hook |
+| `~/client-server/transaction-schemas.ts` | Zod validation |
 | `~/config/transaction-ui.ts` | TX types and endpoints |
 
 ---

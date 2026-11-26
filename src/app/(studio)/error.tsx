@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { AndamioAlert, AndamioAlertDescription, AndamioAlertTitle } from "~/components/andamio/andamio-alert";
-import { AndamioButton } from "~/components/andamio/andamio-button";
-import { AndamioPageHeader } from "~/components/andamio";
-import { AlertIcon, RefreshIcon } from "~/components/icons";
+import { AndamioAlert, AndamioAlertDescription, AndamioAlertTitle } from "~/ui/components/andamio/andamio-alert";
+import { AndamioButton } from "~/ui/components/andamio/andamio-button";
+import { AndamioPageHeader } from "~/ui/components/andamio";
+import { AlertIcon, RefreshIcon } from "~/ui/components/icons";
 
 /**
  * Error boundary for the (studio) route group

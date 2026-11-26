@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { AlertIcon, RefreshIcon } from "~/components/icons";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioHeading } from "~/components/andamio/andamio-heading";
-import { AndamioButton } from "~/components/andamio/andamio-button";
+import { AlertIcon, RefreshIcon } from "~/ui/components/icons";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioHeading } from "~/ui/components/andamio/andamio-heading";
+import { AndamioButton } from "~/ui/components/andamio/andamio-button";
 
 /**
  * Route-level error boundary

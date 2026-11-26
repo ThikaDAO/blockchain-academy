@@ -2,7 +2,7 @@
 
 ## Overview
 
-All icons in the Andamio T3 App Template must be imported from the centralized icon system at `~/components/icons`. Direct imports from `lucide-react` are prohibited in application code.
+All icons in the Andamio T3 App Template must be imported from the centralized icon system at `~/ui/components/icons`. Direct imports from `lucide-react` are prohibited in application code.
 
 ## Rules
 
@@ -15,7 +15,7 @@ All icons in the Andamio T3 App Template must be imported from the centralized i
 import { Award, Target, BookOpen } from "lucide-react";
 
 // ✅ CORRECT - Import from centralized icons
-import { CredentialIcon, SLTIcon, CourseIcon } from "~/components/icons";
+import { CredentialIcon, SLTIcon, CourseIcon } from "~/ui/components/icons";
 ```
 
 ### Rule 2: Use Semantic Icon Names
@@ -171,7 +171,7 @@ The following locations MAY import directly from lucide-react:
 
 When you need a new icon:
 
-1. **Check if a semantic icon already exists** in `~/components/icons`
+1. **Check if a semantic icon already exists** in `~/ui/components/icons`
 2. **If not, add it to the appropriate category file**:
    - `entity-icons.ts` - Domain entities
    - `status-icons.ts` - State indicators

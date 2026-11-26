@@ -4,15 +4,15 @@ import React, { Suspense, useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { useProjects } from "~/hooks/api";
 import { useStudentCompletionsForPrereqs } from "~/hooks/api/course/use-student-completions-for-prereqs";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { AndamioAlert, AndamioAlertDescription, AndamioAlertTitle } from "~/components/andamio/andamio-alert";
-import { AndamioBadge } from "~/components/andamio/andamio-badge";
-import { AndamioInput } from "~/components/andamio/andamio-input";
-import { AndamioPageHeader, AndamioPageLoading, AndamioEmptyState, AndamioText } from "~/components/andamio";
-import { AlertIcon, ProjectIcon, CredentialIcon, SearchIcon, SuccessIcon } from "~/components/icons";
-import { checkProjectEligibility, type EligibilityResult } from "~/lib/project-eligibility";
-import { ProjectCard } from "~/components/projects/project-card";
-import { Button } from "~/components/ui/button";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { AndamioAlert, AndamioAlertDescription, AndamioAlertTitle } from "~/ui/components/andamio/andamio-alert";
+import { AndamioBadge } from "~/ui/components/andamio/andamio-badge";
+import { AndamioInput } from "~/ui/components/andamio/andamio-input";
+import { AndamioPageHeader, AndamioPageLoading, AndamioEmptyState, AndamioText } from "~/ui/components/andamio";
+import { AlertIcon, ProjectIcon, CredentialIcon, SearchIcon, SuccessIcon } from "~/ui/components/icons";
+import { checkProjectEligibility, type EligibilityResult } from "~/data/project-eligibility";
+import { ProjectCard } from "~/ui/components/projects/project-card";
+import { Button } from "~/ui/components/ui/button";
 
 type EligibilityFilter = "all" | "qualified" | "in-progress" | "open";
 

@@ -2,25 +2,25 @@
 
 import React, { useMemo } from "react";
 import { useCourseParams } from "~/hooks/use-course-params";
-import { ContentViewer } from "~/components/editor";
-import { AndamioBadge } from "~/components/andamio/andamio-badge";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioCard, AndamioCardContent, AndamioCardDescription, AndamioCardHeader, AndamioCardTitle } from "~/components/andamio/andamio-card";
-import { AndamioSeparator } from "~/components/andamio/andamio-separator";
-import { AndamioAlert, AndamioAlertDescription } from "~/components/andamio/andamio-alert";
+import { ContentViewer } from "~/ui/components/editor";
+import { AndamioBadge } from "~/ui/components/andamio/andamio-badge";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioCard, AndamioCardContent, AndamioCardDescription, AndamioCardHeader, AndamioCardTitle } from "~/ui/components/andamio/andamio-card";
+import { AndamioSeparator } from "~/ui/components/andamio/andamio-separator";
+import { AndamioAlert, AndamioAlertDescription } from "~/ui/components/andamio/andamio-alert";
 import {
   AndamioPageHeader,
   AndamioPageLoading,
   AndamioNotFoundCard,
-} from "~/components/andamio";
-import { AssignmentCommitment } from "~/components/learner/assignment-commitment";
-import { CourseBreadcrumb } from "~/components/courses/course-breadcrumb";
+} from "~/ui/components/andamio";
+import { AssignmentCommitment } from "~/ui/components/learner/assignment-commitment";
+import { CourseBreadcrumb } from "~/ui/components/courses/course-breadcrumb";
 import { useCourse, useCourseModule, useSLTs, useAssignment, type SLT } from "~/hooks/api";
 import { useStudentAssignmentCommitments, getModuleCommitmentStatus } from "~/hooks/api/course/use-student-assignment-commitments";
-import { CommitmentStatusBadge } from "~/components/courses/commitment-status-badge";
+import { CommitmentStatusBadge } from "~/ui/components/courses/commitment-status-badge";
 import { computeSltHash } from "@andamio/core/hashing";
-import { AlertIcon, SuccessIcon } from "~/components/icons";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { AlertIcon, SuccessIcon } from "~/ui/components/icons";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 
 /**
  * Learner-facing assignment view page

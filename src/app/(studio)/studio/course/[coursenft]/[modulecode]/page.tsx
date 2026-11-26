@@ -4,51 +4,51 @@ import React, { useEffect, useCallback, useMemo, useRef } from "react";
 import { useParams } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
-import { useStudioHeader } from "~/components/layout/studio-header";
+import { useStudioHeader } from "~/ui/components/layout/studio-header";
 import { useModuleWizardData } from "~/hooks/api/course/use-module-wizard-data";
 import { useModuleDraft } from "~/hooks/use-module-draft";
 import { useWizardNavigation } from "~/hooks/ui/use-wizard-navigation";
-import { useWizardUIStore } from "~/stores/wizard-ui-store";
-import { RequireCourseAccess } from "~/components/auth/require-course-access";
+import { useWizardUIStore } from "~/data/wizard-ui-store";
+import { RequireCourseAccess } from "~/ui/components/auth/require-course-access";
 import {
   StudioOutlinePanel,
   MODULE_WIZARD_STEPS,
   type OutlineStep,
-} from "~/components/studio/studio-outline-panel";
-import { StudioEditorPane } from "~/components/studio/studio-editor-pane";
+} from "~/ui/components/studio/studio-outline-panel";
+import { StudioEditorPane } from "~/ui/components/studio/studio-editor-pane";
 import {
   ResizablePanelGroup,
   ResizablePanel,
   ResizableHandle,
-} from "~/components/andamio/andamio-resizable";
+} from "~/ui/components/andamio/andamio-resizable";
 import {
   AndamioButton,
   AndamioAlert,
   AndamioAlertDescription,
   AndamioScrollArea,
   AndamioStudioLoading,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import {
   AlertIcon,
   SaveIcon,
   LoadingIcon,
-} from "~/components/icons";
+} from "~/ui/components/icons";
 import type { Course, CourseModule } from "~/hooks/api";
 
 // Import wizard step components
-import { StepCredential } from "~/components/studio/wizard/steps/step-credential";
-import { StepSLTs } from "~/components/studio/wizard/steps/step-slts";
-import { StepAssignment } from "~/components/studio/wizard/steps/step-assignment";
-import { StepLessons } from "~/components/studio/wizard/steps/step-lessons";
-import { StepIntroduction } from "~/components/studio/wizard/steps/step-introduction";
-import { StepReview } from "~/components/studio/wizard/steps/step-review";
-import { WIZARD_STEPS } from "~/components/studio/wizard/wizard-stepper";
-import { WizardSaveBar } from "~/components/studio/wizard/wizard-save-bar";
+import { StepCredential } from "~/ui/components/studio/wizard/steps/step-credential";
+import { StepSLTs } from "~/ui/components/studio/wizard/steps/step-slts";
+import { StepAssignment } from "~/ui/components/studio/wizard/steps/step-assignment";
+import { StepLessons } from "~/ui/components/studio/wizard/steps/step-lessons";
+import { StepIntroduction } from "~/ui/components/studio/wizard/steps/step-introduction";
+import { StepReview } from "~/ui/components/studio/wizard/steps/step-review";
+import { WIZARD_STEPS } from "~/ui/components/studio/wizard/wizard-stepper";
+import { WizardSaveBar } from "~/ui/components/studio/wizard/wizard-save-bar";
 import {
   WizardContext,
   type WizardStepId,
   type WizardContextValue,
-} from "~/components/studio/wizard/types";
+} from "~/ui/components/studio/wizard/types";
 import { useState } from "react";
 
 /**

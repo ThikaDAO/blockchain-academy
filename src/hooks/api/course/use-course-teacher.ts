@@ -20,8 +20,8 @@
 
 import { useCallback } from "react";
 import { useQuery, useQueries, useQueryClient } from "@tanstack/react-query";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
 
 // =============================================================================
 // Query Keys

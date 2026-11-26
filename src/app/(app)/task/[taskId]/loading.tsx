@@ -1,4 +1,4 @@
-import { AndamioPageLoading } from "~/components/andamio";
+import { AndamioPageLoading } from "~/ui/components/andamio";
 
 /**
  * Loading state for the Task Detail page.

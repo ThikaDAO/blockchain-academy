@@ -9,7 +9,7 @@
  */
 
 // UI Stores (global singletons)
-export { useWizardUIStore } from "./wizard-ui-store";
+export { useWizardUIStore } from "../data/wizard-ui-store";
 
 // Transaction Watcher Store (vanilla Zustand — module-level singleton)
 export {
@@ -17,7 +17,7 @@ export {
   type TxToastConfig,
   type WatchedTransaction,
   type TxWatcherStore,
-} from "./tx-watcher-store";
+} from "~/client-server/tx-watcher-store";
 
 // Data Stores (scoped per entity)
 export {
@@ -54,4 +54,4 @@ export {
   type IntroDraft,
   type LessonDraft,
   type SaveModuleDraftResult,
-} from "./module-draft-store";
+} from "~/data/module-draft-store";

@@ -8,7 +8,7 @@
  */
 
 import { useMutation } from "@tanstack/react-query";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { parseApiErrorMessage } from "~/lib/api-error-messages";
 
 /**

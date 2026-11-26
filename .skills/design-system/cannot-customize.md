@@ -63,7 +63,7 @@ className="text-muted-foreground"
 <AndamioBadge className="uppercase tracking-wide">
 
 // ✅ REQUIRED - Extract to new component
-// In ~/components/andamio/andamio-custom-badge.tsx
+// In ~/ui/components/andamio/andamio-custom-badge.tsx
 export function AndamioCustomBadge({ children }) {
   return (
     <AndamioBadge className="uppercase tracking-wide">
@@ -81,14 +81,14 @@ export function AndamioCustomBadge({ children }) {
 
 ```tsx
 // ❌ FORBIDDEN
-import { Button } from "~/components/ui/button";
-import { Card } from "~/components/ui/card";
-import { Badge } from "~/components/ui/badge";
+import { Button } from "~/ui/components/ui/button";
+import { Card } from "~/ui/components/ui/card";
+import { Badge } from "~/ui/components/ui/badge";
 
 // ✅ REQUIRED
-import { AndamioButton } from "~/components/andamio";
-import { AndamioCard } from "~/components/andamio";
-import { AndamioBadge } from "~/components/andamio";
+import { AndamioButton } from "~/ui/components/andamio";
+import { AndamioCard } from "~/ui/components/andamio";
+import { AndamioBadge } from "~/ui/components/andamio";
 ```
 
 ---
@@ -162,7 +162,7 @@ import styles from './Component.module.css';
 )}
 
 // ✅ REQUIRED
-import { AndamioPageLoading } from "~/components/andamio";
+import { AndamioPageLoading } from "~/ui/components/andamio";
 {isLoading && <AndamioPageLoading />}
 
 // ❌ FORBIDDEN - Inline empty state
@@ -173,7 +173,7 @@ import { AndamioPageLoading } from "~/components/andamio";
 )}
 
 // ✅ REQUIRED
-import { AndamioEmptyState } from "~/components/andamio";
+import { AndamioEmptyState } from "~/ui/components/andamio";
 {items.length === 0 && (
   <AndamioEmptyState
     icon={<FileText />}
@@ -318,7 +318,7 @@ Before submitting code, verify:
 
 - [ ] No hardcoded colors (text-green-600, bg-blue-500, etc.)
 - [ ] No custom className on Andamio components
-- [ ] No imports from `~/components/ui/` (use `~/components/andamio/`)
+- [ ] No imports from `~/ui/components/ui/` (use `~/ui/components/andamio/`)
 - [ ] No arbitrary spacing values ([13px], [7px], etc.)
 - [ ] No inline styles (except dynamic values)
 - [ ] No one-off loading/empty states

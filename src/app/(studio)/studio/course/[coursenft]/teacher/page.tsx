@@ -2,28 +2,28 @@
 
 import React, { useMemo, useState, useCallback, useRef, useEffect } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { AndamioBadge } from "~/components/andamio/andamio-badge";
-import { AndamioButton } from "~/components/andamio/andamio-button";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { AndamioBadge } from "~/ui/components/andamio/andamio-badge";
+import { AndamioButton } from "~/ui/components/andamio/andamio-button";
 import {
   AndamioPageLoading,
   AndamioErrorAlert,
   AndamioSearchInput,
   AndamioScrollArea,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import {
   AndamioSelect,
   AndamioSelectContent,
   AndamioSelectItem,
   AndamioSelectTrigger,
   AndamioSelectValue,
-} from "~/components/andamio/andamio-select";
+} from "~/ui/components/andamio/andamio-select";
 import {
   AndamioResizablePanelGroup,
   AndamioResizablePanel,
   AndamioResizableHandle,
-} from "~/components/andamio/andamio-resizable";
-import { AndamioLabel } from "~/components/andamio/andamio-label";
+} from "~/ui/components/andamio/andamio-resizable";
+import { AndamioLabel } from "~/ui/components/andamio/andamio-label";
 import {
   TeacherIcon,
   SuccessIcon,
@@ -33,19 +33,19 @@ import {
   ExpandIcon,
   CollapseIcon,
   NextIcon,
-} from "~/components/icons";
-import { ContentDisplay } from "~/components/content-display";
+} from "~/ui/components/icons";
+import { ContentDisplay } from "~/ui/components/content-display";
 import {
   useCourse,
   useTeacherAssignmentCommitments,
   useInvalidateTeacherCourses,
   type TeacherAssignmentCommitment,
 } from "~/hooks/api";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioHeading } from "~/components/andamio/andamio-heading";
-import { useTransaction } from "~/hooks/tx/use-transaction";
-import { useTxStream } from "~/hooks/tx/use-tx-stream";
-import { TransactionButton } from "~/components/tx/transaction-button";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioHeading } from "~/ui/components/andamio/andamio-heading";
+import { useTransaction } from "~/client-server/tx/use-transaction";
+import { useTxStream } from "~/client-server/tx/use-tx-stream";
+import { TransactionButton } from "~/ui/components/tx/transaction-button";
 import { toast } from "sonner";
 
 /** Maximum number of assessments allowed in a single batch transaction */

@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { ConnectWalletGate } from "~/ui/components/auth/connect-wallet-gate";
 import {
   AndamioBadge,
   AndamioButton,
@@ -13,11 +13,11 @@ import {
   AndamioBackButton,
   AndamioErrorAlert,
   AndamioScrollArea,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import { toast } from "sonner";
 import { useProject } from "~/hooks/api/project/use-project";
 import { useCreateTask } from "~/hooks/api/project/use-project-manager";
-import { TaskForm, type TaskFormValues } from "~/components/studio";
+import { TaskForm, type TaskFormValues } from "~/ui/components/studio";
 
 export default function NewTaskPage() {
   const params = useParams();

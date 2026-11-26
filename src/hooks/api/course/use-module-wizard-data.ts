@@ -8,7 +8,7 @@ import {
   type SLT,
   type Lesson,
 } from "./use-course-module";
-import type { WizardData, StepCompletion } from "~/components/studio/wizard/types";
+import type { WizardData, StepCompletion } from "~/ui/components/studio/wizard/types";
 
 interface UseModuleWizardDataProps {
   courseId: string;

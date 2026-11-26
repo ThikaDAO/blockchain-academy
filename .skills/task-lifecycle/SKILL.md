@@ -90,7 +90,7 @@ If your app has its own task or contribution flow:
 |------|---------|
 | `src/hooks/api/project/use-project-contributor.ts` | Contributor transactions |
 | `src/hooks/api/project/use-project-manager.ts` | Manager transactions |
-| `src/hooks/tx/use-tx-stream.ts` | SSE-based TX tracking |
+| `src/client-server/tx/use-tx-stream.ts` | SSE-based TX tracking |
 | `src/stores/tx-watcher-store.ts` | Global TX state management |
 | `src/types/transaction.ts` | Transaction state types |
 

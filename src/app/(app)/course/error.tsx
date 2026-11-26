@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { AlertIcon, RefreshIcon, CourseIcon } from "~/components/icons";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioHeading } from "~/components/andamio/andamio-heading";
-import { AndamioButton } from "~/components/andamio/andamio-button";
+import { AlertIcon, RefreshIcon, CourseIcon } from "~/ui/components/icons";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioHeading } from "~/ui/components/andamio/andamio-heading";
+import { AndamioButton } from "~/ui/components/andamio/andamio-button";
 
 /**
  * Course route error boundary

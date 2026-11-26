@@ -25,7 +25,7 @@ Quick reference for Andamio components. For full usage docs, see `extracted-comp
 | `StudioModuleCard` | Module card in studio |
 | `CourseModuleCard` | Module display card |
 
-> **Note**: `StudioHubCard`, `StudioCourseCard`, and `StudioModuleCard` are in `~/components/studio/`, not `~/components/andamio/`.
+> **Note**: `StudioHubCard`, `StudioCourseCard`, and `StudioModuleCard` are in `~/ui/components/studio/`, not `~/ui/components/andamio/`.
 | `AccountDetailsCard` | User account info |
 | `AndamioCardIconHeader` | Card header with icon |
 

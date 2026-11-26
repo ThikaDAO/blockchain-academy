@@ -53,7 +53,7 @@ Used in Master-Detail and Wizard layouts for clickable navigation items.
 Reusable status indicator with semantic colors.
 
 ```tsx
-import { AndamioStatusIcon, getCourseStatus, getModuleStatus } from "~/components/andamio";
+import { AndamioStatusIcon, getCourseStatus, getModuleStatus } from "~/ui/components/andamio";
 
 // Course status
 <AndamioStatusIcon preset={getCourseStatus(course.status)} />
@@ -116,7 +116,7 @@ Empty state shown before selection in Master-Detail layouts.
 For lists/sections with no content.
 
 ```tsx
-import { AndamioEmptyState } from "~/components/andamio";
+import { AndamioEmptyState } from "~/ui/components/andamio";
 
 <AndamioEmptyState
   icon={<FileText className="h-8 w-8" />}
@@ -137,14 +137,14 @@ import { AndamioEmptyState } from "~/components/andamio";
 
 Unified loading skeleton system with context-appropriate variants.
 
-**Source**: `~/components/andamio/andamio-loading.tsx`
+**Source**: `~/ui/components/andamio/andamio-loading.tsx`
 
 ### Page Loading
 
 For full-page loading states in standard `(app)` routes:
 
 ```tsx
-import { AndamioPageLoading } from "~/components/andamio";
+import { AndamioPageLoading } from "~/ui/components/andamio";
 
 // List pages (courses, modules, etc.)
 if (isLoading) return <AndamioPageLoading variant="list" itemCount={5} />;
@@ -167,7 +167,7 @@ if (isLoading) return <AndamioPageLoading variant="cards" itemCount={6} />;
 For studio/workspace layouts with split-pane structure:
 
 ```tsx
-import { AndamioStudioLoading } from "~/components/andamio";
+import { AndamioStudioLoading } from "~/ui/components/andamio";
 
 // Split-pane layout (list + preview)
 if (isLoading) return <AndamioStudioLoading variant="split-pane" />;
@@ -184,7 +184,7 @@ if (isLoading) return <AndamioStudioLoading variant="editor" />;
 For loading states inside cards:
 
 ```tsx
-import { AndamioCardLoading } from "~/components/andamio";
+import { AndamioCardLoading } from "~/ui/components/andamio";
 
 // Shows card structure with skeleton content
 if (isLoading) return <AndamioCardLoading title="Your Progress" lines={4} />;
@@ -195,7 +195,7 @@ if (isLoading) return <AndamioCardLoading title="Your Progress" lines={4} />;
 For list item skeletons:
 
 ```tsx
-import { AndamioListLoading } from "~/components/andamio";
+import { AndamioListLoading } from "~/ui/components/andamio";
 
 // Shows skeleton list items
 if (isLoading) return <AndamioListLoading count={5} showIcon showBadge />;
@@ -206,7 +206,7 @@ if (isLoading) return <AndamioListLoading count={5} showIcon showBadge />;
 For section-level loading within a page:
 
 ```tsx
-import { AndamioSectionLoading } from "~/components/andamio";
+import { AndamioSectionLoading } from "~/ui/components/andamio";
 
 // Shows section with skeleton items
 if (isLoading) return <AndamioSectionLoading title="Recent Activity" itemCount={3} />;
@@ -217,7 +217,7 @@ if (isLoading) return <AndamioSectionLoading title="Recent Activity" itemCount={
 Minimal spinner for small areas:
 
 ```tsx
-import { AndamioInlineLoading } from "~/components/andamio";
+import { AndamioInlineLoading } from "~/ui/components/andamio";
 
 // Small spinner
 {isLoading && <AndamioInlineLoading size="sm" />}
@@ -242,11 +242,11 @@ import { AndamioInlineLoading } from "~/components/andamio";
 
 ```tsx
 // ❌ Old (deprecated)
-import { LoadingState } from "~/components/andamio";
+import { LoadingState } from "~/ui/components/andamio";
 <LoadingState variant="list" rows={5} />
 
 // ✅ New
-import { AndamioPageLoading } from "~/components/andamio";
+import { AndamioPageLoading } from "~/ui/components/andamio";
 <AndamioPageLoading variant="list" itemCount={5} />
 ```
 
@@ -257,7 +257,7 @@ import { AndamioPageLoading } from "~/components/andamio";
 Consistent page titles with optional actions.
 
 ```tsx
-import { AndamioPageHeader } from "~/components/andamio";
+import { AndamioPageHeader } from "~/ui/components/andamio";
 
 <AndamioPageHeader
   title="Page Title"
@@ -278,7 +278,7 @@ import { AndamioPageHeader } from "~/components/andamio";
 For sections within a page.
 
 ```tsx
-import { AndamioSectionHeader } from "~/components/andamio";
+import { AndamioSectionHeader } from "~/ui/components/andamio";
 
 <AndamioSectionHeader
   title="Section Title"
@@ -298,8 +298,8 @@ import { AndamioSectionHeader } from "~/components/andamio";
 Metric display for dashboards.
 
 ```tsx
-import { AndamioStatCard } from "~/components/andamio";
-import { CourseIcon, CredentialIcon } from "~/components/icons";
+import { AndamioStatCard } from "~/ui/components/andamio";
+import { CourseIcon, CredentialIcon } from "~/ui/components/icons";
 
 // Basic stat
 <AndamioStatCard
@@ -364,7 +364,7 @@ For wizard/multi-step panels.
 For nested routes.
 
 ```tsx
-import { CourseBreadcrumb } from "~/components/courses/course-breadcrumb";
+import { CourseBreadcrumb } from "~/ui/components/courses/course-breadcrumb";
 
 <CourseBreadcrumb
   course={course}
@@ -421,7 +421,7 @@ Clickable card for navigation.
 - Add headers inside panels that duplicate StudioHeader
 
 **DO**:
-- Use established components from `~/components/andamio`
+- Use established components from `~/ui/components/andamio`
 - Match loading skeleton to the actual content being loaded
 - Use `AndamioStudioLoading` for studio layouts, `AndamioPageLoading` for standard pages
 - Follow the patterns exactly as documented

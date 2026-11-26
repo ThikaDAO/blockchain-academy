@@ -10,7 +10,7 @@ import {
   normalizeAssignmentStatus,
   type AssignmentStatus,
   type CommitmentNetworkStatus,
-} from "~/lib/assignment-status";
+} from "~/data/assignment-status";
 
 /**
  * App-level student commitment summary with camelCase fields.

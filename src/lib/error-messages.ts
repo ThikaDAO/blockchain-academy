@@ -13,26 +13,26 @@
  * // { message: "Friendly message", code: "ERROR_CODE", retryable: true, domain: "auth" }
  * ```
  *
- * @see ~/lib/tx-error-messages.ts - Transaction domain
- * @see ~/lib/auth-error-messages.ts - Auth domain
+ * @see ~/client-server/tx-error-messages.ts - Transaction domain
+ * @see ~/client-server/auth-error-messages.ts - Auth domain
  * @see ~/lib/api-error-messages.ts - API/Gateway domain
  */
 
-import type { ParsedError } from "~/types/errors";
-import { parseTxErrorMessage, isTxError } from "~/lib/tx-error-messages";
-import { parseAuthErrorMessage, isAuthError } from "~/lib/auth-error-messages";
+import type { ParsedError } from "~/data/types/errors";
+import { parseTxErrorMessage, isTxError } from "~/client-server/tx-error-messages";
+import { parseAuthErrorMessage, isAuthError } from "~/client-server/auth-error-messages";
 import { parseApiErrorMessage, isGatewayError } from "~/lib/api-error-messages";
-import { GatewayError } from "~/lib/gateway";
+import { GatewayError } from "~/client-server/gateway";
 import { ApiValidationError, isApiValidationError } from "~/lib/api-validation";
 
 // Re-export domain-specific parsers for direct use
-export { parseTxErrorMessage, isTxError } from "~/lib/tx-error-messages";
-export { parseAuthErrorMessage, isAuthError } from "~/lib/auth-error-messages";
+export { parseTxErrorMessage, isTxError } from "~/client-server/tx-error-messages";
+export { parseAuthErrorMessage, isAuthError } from "~/client-server/auth-error-messages";
 export { parseApiErrorMessage, isGatewayError } from "~/lib/api-error-messages";
 export { ApiValidationError, isApiValidationError } from "~/lib/api-validation";
 
 // Re-export types
-export type { ParsedError, ErrorDomain, ErrorInput, ErrorMapEntry } from "~/types/errors";
+export type { ParsedError, ErrorDomain, ErrorInput, ErrorMapEntry } from "~/data/types/errors";
 
 /**
  * Unified error parser that auto-detects domain

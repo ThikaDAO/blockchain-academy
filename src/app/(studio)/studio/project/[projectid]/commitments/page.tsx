@@ -2,14 +2,14 @@
 
 import React, { useState, useMemo, useCallback, useEffect } from "react";
 import { useParams } from "next/navigation";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { useManagerCommitments, useProject, type ManagerCommitment } from "~/hooks/api";
 import { useInvalidateManagerProjects } from "~/hooks/api/project/use-project-manager";
-import { useTransaction } from "~/hooks/tx/use-transaction";
-import { useTxStream } from "~/hooks/tx/use-tx-stream";
-import { TransactionButton } from "~/components/tx/transaction-button";
-import { ContentDisplay } from "~/components/content-display";
-import { formatCommitmentStatus } from "~/lib/format-status";
+import { useTransaction } from "~/client-server/tx/use-transaction";
+import { useTxStream } from "~/client-server/tx/use-tx-stream";
+import { TransactionButton } from "~/ui/components/tx/transaction-button";
+import { ContentDisplay } from "~/ui/components/content-display";
+import { formatCommitmentStatus } from "~/data/format-status";
 import {
   AndamioBadge,
   AndamioButton,
@@ -24,12 +24,12 @@ import {
   AndamioTooltipContent,
   AndamioTooltipProvider,
   AndamioTooltipTrigger,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import {
   AndamioResizablePanelGroup,
   AndamioResizablePanel,
   AndamioResizableHandle,
-} from "~/components/andamio/andamio-resizable";
+} from "~/ui/components/andamio/andamio-resizable";
 import {
   ManagerIcon,
   SuccessIcon,
@@ -39,8 +39,8 @@ import {
   LoadingIcon,
   AlertIcon,
   NextIcon,
-} from "~/components/icons";
-import { AndamioHeading } from "~/components/andamio/andamio-heading";
+} from "~/ui/components/icons";
+import { AndamioHeading } from "~/ui/components/andamio/andamio-heading";
 
 // =============================================================================
 // Types

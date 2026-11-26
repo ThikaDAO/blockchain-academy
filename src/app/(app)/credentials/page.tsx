@@ -2,30 +2,30 @@
 
 import React, { useMemo } from "react";
 import Link from "next/link";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { useStudentCourses } from "~/hooks/api";
-import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
+import { ConnectWalletGate } from "~/ui/components/auth/connect-wallet-gate";
 import {
   AndamioPageHeader,
   AndamioPageLoading,
   AndamioEmptyState,
   AndamioButton,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import {
   AndamioCard,
   AndamioCardContent,
   AndamioCardHeader,
-} from "~/components/andamio/andamio-card";
-import { AndamioBadge } from "~/components/andamio/andamio-badge";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioCardIconHeader } from "~/components/andamio/andamio-card-icon-header";
+} from "~/ui/components/andamio/andamio-card";
+import { AndamioBadge } from "~/ui/components/andamio/andamio-badge";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioCardIconHeader } from "~/ui/components/andamio/andamio-card-icon-header";
 import {
   CredentialIcon,
   CourseIcon,
   OnChainIcon,
   ExternalLinkIcon,
   ContributorIcon,
-} from "~/components/icons";
+} from "~/ui/components/icons";
 
 /**
  * Credentials Page

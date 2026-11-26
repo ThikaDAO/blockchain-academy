@@ -8,7 +8,7 @@
  * - MARKETING: What we say (headlines, descriptions, CTAs)
  */
 
-import { BRANDING } from "./branding";
+import { BRANDING } from "~/config/branding";
 
 export const MARKETING = {
   /**

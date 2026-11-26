@@ -2,21 +2,21 @@
 
 import React from "react";
 import { useCourseParams } from "~/hooks/use-course-params";
-import { AndamioBadge } from "~/components/andamio/andamio-badge";
-import { AndamioCard, AndamioCardContent, AndamioCardDescription, AndamioCardHeader, AndamioCardTitle } from "~/components/andamio/andamio-card";
+import { AndamioBadge } from "~/ui/components/andamio/andamio-badge";
+import { AndamioCard, AndamioCardContent, AndamioCardDescription, AndamioCardHeader, AndamioCardTitle } from "~/ui/components/andamio/andamio-card";
 import {
   AndamioPageLoading,
   AndamioNotFoundCard,
   AndamioEmptyState,
-} from "~/components/andamio";
-import { CourseIcon } from "~/components/icons";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioHeading } from "~/components/andamio/andamio-heading";
-import { ContentViewer } from "~/components/editor";
-import { CourseBreadcrumb } from "~/components/courses/course-breadcrumb";
-import { LessonMediaSection } from "~/components/courses/lesson-media-section";
+} from "~/ui/components/andamio";
+import { CourseIcon } from "~/ui/components/icons";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioHeading } from "~/ui/components/andamio/andamio-heading";
+import { ContentViewer } from "~/ui/components/editor";
+import { CourseBreadcrumb } from "~/ui/components/courses/course-breadcrumb";
+import { LessonMediaSection } from "~/ui/components/courses/lesson-media-section";
 import { useCourse, useCourseModule, useLesson, useSLTs } from "~/hooks/api";
-import { LessonNavigation, type LessonNavItem } from "~/components/courses/lesson-navigation";
+import { LessonNavigation, type LessonNavItem } from "~/ui/components/courses/lesson-navigation";
 
 /**
  * Public page displaying lesson content

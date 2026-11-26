@@ -4,10 +4,10 @@ import React, { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter, useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { useStudioHeader } from "~/components/layout/studio-header";
-import { RequireCourseAccess } from "~/components/auth/require-course-access";
-import { StudioFormSection } from "~/components/studio/studio-editor-pane";
-import { StudioModuleCard } from "~/components/studio/studio-module-card";
+import { useStudioHeader } from "~/ui/components/layout/studio-header";
+import { RequireCourseAccess } from "~/ui/components/auth/require-course-access";
+import { StudioFormSection } from "~/ui/components/studio/studio-editor-pane";
+import { StudioModuleCard } from "~/ui/components/studio/studio-module-card";
 import {
   AndamioButton,
   AndamioBadge,
@@ -20,7 +20,7 @@ import {
   AndamioScrollArea,
   AndamioStudioLoading,
   AndamioSaveButton,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import {
   AlertIcon,
   AddIcon,
@@ -44,25 +44,25 @@ import {
   OwnerIcon,
   NeutralIcon,
   LearnerIcon,
-} from "~/components/icons";
-import { AndamioTabs, AndamioTabsList, AndamioTabsTrigger, AndamioTabsContent } from "~/components/andamio/andamio-tabs";
-import { AndamioConfirmDialog } from "~/components/andamio/andamio-confirm-dialog";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioHeading } from "~/components/andamio/andamio-heading";
-import { CopyId } from "~/components/andamio/copy-id";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+} from "~/ui/components/icons";
+import { AndamioTabs, AndamioTabsList, AndamioTabsTrigger, AndamioTabsContent } from "~/ui/components/andamio/andamio-tabs";
+import { AndamioConfirmDialog } from "~/ui/components/andamio/andamio-confirm-dialog";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioHeading } from "~/ui/components/andamio/andamio-heading";
+import { CopyId } from "~/ui/components/andamio/copy-id";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { useCourse } from "~/hooks/api/course/use-course";
 import { useUpdateCourse, useDeleteCourse } from "~/hooks/api/course/use-course-owner";
 import { useTeacherCourseModules, useDeleteCourseModule, useRegisterCourseModule } from "~/hooks/api/course/use-course-module";
 import { useTeacherCourses, useTeacherAssignmentCommitments } from "~/hooks/api/course/use-course-teacher";
-import { TeachersUpdate } from "~/components/tx/teachers-update";
-import { MintModuleTokens } from "~/components/tx/mint-module-tokens";
-import { BurnModuleTokens, type ModuleToBurn } from "~/components/tx/burn-module-tokens";
-import { AndamioCheckbox } from "~/components/andamio/andamio-checkbox";
+import { TeachersUpdate } from "~/ui/components/tx/teachers-update";
+import { MintModuleTokens } from "~/ui/components/tx/mint-module-tokens";
+import { BurnModuleTokens, type ModuleToBurn } from "~/ui/components/tx/burn-module-tokens";
+import { AndamioCheckbox } from "~/ui/components/andamio/andamio-checkbox";
 import { cn } from "~/lib/utils";
 import { RESOLVED_COMMITMENT_STATUSES } from "~/config/ui-constants";
 import { toast } from "sonner";
-import { RegisterCourse } from "~/components/studio/register-course";
+import { RegisterCourse } from "~/ui/components/studio/register-course";
 // Note: computeSltHashDefinite removed - no longer needed with hook-based data
 
 // =============================================================================

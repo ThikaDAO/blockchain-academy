@@ -25,9 +25,9 @@ import {
   AndamioText,
   AndamioDashboardStat,
   AndamioScrollArea,
-} from "~/components/andamio";
-import { ContributorIcon, AssignmentIcon, SuccessIcon } from "~/components/icons";
-import { RequireProjectAccess } from "~/components/auth/require-project-access";
+} from "~/ui/components/andamio";
+import { ContributorIcon, AssignmentIcon, SuccessIcon } from "~/ui/components/icons";
+import { RequireProjectAccess } from "~/ui/components/auth/require-project-access";
 
 /**
  * Manage Contributors Page

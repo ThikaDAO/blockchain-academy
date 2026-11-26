@@ -21,7 +21,7 @@
 
 import { useCallback, useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-// Import directly from gateway.ts to avoid circular dependency with ~/types/generated/index.ts
+// Import directly from gateway.ts to avoid circular dependency with ~/data/types/generated/index.ts
 import type {
   MergedProjectDetailResponse,
   MergedProjectsResponse,
@@ -36,9 +36,9 @@ import type {
   ProjectTreasuryFundingOnChain,
   ProjectCredentialClaimOnChain,
   ProjectPrerequisite as ApiProjectPrerequisite,
-} from "~/types/generated/gateway";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
-import { getPreAssignedAlias } from "~/lib/task-metadata";
+} from "~/data/types/generated/gateway";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
+import { getPreAssignedAlias } from "~/data/task-metadata";
 
 // =============================================================================
 // App-Level Types (exported for components)

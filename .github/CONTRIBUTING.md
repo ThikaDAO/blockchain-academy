@@ -108,8 +108,8 @@ Examples:
 ### Styling
 
 - **Use semantic colors only** - Never hardcoded Tailwind colors
-- Use shadcn/ui components from `~/components/ui/`
-- Use Andamio wrappers from `~/components/andamio/` for enhanced features
+- Use shadcn/ui components from `~/ui/components/ui/`
+- Use Andamio wrappers from `~/ui/components/andamio/` for enhanced features
 
 ```typescript
 // Good

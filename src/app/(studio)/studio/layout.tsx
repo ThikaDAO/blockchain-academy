@@ -3,16 +3,16 @@
 import React, { useState, useMemo, useCallback, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { useStudioHeader } from "~/components/layout/studio-header";
-import { StudioEditorPane } from "~/components/studio/studio-editor-pane";
-import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { useStudioHeader } from "~/ui/components/layout/studio-header";
+import { StudioEditorPane } from "~/ui/components/studio/studio-editor-pane";
+import { ConnectWalletGate } from "~/ui/components/auth/connect-wallet-gate";
 import {
   AndamioResizablePanelGroup,
   AndamioResizablePanel,
   AndamioResizableHandle,
-} from "~/components/andamio/andamio-resizable";
-import { AndamioScrollArea } from "~/components/andamio/andamio-scroll-area";
+} from "~/ui/components/andamio/andamio-resizable";
+import { AndamioScrollArea } from "~/ui/components/andamio/andamio-scroll-area";
 import {
   useTeacherCourses,
   type TeacherCourse,
@@ -28,7 +28,7 @@ import {
   AndamioBadge,
   AndamioSkeleton,
   AndamioInput,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import {
   SearchIcon,
   RefreshIcon,
@@ -40,7 +40,7 @@ import {
   AlertIcon,
   AddIcon,
   UploadIcon,
-} from "~/components/icons";
+} from "~/ui/components/icons";
 import { cn } from "~/lib/utils";
 import { StudioProvider, useStudioContext } from "./studio-context";
 

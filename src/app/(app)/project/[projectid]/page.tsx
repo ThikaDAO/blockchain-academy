@@ -20,15 +20,15 @@ import {
   AndamioTableContainer,
   AndamioBackButton,
   AndamioErrorAlert,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import {
   AndamioCard,
   AndamioCardContent,
   AndamioCardHeader,
   AndamioCardTitle,
   AndamioCardDescription,
-} from "~/components/andamio/andamio-card";
-import { AndamioText } from "~/components/andamio/andamio-text";
+} from "~/ui/components/andamio/andamio-card";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
 import {
   TaskIcon,
   ContributorIcon,
@@ -38,14 +38,14 @@ import {
   AlertIcon,
   CourseIcon,
   LockedIcon,
-} from "~/components/icons";
-import { PrerequisiteList } from "~/components/project/prerequisite-list";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+} from "~/ui/components/icons";
+import { PrerequisiteList } from "~/ui/components/project/prerequisite-list";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { useContributorCommitments } from "~/hooks/api/project/use-project-contributor";
 import { useStudentCompletionsForPrereqs } from "~/hooks/api/course/use-student-completions-for-prereqs";
-import { checkProjectEligibility } from "~/lib/project-eligibility";
-import { formatLovelace } from "~/lib/cardano-utils";
-import { NextIcon, PendingIcon } from "~/components/icons";
+import { checkProjectEligibility } from "~/data/project-eligibility";
+import { formatLovelace } from "~/client-server/cardano-utils";
+import { NextIcon, PendingIcon } from "~/ui/components/icons";
 
 /**
  * Project detail page — the public-facing view of a project.

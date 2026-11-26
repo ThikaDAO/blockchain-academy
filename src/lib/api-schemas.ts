@@ -2,12 +2,12 @@
  * Zod Schemas for API Response Validation
  *
  * These schemas provide runtime validation for API responses.
- * They match the TypeScript types in ~/types/generated/gateway.ts.
+ * They match the TypeScript types in ~/data/types/generated/gateway.ts.
  *
  * Usage:
  * ```typescript
  * import { DashboardResponseWrapperSchema } from "~/lib/api-schemas";
- * import { gatewayAuthValidated } from "~/lib/gateway";
+ * import { gatewayAuthValidated } from "~/client-server/gateway";
  *
  * const data = await gatewayAuthValidated(
  *   "/v2/user/dashboard",
@@ -17,7 +17,7 @@
  * ```
  *
  * @see ~/lib/api-validation.ts - Validation utilities
- * @see ~/lib/gateway.ts - Validated gateway functions
+ * @see ~/client-server/gateway.ts - Validated gateway functions
  */
 
 import { z } from "zod";

@@ -24,17 +24,17 @@
  */
 
 import { useQuery } from "@tanstack/react-query";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
 import {
   isCompletedStatus,
   normalizeAssignmentStatus,
-} from "~/lib/assignment-status";
+} from "~/data/assignment-status";
 import type {
   StudentCredentialsResponse,
   StudentCourseCredential as ApiStudentCourseCredential,
   CredentialModuleInfo as ApiCredentialModuleInfo,
-} from "~/types/generated/gateway";
+} from "~/data/types/generated/gateway";
 import { courseStudentKeys } from "./use-course-student";
 
 // =============================================================================

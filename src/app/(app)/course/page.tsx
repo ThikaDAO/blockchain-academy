@@ -6,12 +6,12 @@ import {
   AndamioPageLoading,
   AndamioNotFoundCard,
   AndamioEmptyState,
-} from "~/components/andamio";
-import { CourseIcon, SuccessIcon, PendingIcon, InfoIcon } from "~/components/icons";
+} from "~/ui/components/andamio";
+import { CourseIcon, SuccessIcon, PendingIcon, InfoIcon } from "~/ui/components/icons";
 import { useActiveCourses, useStudentCourses } from "~/hooks/api";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { CourseCard } from "~/components/courses/course-card";
-import { AndamioBadge } from "~/components/andamio/andamio-badge";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { CourseCard } from "~/ui/components/courses/course-card";
+import { AndamioBadge } from "~/ui/components/andamio/andamio-badge";
 
 /**
  * Public page displaying all active courses

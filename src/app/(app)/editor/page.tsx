@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ContentEditor, ContentViewer } from "~/components/editor";
-import { AndamioCard, AndamioCardContent, AndamioCardHeader, AndamioCardTitle } from "~/components/andamio/andamio-card";
-import { AndamioTabs, AndamioTabsContent, AndamioTabsList, AndamioTabsTrigger } from "~/components/andamio/andamio-tabs";
-import { AndamioPageHeader } from "~/components/andamio";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioHeading } from "~/components/andamio/andamio-heading";
+import { ContentEditor, ContentViewer } from "~/ui/components/editor";
+import { AndamioCard, AndamioCardContent, AndamioCardHeader, AndamioCardTitle } from "~/ui/components/andamio/andamio-card";
+import { AndamioTabs, AndamioTabsContent, AndamioTabsList, AndamioTabsTrigger } from "~/ui/components/andamio/andamio-tabs";
+import { AndamioPageHeader } from "~/ui/components/andamio";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioHeading } from "~/ui/components/andamio/andamio-heading";
 import type { JSONContent } from "@tiptap/core";
 
 const sampleContent: JSONContent = {

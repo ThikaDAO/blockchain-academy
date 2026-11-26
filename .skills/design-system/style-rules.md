@@ -8,7 +8,7 @@ Andamio T3 App Template is easily customizable for devs and ready for any viewpo
 
 1. **No Custom Styling on Andamio Components**: Top level page components should never apply custom tailwind properties to [Andamio Components](../../../src/components/andamio/). Always use components as they are.
 
-2. **No Raw shadcn/ui**: shadcn/ui primitives should never be used outside of Andamio Components. Always import from `~/components/andamio/`.
+2. **No Raw shadcn/ui**: shadcn/ui primitives should never be used outside of Andamio Components. Always import from `~/ui/components/andamio/`.
 
 3. **Andamio Prefix Convention**: All Andamio wrapper components must export with the `Andamio` prefix for clarity and consistency. Never use non-prefixed shadcn names in page components.
 
@@ -16,7 +16,7 @@ Andamio T3 App Template is easily customizable for devs and ready for any viewpo
 
 5. **Use AndamioText for Paragraphs**: Never use raw `<p className="...">` with text styling. Always use `AndamioText` component with appropriate variant.
 
-6. **Centralized Icon System**: All icons must be imported from `~/components/icons`, not directly from `lucide-react`. Icons have semantic names (e.g., `CredentialIcon` instead of `Award`).
+6. **Centralized Icon System**: All icons must be imported from `~/ui/components/icons`, not directly from `lucide-react`. Icons have semantic names (e.g., `CredentialIcon` instead of `Award`).
 
 7. **No `<code>` Elements for Inline Monospace**: Never use `<code>` elements for displaying inline monospace text (addresses, hashes, codes). The global `code` styles in `globals.css` apply `text-sm` which overrides Tailwind utility classes. Use `<span className="font-mono">` instead.
 
@@ -35,21 +35,21 @@ Andamio T3 App Template is easily customizable for devs and ready for any viewpo
 ### Rule 2 - No Raw shadcn
 
 ```tsx
-// ❌ WRONG - Importing from ~/components/ui
-import { Button } from "~/components/ui/button";
+// ❌ WRONG - Importing from ~/ui/components/ui
+import { Button } from "~/ui/components/ui/button";
 
 // ✅ CORRECT - Import from Andamio
-import { AndamioButton } from "~/components/andamio";
+import { AndamioButton } from "~/ui/components/andamio";
 ```
 
 ### Rule 3 - Andamio Prefix
 
 ```tsx
 // ❌ WRONG - Non-prefixed names
-import { Sheet, SheetContent } from "~/components/andamio/andamio-sheet";
+import { Sheet, SheetContent } from "~/ui/components/andamio/andamio-sheet";
 
 // ✅ CORRECT - Andamio-prefixed names
-import { AndamioSheet, AndamioSheetContent } from "~/components/andamio/andamio-sheet";
+import { AndamioSheet, AndamioSheetContent } from "~/ui/components/andamio/andamio-sheet";
 ```
 
 ### Rule 4 - Global Heading Styles
@@ -90,7 +90,7 @@ import { Award, Target, BookOpen, AlertCircle } from "lucide-react";
 <Award className="h-4 w-4" />
 
 // ✅ CORRECT - Import from centralized icons with semantic names
-import { CredentialIcon, SLTIcon, CourseIcon, AlertIcon } from "~/components/icons";
+import { CredentialIcon, SLTIcon, CourseIcon, AlertIcon } from "~/ui/components/icons";
 <CredentialIcon className="h-4 w-4" />
 ```
 
@@ -136,7 +136,7 @@ See [icon-system.md](./icon-system.md) for complete icon reference.
 | Sections | 24px | `space-y-6`, `gap-6` | Page sections |
 | Major sections | 32px | `space-y-8`, `gap-8` | Top-level page divisions |
 
-10. **Use AndamioSaveButton for Save Operations**: All save buttons must use `AndamioSaveButton` from `~/components/andamio/andamio-save-button`. Never create ad-hoc save buttons with inline loading states.
+10. **Use AndamioSaveButton for Save Operations**: All save buttons must use `AndamioSaveButton` from `~/ui/components/andamio/andamio-save-button`. Never create ad-hoc save buttons with inline loading states.
 
 11. **Use AndamioBackButton for Back Navigation**: All "Back to X" buttons must use `AndamioBackButton`. Never create ad-hoc back buttons with Link + Button + BackIcon.
 
@@ -233,7 +233,7 @@ export default function DashboardPage() {
 </AndamioButton>
 
 // ✅ CORRECT - Use AndamioSaveButton
-import { AndamioSaveButton } from "~/components/andamio/andamio-save-button";
+import { AndamioSaveButton } from "~/ui/components/andamio/andamio-save-button";
 
 <AndamioSaveButton onClick={handleSave} isSaving={isSaving} />
 
@@ -266,7 +266,7 @@ import { AndamioSaveButton } from "~/components/andamio/andamio-save-button";
 </Link>
 
 // ✅ CORRECT - Use AndamioBackButton
-import { AndamioBackButton } from "~/components/andamio";
+import { AndamioBackButton } from "~/ui/components/andamio";
 
 <AndamioBackButton href="/courses" label="Back to Courses" />
 ```
@@ -281,7 +281,7 @@ import { AndamioBackButton } from "~/components/andamio";
 </AndamioButton>
 
 // ✅ CORRECT - Use AndamioAddButton
-import { AndamioAddButton } from "~/components/andamio";
+import { AndamioAddButton } from "~/ui/components/andamio";
 
 <AndamioAddButton onClick={handleCreate} isLoading={isCreating} label="Create Task" />
 
@@ -307,7 +307,7 @@ import { AndamioAddButton } from "~/components/andamio";
 />
 
 // ✅ CORRECT - Use AndamioDeleteButton
-import { AndamioDeleteButton } from "~/components/andamio";
+import { AndamioDeleteButton } from "~/ui/components/andamio";
 
 <AndamioDeleteButton
   onConfirm={handleDelete}
@@ -329,7 +329,7 @@ import { AndamioDeleteButton } from "~/components/andamio";
 )}
 
 // ✅ CORRECT - Use AndamioErrorAlert
-import { AndamioErrorAlert } from "~/components/andamio";
+import { AndamioErrorAlert } from "~/ui/components/andamio";
 
 {error && <AndamioErrorAlert error={error} />}
 ```
@@ -345,7 +345,7 @@ import { AndamioErrorAlert } from "~/components/andamio";
 </Link>
 
 // ✅ CORRECT - Use AndamioEditButton (icon-only for tables)
-import { AndamioEditButton } from "~/components/andamio";
+import { AndamioEditButton } from "~/ui/components/andamio";
 
 <AndamioEditButton href={`/studio/project/${id}/edit`} />
 
@@ -367,7 +367,7 @@ import { AndamioEditButton } from "~/components/andamio";
 </AndamioButton>
 
 // ✅ CORRECT - Use AndamioRemoveButton
-import { AndamioRemoveButton } from "~/components/andamio";
+import { AndamioRemoveButton } from "~/ui/components/andamio";
 
 <AndamioRemoveButton
   onClick={() => removeCriterion(index)}
@@ -395,7 +395,7 @@ import { AndamioRemoveButton } from "~/components/andamio";
 </AndamioTableCell>
 
 // ✅ CORRECT - Use AndamioRowActions
-import { AndamioRowActions } from "~/components/andamio";
+import { AndamioRowActions } from "~/ui/components/andamio";
 
 <AndamioTableCell className="text-right">
   <AndamioRowActions
@@ -419,7 +419,7 @@ import { AndamioRowActions } from "~/components/andamio";
 </AndamioCardHeader>
 
 // ✅ CORRECT - Use AndamioCardIconHeader
-import { AndamioCardIconHeader } from "~/components/andamio";
+import { AndamioCardIconHeader } from "~/ui/components/andamio";
 
 <AndamioCardHeader>
   <AndamioCardIconHeader icon={DatabaseIcon} title="On-Chain Data" />
@@ -446,7 +446,7 @@ import { AndamioCardIconHeader } from "~/components/andamio";
 </div>
 
 // ✅ CORRECT - Use AndamioActionFooter
-import { AndamioActionFooter } from "~/components/andamio";
+import { AndamioActionFooter } from "~/ui/components/andamio";
 
 <AndamioActionFooter showBorder>
   <AndamioButton variant="outline">Cancel</AndamioButton>
@@ -524,7 +524,7 @@ export {
   SheetContent as AndamioSheetContent,
   SheetHeader as AndamioSheetHeader,
   // ... etc
-} from "~/components/ui/sheet";
+} from "~/ui/components/ui/sheet";
 ```
 
 ---
@@ -545,8 +545,8 @@ module.exports = {
       {
         patterns: [
           {
-            group: ['~/components/ui/*'],
-            message: 'Import from ~/components/andamio instead of ~/components/ui. See Rule 2 in style-rules.md.',
+            group: ['~/ui/components/ui/*'],
+            message: 'Import from ~/ui/components/andamio instead of ~/ui/components/ui. See Rule 2 in style-rules.md.',
           },
         ],
       },
@@ -580,7 +580,7 @@ Until ESLint rules are implemented, use these commands to find violations:
 
 ```bash
 # Find raw shadcn imports in pages
-grep -r "from ['\"]~/components/ui" src/app/
+grep -r "from ['\"]~/ui/components/ui" src/app/
 
 # Find hardcoded colors
 grep -rE "text-(red|green|blue|yellow)-[0-9]" src/app/
@@ -595,7 +595,7 @@ grep -rE "<h[1-6][^>]*(text-(xs|sm|base|lg|xl|[2-9]xl)|font-(normal|medium|semib
 # Find raw p tags with className (should use AndamioText)
 grep -rE "<p className=" src/app/ src/components/
 
-# Find direct lucide-react imports (should use ~/components/icons)
+# Find direct lucide-react imports (should use ~/ui/components/icons)
 grep -r "from \"lucide-react\"" src/app src/components --include="*.tsx" | grep -v "src/components/icons/" | grep -v "src/components/ui/"
 
 # Find mixed font sizes in flex rows (potential alignment issues)

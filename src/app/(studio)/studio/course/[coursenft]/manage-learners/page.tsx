@@ -25,9 +25,9 @@ import {
   AndamioText,
   AndamioDashboardStat,
   AndamioScrollArea,
-} from "~/components/andamio";
-import { LearnerIcon, AssignmentIcon, SuccessIcon } from "~/components/icons";
-import { RequireCourseAccess } from "~/components/auth/require-course-access";
+} from "~/ui/components/andamio";
+import { LearnerIcon, AssignmentIcon, SuccessIcon } from "~/ui/components/icons";
+import { RequireCourseAccess } from "~/ui/components/auth/require-course-access";
 
 /**
  * Manage Learners Page

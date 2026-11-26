@@ -17,12 +17,12 @@
  */
 
 import { useQuery } from "@tanstack/react-query";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
 import {
   normalizeCommitmentNetworkStatus,
   type CommitmentNetworkStatus,
-} from "~/lib/assignment-status";
+} from "~/data/assignment-status";
 import { courseStudentKeys } from "./use-course-student";
 import type { StudentCommitmentSummary } from "./commitment-aggregation";
 // Re-export pure aggregation helpers so existing imports against this module keep working.
@@ -31,11 +31,11 @@ export {
   groupCommitmentsByModule,
 } from "./commitment-aggregation";
 export type { StudentCommitmentSummary } from "./commitment-aggregation";
-// Import directly from gateway.ts to avoid circular dependency with ~/types/generated/index.ts
+// Import directly from gateway.ts to avoid circular dependency with ~/data/types/generated/index.ts
 import type {
   StudentAssignmentCommitmentItem,
   StudentAssignmentCommitmentsResponse,
-} from "~/types/generated/gateway";
+} from "~/data/types/generated/gateway";
 
 // =============================================================================
 // Status Normalization (canonical — issue #520)

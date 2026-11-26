@@ -1,4 +1,4 @@
-import { AndamioPageLoading } from "~/components/andamio";
+import { AndamioPageLoading } from "~/ui/components/andamio";
 
 /**
  * Global loading state for the (app) route group.

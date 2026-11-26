@@ -3,9 +3,9 @@
 import { useState, useMemo } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { useContributorCommitments, type ContributorCommitment } from "~/hooks/api/project/use-project-contributor";
-import { RequireAuth } from "~/components/auth/require-auth";
+import { RequireAuth } from "~/ui/components/auth/require-auth";
 import {
   AndamioBadge,
   AndamioButton,
@@ -21,7 +21,7 @@ import {
   AndamioEmptyState,
   AndamioText,
   AndamioDashboardStat,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import {
   ContributorIcon,
   TaskIcon,
@@ -30,15 +30,15 @@ import {
   SuccessIcon,
   PendingIcon,
   OnChainIcon,
-} from "~/components/icons";
+} from "~/ui/components/icons";
 import { useProject, useProjectTasks } from "~/hooks/api/project/use-project";
-import { ProjectCredentialClaim } from "~/components/tx";
-import { ContentViewer } from "~/components/editor";
-import { formatLovelace } from "~/lib/cardano-utils";
-import { formatCommitmentStatus } from "~/lib/format-status";
+import { ProjectCredentialClaim } from "~/ui/components/tx";
+import { ContentViewer } from "~/ui/components/editor";
+import { formatLovelace } from "~/client-server/cardano-utils";
+import { formatCommitmentStatus } from "~/data/format-status";
 import { getTransactionExplorerUrl } from "~/lib/constants";
 import { useStudentCompletionsForPrereqs } from "~/hooks/api/course/use-student-completions-for-prereqs";
-import { checkProjectEligibility } from "~/lib/project-eligibility";
+import { checkProjectEligibility } from "~/data/project-eligibility";
 import { useQueryClient } from "@tanstack/react-query";
 import { projectContributorKeys } from "~/hooks/api/project/use-project-contributor";
 import { projectKeys } from "~/hooks/api/project/use-project";

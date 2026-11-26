@@ -54,7 +54,7 @@ Always design for the smallest screen first, then enhance for larger screens:
 
 **Import**:
 ```tsx
-import { AndamioPageHeader } from "~/components/andamio";
+import { AndamioPageHeader } from "~/ui/components/andamio";
 ```
 
 **Props**:
@@ -117,7 +117,7 @@ import { AndamioPageHeader } from "~/components/andamio";
 
 **Import**:
 ```tsx
-import { AndamioSectionHeader } from "~/components/andamio";
+import { AndamioSectionHeader } from "~/ui/components/andamio";
 ```
 
 **Props**:
@@ -179,7 +179,7 @@ import { AndamioSectionHeader } from "~/components/andamio";
 
 **Import**:
 ```tsx
-import { AndamioTableContainer } from "~/components/andamio";
+import { AndamioTableContainer } from "~/ui/components/andamio";
 ```
 
 **Example**:

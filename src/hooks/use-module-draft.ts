@@ -53,10 +53,10 @@ import {
   selectDiscard,
   selectUpdateLockState,
   clearModuleDraftStore,
-} from "~/stores/module-draft-store";
+} from "~/data/module-draft-store";
 import { useTeacherCourseModules } from "~/hooks/api/course/use-course-module";
 import { useSaveModuleDraft } from "~/hooks/api/course/use-save-module-draft";
-import type { SaveModuleDraftResult } from "~/stores/module-draft-store";
+import type { SaveModuleDraftResult } from "~/data/module-draft-store";
 
 interface UseModuleDraftOptions {
   /** Called when save succeeds */

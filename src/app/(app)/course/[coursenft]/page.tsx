@@ -7,19 +7,19 @@ import {
   AndamioPageLoading,
   AndamioNotFoundCard,
   AndamioEmptyState,
-} from "~/components/andamio";
-import { CourseIcon, SLTIcon } from "~/components/icons";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioHeading } from "~/components/andamio/andamio-heading";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+} from "~/ui/components/andamio";
+import { CourseIcon, SLTIcon } from "~/ui/components/icons";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioHeading } from "~/ui/components/andamio/andamio-heading";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { useCourseParams } from "~/hooks/use-course-params";
-import { UserCourseStatus } from "~/components/learner/user-course-status";
-import { OnChainSltsBadge } from "~/components/courses/on-chain-slts-viewer";
-import { CourseBreadcrumb } from "~/components/courses/course-breadcrumb";
-import { CourseModuleCard } from "~/components/courses/course-module-card";
+import { UserCourseStatus } from "~/ui/components/learner/user-course-status";
+import { OnChainSltsBadge } from "~/ui/components/courses/on-chain-slts-viewer";
+import { CourseBreadcrumb } from "~/ui/components/courses/course-breadcrumb";
+import { CourseModuleCard } from "~/ui/components/courses/course-module-card";
 import { useCourse, useCourseModules, useTeacherCourseModules } from "~/hooks/api";
 import { useStudentAssignmentCommitments, getModuleCommitmentStatus, groupCommitmentsByModule } from "~/hooks/api/course/use-student-assignment-commitments";
-import { CourseTeachersCard } from "~/components/studio/course-teachers-card";
+import { CourseTeachersCard } from "~/ui/components/studio/course-teachers-card";
 
 /**
  * Public page displaying course details and module list with SLT counts

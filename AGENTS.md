@@ -13,7 +13,7 @@ Cardano dApp starter: Next.js 15, tRPC v11, Tailwind CSS v4, Mesh SDK, shadcn/ui
 ## Critical Rules
 
 ### Types
-- **Always** import from `~/types/generated` - never define API types locally
+- **Always** import from `~/data/types/generated` - never define API types locally
 - Regenerate: `npm run generate:types`
 
 ### Variable Naming
@@ -21,12 +21,12 @@ Cardano dApp starter: Next.js 15, tRPC v11, Tailwind CSS v4, Mesh SDK, shadcn/ui
 - Be explicit: `courseData`, `lessonData`, `assignmentData`
 
 ### Icons
-- **Always** import from `~/components/icons` with semantic names
+- **Always** import from `~/ui/components/icons` with semantic names
 - **Never** import directly from `lucide-react`
 - Examples: `CredentialIcon`, `SLTIcon`, `CourseIcon`, `SuccessIcon`
 
 ### Styling
-- **Only** use shadcn/ui components from `~/components/ui/`
+- **Only** use shadcn/ui components from `~/ui/components/ui/`
 - **Only** use semantic colors: `primary`, `secondary`, `muted`, `destructive`
 - **Never** use hardcoded colors like `text-green-600` or `bg-blue-500`
 - Use `AndamioText` for paragraphs, not raw `<p>` tags
@@ -45,13 +45,13 @@ Cardano dApp starter: Next.js 15, tRPC v11, Tailwind CSS v4, Mesh SDK, shadcn/ui
 
 ### Wallet UI
 - **Never** import `@meshsdk/react/styles.css` — it bundles a full TW3 preflight that destroys our design system at any layer priority
-- **Never** import `CardanoWallet` from `@meshsdk/react` — use `ConnectWalletButton` from `~/components/auth/connect-wallet-button`
+- **Never** import `CardanoWallet` from `@meshsdk/react` — use `ConnectWalletButton` from `~/ui/components/auth/connect-wallet-button`
 - `ConnectWalletButton` uses Mesh hooks (`useWallet`, `useWalletList`) with our shadcn Dialog/Button/DropdownMenu/Tooltip
 - No `isDark`/`mounted`/`useTheme`/`WEB3_SERVICES_CONFIG` boilerplate needed — component handles its own theming via semantic colors
 
 ### Text Components
 ```typescript
-import { AndamioText } from "~/components/andamio";
+import { AndamioText } from "~/ui/components/andamio";
 <AndamioText variant="muted">Helper text</AndamioText>
 <AndamioText variant="small">Small text</AndamioText>
 ```
@@ -73,8 +73,8 @@ src/
 
 ### API Patterns
 ```typescript
-import { gateway, gatewayAuth } from "~/lib/gateway";
-import type { CourseResponse } from "~/types/generated";
+import { gateway, gatewayAuth } from "~/client-server/gateway";
+import type { CourseResponse } from "~/data/types/generated";
 
 // Public
 const data = await gateway<CourseResponse[]>("/api/v2/course/user/courses/list");

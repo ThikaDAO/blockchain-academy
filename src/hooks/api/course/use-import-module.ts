@@ -14,11 +14,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCreateCourseModule, useTeacherCourseModules, courseModuleKeys } from "./use-course-module";
 import { useSaveModuleDraft } from "./use-save-module-draft";
-import { markdownToTipTap } from "~/lib/markdown-to-tiptap";
+import { markdownToTipTap } from "~/data/markdown-to-tiptap";
 import { parseErrorMessage } from "~/lib/error-messages";
-import type { ParsedModule } from "~/lib/import-parser";
-import type { ModuleDraft, SLTDraft, LessonDraft, AssignmentDraft, IntroDraft } from "~/stores/module-draft-store";
-import { generateLocalId } from "~/stores/module-draft-store";
+import type { ParsedModule } from "~/data/import-parser";
+import type { ModuleDraft, SLTDraft, LessonDraft, AssignmentDraft, IntroDraft } from "~/data/module-draft-store";
+import { generateLocalId } from "~/data/module-draft-store";
 
 // =============================================================================
 // Types

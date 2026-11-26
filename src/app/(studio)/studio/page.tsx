@@ -3,10 +3,10 @@
 import React, { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useWallet } from "@meshsdk/react";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { useTransaction } from "~/hooks/tx/use-transaction";
-import { useTxStream } from "~/hooks/tx/use-tx-stream";
-import { AndamioScrollArea } from "~/components/andamio/andamio-scroll-area";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { useTransaction } from "~/client-server/tx/use-transaction";
+import { useTxStream } from "~/client-server/tx/use-tx-stream";
+import { AndamioScrollArea } from "~/ui/components/andamio/andamio-scroll-area";
 import {
   useTeacherCourses,
   useInvalidateTeacherCourses,
@@ -22,9 +22,9 @@ import {
   AndamioInput,
   AndamioCard,
   AndamioCardContent,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import { toast } from "sonner";
-import { CreateProject } from "~/components/tx";
+import { CreateProject } from "~/ui/components/tx";
 import {
   CourseIcon,
   ProjectIcon,
@@ -32,13 +32,13 @@ import {
   AlertIcon,
   LoadingIcon,
   SuccessIcon,
-} from "~/components/icons";
-import { AndamioBadge } from "~/components/andamio/andamio-badge";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioHeading } from "~/components/andamio/andamio-heading";
-import { getWalletAddressBech32 } from "~/lib/wallet-address";
-import { PendingProjectBanner } from "~/components/studio/pending-project-banner";
-import { pendingProject } from "~/lib/pending-project";
+} from "~/ui/components/icons";
+import { AndamioBadge } from "~/ui/components/andamio/andamio-badge";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioHeading } from "~/ui/components/andamio/andamio-heading";
+import { getWalletAddressBech32 } from "~/client-server/wallet-address";
+import { PendingProjectBanner } from "~/ui/components/studio/pending-project-banner";
+import { pendingProject } from "~/data/pending-project";
 import { useStudioContext } from "./studio-context";
 
 // =============================================================================

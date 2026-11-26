@@ -14,7 +14,7 @@
  */
 
 // Branding configuration
-export { BRANDING, getPageTitle, getDocsUrl, getPageMetadata, type Branding } from "./branding";
+export { BRANDING, getPageTitle, getDocsUrl, getPageMetadata, type Branding } from "~/config/branding";
 
 // Marketing configuration
 export { MARKETING, type Marketing } from "./marketing";
@@ -25,7 +25,7 @@ export {
   isFeatureEnabled,
   getEnabledFeatures,
   type Features,
-} from "./features";
+} from "~/client-server/features";
 
 // Navigation configuration
 export {
@@ -67,7 +67,7 @@ export {
   isTransactionType,
   type TransactionType,
   type TransactionUIConfig,
-} from "./transaction-ui";
+} from "~/client-server/transaction-ui";
 
 // Transaction validation schemas
 export {
@@ -83,7 +83,7 @@ export {
   walletDataSchema,
   valueSchema,
   type TxParams,
-} from "./transaction-schemas";
+} from "~/client-server/transaction-schemas";
 
 // Sidebar configuration
 export {

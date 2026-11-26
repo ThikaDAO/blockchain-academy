@@ -28,8 +28,8 @@
  */
 
 import { useQuery } from "@tanstack/react-query";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
 import { DashboardResponseWrapperSchema } from "~/lib/api-schemas";
 import { validateResponse } from "~/lib/api-validation";
 import type {
@@ -48,7 +48,7 @@ import type {
   DashboardProjectSummary as ApiDashboardProjectSummary,
   DashboardProjectWithPrereqs as ApiDashboardProjectWithPrereqs,
   DashboardProjectPrerequisite as ApiDashboardProjectPrerequisite,
-} from "~/types/generated/gateway";
+} from "~/data/types/generated/gateway";
 
 // =============================================================================
 // App-Level Types

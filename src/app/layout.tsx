@@ -1,14 +1,14 @@
-import "~/styles/globals.css";
+import "~/ui/styles/globals.css";
 
 import { type Metadata, type Viewport } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 
-import { TRPCReactProvider } from "~/trpc/react";
-import { MeshProvider } from "~/components/providers/mesh-provider";
-import { AuthProvider } from "~/components/providers/auth-provider";
-import { TxWatcherBridge } from "~/components/providers/tx-watcher-provider";
-import { Toaster } from "~/components/ui/sonner";
+import { TRPCReactProvider } from "~/client-server/trpc/react";
+import { MeshProvider } from "~/ui/components/providers/mesh-provider";
+import { AuthProvider } from "~/ui/components/providers/auth-provider";
+import { TxWatcherBridge } from "~/ui/components/providers/tx-watcher-provider";
+import { Toaster } from "~/ui/components/ui/sonner";
 import { BRANDING } from "~/config";
 
 export const viewport: Viewport = {

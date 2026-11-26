@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter, useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { useSuccessNotification } from "~/hooks/ui/use-success-notification";
 import {
   AndamioAlert,
@@ -30,17 +30,17 @@ import {
   AndamioHeading,
   AndamioAddButton,
   AndamioScrollArea,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 // Note: BlockIcon hidden for v2 release (used by Blacklist tab)
-import { TaskIcon, AssignmentIcon, ContributorIcon, TreasuryIcon, ChartIcon, SettingsIcon, AlertIcon, OnChainIcon, CourseIcon, ManagerIcon, OwnerIcon, PendingIcon, CompletedIcon, CloseIcon, NeutralIcon, NextIcon, PreviewIcon } from "~/components/icons";
-import { CopyId } from "~/components/andamio/copy-id";
-import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
+import { TaskIcon, AssignmentIcon, ContributorIcon, TreasuryIcon, ChartIcon, SettingsIcon, AlertIcon, OnChainIcon, CourseIcon, ManagerIcon, OwnerIcon, PendingIcon, CompletedIcon, CloseIcon, NeutralIcon, NextIcon, PreviewIcon } from "~/ui/components/icons";
+import { CopyId } from "~/ui/components/andamio/copy-id";
+import { ConnectWalletGate } from "~/ui/components/auth/connect-wallet-gate";
 // Note: BlacklistManage hidden for v2 release - will enable after user research
-import { ManagersManage } from "~/components/tx";
-import { StudioFormSection } from "~/components/studio/studio-editor-pane";
-import { RegisterProject } from "~/components/studio/register-project";
-import { PrerequisiteList } from "~/components/project/prerequisite-list";
-import { formatLovelace } from "~/lib/cardano-utils";
+import { ManagersManage } from "~/ui/components/tx";
+import { StudioFormSection } from "~/ui/components/studio/studio-editor-pane";
+import { RegisterProject } from "~/ui/components/studio/register-project";
+import { PrerequisiteList } from "~/ui/components/project/prerequisite-list";
+import { formatLovelace } from "~/client-server/cardano-utils";
 import { RESOLVED_COMMITMENT_STATUSES } from "~/config/ui-constants";
 import { useProject, projectKeys } from "~/hooks/api/project/use-project";
 import { useManagerTasks, useManagerCommitments, projectManagerKeys } from "~/hooks/api/project/use-project-manager";

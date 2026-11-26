@@ -19,19 +19,19 @@
 
 import { useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
 import {
   normalizeCommitmentNetworkStatus,
   type CommitmentNetworkStatus,
-} from "~/lib/assignment-status";
+} from "~/data/assignment-status";
 import { courseStudentKeys } from "./use-course-student";
 import type { JSONContent } from "@tiptap/core";
-// Import directly from gateway.ts to avoid circular dependency with ~/types/generated/index.ts
+// Import directly from gateway.ts to avoid circular dependency with ~/data/types/generated/index.ts
 import type {
   StudentAssignmentCommitmentResponse,
   StudentAssignmentCommitmentItem,
-} from "~/types/generated/gateway";
+} from "~/data/types/generated/gateway";
 
 // =============================================================================
 // Query Keys

@@ -12,8 +12,8 @@ import {
   ProjectIcon,
   EditIcon,
   CredentialIcon,
-} from "~/components/icons";
-import type { NavSection } from "~/types/ui";
+} from "~/ui/components/icons";
+import type { NavSection } from "~/data/types/ui";
 
 /**
  * Main sidebar navigation structure.

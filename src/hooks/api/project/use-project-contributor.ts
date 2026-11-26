@@ -44,7 +44,7 @@
 
 import { useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import type { JSONContent } from "@tiptap/core";
 import type {
   ContributorProjectsResponse as ApiContributorProjectsResponse,
@@ -52,13 +52,13 @@ import type {
   ContributorCommitmentResponse as ApiContributorCommitmentResponse,
   ContributorProjectListItem,
   ContributorCommitmentItem,
-} from "~/types/generated/gateway";
+} from "~/data/types/generated/gateway";
 import {
   getProjectStatusFromSource,
   type ProjectStatus,
   type ProjectPrerequisite,
 } from "./use-project";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
 
 // =============================================================================
 // Query Keys

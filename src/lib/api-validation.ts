@@ -6,12 +6,12 @@
  * deep in component code.
  *
  * @see ~/lib/api-schemas.ts - Zod schemas for API types
- * @see ~/lib/gateway.ts - Validated gateway functions
- * @see ~/types/errors.ts - ParsedError interface
+ * @see ~/client-server/gateway.ts - Validated gateway functions
+ * @see ~/data/types/errors.ts - ParsedError interface
  */
 
 import { type ZodError, type ZodType } from "zod";
-import type { ParsedError } from "~/types/errors";
+import type { ParsedError } from "~/data/types/errors";
 
 /**
  * Validation error for API responses

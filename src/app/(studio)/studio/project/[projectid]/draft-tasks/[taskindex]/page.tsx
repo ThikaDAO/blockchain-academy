@@ -3,9 +3,9 @@
 import React, { useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { useSuccessNotification } from "~/hooks/ui/use-success-notification";
-import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
+import { ConnectWalletGate } from "~/ui/components/auth/connect-wallet-gate";
 import {
   AndamioAlert,
   AndamioAlertTitle,
@@ -17,13 +17,13 @@ import {
   AndamioBackButton,
   AndamioErrorAlert,
   AndamioScrollArea,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import { useProject } from "~/hooks/api/project/use-project";
 import {
   useManagerTasks,
   useUpdateTask,
 } from "~/hooks/api/project/use-project-manager";
-import { TaskForm, type TaskFormValues } from "~/components/studio";
+import { TaskForm, type TaskFormValues } from "~/ui/components/studio";
 
 export default function EditTaskPage() {
   const params = useParams();

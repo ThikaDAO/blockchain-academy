@@ -27,17 +27,17 @@
 
 import { useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import type {
   MergedProjectsResponse,
   MergedProjectListItem,
-} from "~/types/generated/gateway";
+} from "~/data/types/generated/gateway";
 import {
   projectKeys,
   transformProjectListItem,
   type Project,
 } from "./use-project";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
 import { projectManagerKeys } from "./use-project-manager";
 
 // =============================================================================

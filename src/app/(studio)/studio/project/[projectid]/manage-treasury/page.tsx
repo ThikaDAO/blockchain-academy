@@ -2,7 +2,7 @@
 
 import React, { useCallback, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import {
   AndamioBadge,
   AndamioCard,
@@ -26,18 +26,18 @@ import {
   AndamioCheckbox,
   AndamioScrollArea,
   AndamioSectionHeader,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import {
   AndamioTabs,
   AndamioTabsList,
   AndamioTabsTrigger,
   AndamioTabsContent,
-} from "~/components/andamio/andamio-tabs";
-import { TaskIcon, OnChainIcon, AddIcon, DeleteIcon } from "~/components/icons";
-import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
-import { TreasuryBalanceCard } from "~/components/studio/treasury-balance-card";
-import { TasksManage, TreasuryAddFunds } from "~/components/tx";
-import { formatLovelace } from "~/lib/cardano-utils";
+} from "~/ui/components/andamio/andamio-tabs";
+import { TaskIcon, OnChainIcon, AddIcon, DeleteIcon } from "~/ui/components/icons";
+import { ConnectWalletGate } from "~/ui/components/auth/connect-wallet-gate";
+import { TreasuryBalanceCard } from "~/ui/components/studio/treasury-balance-card";
+import { TasksManage, TreasuryAddFunds } from "~/ui/components/tx";
+import { formatLovelace } from "~/client-server/cardano-utils";
 import { toast } from "sonner";
 import type { Task } from "~/hooks/api/project/use-project";
 import { useProject, projectKeys } from "~/hooks/api/project/use-project";

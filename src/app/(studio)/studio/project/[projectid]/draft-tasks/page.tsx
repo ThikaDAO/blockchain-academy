@@ -3,8 +3,8 @@
 import React, { useState, useMemo } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { ConnectWalletGate } from "~/ui/components/auth/connect-wallet-gate";
 import {
   AndamioBadge,
   AndamioButton,
@@ -25,7 +25,7 @@ import {
   AndamioRowActions,
   AndamioErrorAlert,
   AndamioScrollArea,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 import {
   TaskIcon,
   OnChainIcon,
@@ -37,8 +37,8 @@ import {
   ErrorIcon,
   SortIcon,
   LockedIcon,
-} from "~/components/icons";
-import { formatLovelace } from "~/lib/cardano-utils";
+} from "~/ui/components/icons";
+import { formatLovelace } from "~/client-server/cardano-utils";
 import { useProject, type Task } from "~/hooks/api/project/use-project";
 import { useManagerTasks, useDeleteTask, useManagerCommitments, type ManagerCommitment } from "~/hooks/api/project/use-project-manager";
 

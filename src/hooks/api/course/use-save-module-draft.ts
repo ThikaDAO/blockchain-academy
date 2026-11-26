@@ -8,10 +8,10 @@
  */
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { courseModuleKeys } from "./use-course-module";
-import type { ModuleDraft, SaveModuleDraftResult, SLTDraft } from "~/stores/module-draft-store";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
+import type { ModuleDraft, SaveModuleDraftResult, SLTDraft } from "~/data/module-draft-store";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
 
 // =============================================================================
 // Request/Response Types

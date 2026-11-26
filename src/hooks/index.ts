@@ -24,10 +24,10 @@
 export * from "./api";
 
 // Transaction hooks
-export * from "./tx";
+export * from "~/client-server/tx";
 
 // Auth hooks
-export * from "./auth";
+export * from "~/client-server/auth";
 
 // UI hooks
 export * from "./ui";

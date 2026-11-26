@@ -14,7 +14,7 @@
 
 import { useMemo } from "react";
 import { useStudentCredentials } from "./use-student-credentials";
-import type { StudentCompletionInput } from "~/lib/project-eligibility";
+import type { StudentCompletionInput } from "~/data/project-eligibility";
 
 /**
  * Fetch student course completions for a set of prerequisite course IDs.

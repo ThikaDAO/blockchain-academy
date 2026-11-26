@@ -61,14 +61,14 @@ Work through each file. Apply rules from:
 - [icon-system.md](./icon-system.md) - Centralized icons with semantic names
 
 **Quick checks for each file:**
-- Importing from `~/components/ui/`? → Change to `~/components/andamio/`
+- Importing from `~/ui/components/ui/`? → Change to `~/ui/components/andamio/`
 - Using raw `<p>` for UI text? → Change to `AndamioText`
 - Using raw `<h1>`-`<h6>` without `AndamioHeading`? → Consider using `AndamioHeading`
 - Using non-prefixed names (`Sheet` vs `AndamioSheet`)? → Use Andamio prefix
 - Hardcoded colors (`text-green-600`)? → Use semantic (`text-success`)
 - Inline loading skeletons? → Use `AndamioPageLoading`
 - Inline empty states? → Use `AndamioEmptyState`
-- Importing from `lucide-react`? → Change to `~/components/icons`
+- Importing from `lucide-react`? → Change to `~/ui/components/icons`
 
 #### Step 5: Look for Extraction Candidates
 

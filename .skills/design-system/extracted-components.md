@@ -44,7 +44,7 @@ These are the most frequently misused props. Check these first when fixing type 
 
 **Usage**:
 ```tsx
-import { AndamioNotFoundCard } from "~/components/andamio";
+import { AndamioNotFoundCard } from "~/ui/components/andamio";
 
 // Basic
 <AndamioNotFoundCard title="Course Not Found" />
@@ -92,7 +92,7 @@ import { AndamioNotFoundCard } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioEmptyState } from "~/components/andamio";
+import { AndamioEmptyState } from "~/ui/components/andamio";
 import { BookOpen } from "lucide-react";
 
 // Basic
@@ -150,7 +150,7 @@ import { BookOpen } from "lucide-react";
 
 **Usage**:
 ```tsx
-import { AndamioStatCard } from "~/components/andamio";
+import { AndamioStatCard } from "~/ui/components/andamio";
 import { BookOpen, Award } from "lucide-react";
 
 // Basic stat
@@ -211,7 +211,7 @@ import { BookOpen, Award } from "lucide-react";
 
 **Usage**:
 ```tsx
-import { AndamioPageLoading } from "~/components/andamio";
+import { AndamioPageLoading } from "~/ui/components/andamio";
 
 // List page loading (default)
 <AndamioPageLoading />
@@ -281,7 +281,7 @@ import {
   AndamioBreadcrumbLink,
   AndamioBreadcrumbPage,
   AndamioBreadcrumbSeparator,
-} from "~/components/andamio";
+} from "~/ui/components/andamio";
 ```
 
 ---
@@ -312,7 +312,7 @@ import {
 
 **Usage**:
 ```tsx
-import { SLTLessonTable, type CombinedSLTLesson } from "~/components/courses/slt-lesson-table";
+import { SLTLessonTable, type CombinedSLTLesson } from "~/ui/components/courses/slt-lesson-table";
 
 const combinedData: CombinedSLTLesson[] = [
   {
@@ -358,7 +358,7 @@ const combinedData: CombinedSLTLesson[] = [
 
 **Usage**:
 ```tsx
-import { CourseModuleCard } from "~/components/courses/course-module-card";
+import { CourseModuleCard } from "~/ui/components/courses/course-module-card";
 
 <CourseModuleCard
   moduleCode="MOD001"
@@ -399,7 +399,7 @@ import { CourseModuleCard } from "~/components/courses/course-module-card";
 
 **Usage**:
 ```tsx
-import { LessonMediaSection } from "~/components/courses/lesson-media-section";
+import { LessonMediaSection } from "~/ui/components/courses/lesson-media-section";
 
 // Video only
 <LessonMediaSection
@@ -447,7 +447,7 @@ import { LessonMediaSection } from "~/components/courses/lesson-media-section";
 
 **Usage**:
 ```tsx
-import { StudioHubCard } from "~/components/studio/studio-hub-card";
+import { StudioHubCard } from "~/ui/components/studio/studio-hub-card";
 import { BookOpen, FolderKanban } from "lucide-react";
 
 <StudioHubCard
@@ -482,7 +482,7 @@ import { BookOpen, FolderKanban } from "lucide-react";
 
 **Usage**:
 ```tsx
-import { StudioCourseCard, type HybridCourseStatus } from "~/components/studio/studio-course-card";
+import { StudioCourseCard, type HybridCourseStatus } from "~/ui/components/studio/studio-course-card";
 
 const course: HybridCourseStatus = {
   courseId: "abc123...",
@@ -592,7 +592,7 @@ const {
 
 **Usage**:
 ```tsx
-import { RequireCourseAccess } from "~/components/auth/require-course-access";
+import { RequireCourseAccess } from "~/ui/components/auth/require-course-access";
 
 <RequireCourseAccess
   courseId={courseId}
@@ -638,7 +638,7 @@ import { RequireCourseAccess } from "~/components/auth/require-course-access";
 
 **Usage**:
 ```tsx
-import { StudioModuleCard } from "~/components/studio/studio-module-card";
+import { StudioModuleCard } from "~/ui/components/studio/studio-module-card";
 
 <StudioModuleCard
   courseModule={courseModule}
@@ -862,7 +862,7 @@ export function SummaryComponent({ accessTokenAlias }: Props) {
 
 **Usage**:
 ```tsx
-import { AndamioSearchInput } from "~/components/andamio";
+import { AndamioSearchInput } from "~/ui/components/andamio";
 
 // Default size
 <AndamioSearchInput
@@ -916,7 +916,7 @@ import { AndamioSearchInput } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioDashboardStat } from "~/components/andamio";
+import { AndamioDashboardStat } from "~/ui/components/andamio";
 
 // Basic stat
 <AndamioDashboardStat
@@ -984,7 +984,7 @@ import { AndamioDashboardStat } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioText } from "~/components/andamio";
+import { AndamioText } from "~/ui/components/andamio";
 
 // Default body text
 <AndamioText>Regular paragraph text</AndamioText>
@@ -1038,7 +1038,7 @@ import { AndamioText } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioHeading } from "~/components/andamio";
+import { AndamioHeading } from "~/ui/components/andamio";
 
 // Default (h2, size 2xl)
 <AndamioHeading>Section Title</AndamioHeading>
@@ -1078,7 +1078,7 @@ import { AndamioHeading } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioCode } from "~/components/andamio";
+import { AndamioCode } from "~/ui/components/andamio";
 
 // Display JSON data (auto-stringified)
 <AndamioCode data={myObject} />
@@ -1108,7 +1108,7 @@ import { AndamioCode } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioSectionDescription } from "~/components/andamio";
+import { AndamioSectionDescription } from "~/ui/components/andamio";
 
 <AndamioSectionDescription>
   Build verifiable credentials on-chain with Andamio's learning platform.
@@ -1133,7 +1133,7 @@ import { AndamioSectionDescription } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { CopyId } from "~/components/andamio/copy-id";
+import { CopyId } from "~/ui/components/andamio/copy-id";
 
 <CopyId id={project.projectId} label="Project ID" />
 <CopyId id={course.courseId} label="Course ID" />
@@ -1172,7 +1172,7 @@ import { CopyId } from "~/components/andamio/copy-id";
 
 **Usage**:
 ```tsx
-import { AndamioStatusIcon, getCourseStatus, getModuleStatus } from "~/components/andamio";
+import { AndamioStatusIcon, getCourseStatus, getModuleStatus } from "~/ui/components/andamio";
 
 // Using presets (recommended)
 <AndamioStatusIcon status="on-chain" />
@@ -1228,7 +1228,7 @@ import {
   AndamioResizablePanelGroup,
   AndamioResizablePanel,
   AndamioResizableHandle,
-} from "~/components/andamio/andamio-resizable";
+} from "~/ui/components/andamio/andamio-resizable";
 
 <AndamioResizablePanelGroup direction="horizontal" className="h-full">
   {/* Left Panel: List */}
@@ -1705,7 +1705,7 @@ function SortableItem({ item }: { item: Item }) {
 
 **Usage**:
 ```tsx
-import { AndamioSaveButton } from "~/components/andamio";
+import { AndamioSaveButton } from "~/ui/components/andamio";
 
 // Default full save button
 <AndamioSaveButton onClick={handleSave} isSaving={isPending} />
@@ -1774,7 +1774,7 @@ import { AndamioSaveButton } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioBackButton } from "~/components/andamio";
+import { AndamioBackButton } from "~/ui/components/andamio";
 
 // Basic (default label "Back")
 <AndamioBackButton href="/courses" />
@@ -1819,7 +1819,7 @@ import { AndamioBackButton } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioAddButton } from "~/components/andamio";
+import { AndamioAddButton } from "~/ui/components/andamio";
 
 // Default "Create" button
 <AndamioAddButton onClick={handleCreate} isLoading={isCreating} />
@@ -1880,7 +1880,7 @@ import { AndamioAddButton } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioDeleteButton } from "~/components/andamio";
+import { AndamioDeleteButton } from "~/ui/components/andamio";
 
 // Basic (auto-generates title and description)
 <AndamioDeleteButton
@@ -1937,7 +1937,7 @@ import { AndamioDeleteButton } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioErrorAlert } from "~/components/andamio";
+import { AndamioErrorAlert } from "~/ui/components/andamio";
 
 // Basic usage
 {error && <AndamioErrorAlert error={error} />}
@@ -1979,7 +1979,7 @@ import { AndamioErrorAlert } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioEditButton } from "~/components/andamio";
+import { AndamioEditButton } from "~/ui/components/andamio";
 
 // Icon only (default, for table rows)
 <AndamioEditButton href={`/studio/project/${id}/edit`} />
@@ -2026,7 +2026,7 @@ import { AndamioEditButton } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioRemoveButton } from "~/components/andamio";
+import { AndamioRemoveButton } from "~/ui/components/andamio";
 
 // Basic usage (for list items)
 <AndamioRemoveButton
@@ -2089,7 +2089,7 @@ import { AndamioRemoveButton } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioRowActions } from "~/components/andamio";
+import { AndamioRowActions } from "~/ui/components/andamio";
 
 // Both edit and delete
 <AndamioRowActions
@@ -2151,7 +2151,7 @@ import { AndamioRowActions } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioCardIconHeader } from "~/components/andamio";
+import { AndamioCardIconHeader } from "~/ui/components/andamio";
 
 // Basic usage
 <AndamioCardHeader>
@@ -2188,7 +2188,7 @@ import { AndamioCardIconHeader } from "~/components/andamio";
 **Props**:
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `icon` | `IconComponent` | required | Icon component from ~/components/icons |
+| `icon` | `IconComponent` | required | Icon component from ~/ui/components/icons |
 | `title` | `string` | required | Card title text |
 | `description` | `string` | - | Optional description text |
 | `iconColor` | `string` | "text-muted-foreground" | Icon color class |
@@ -2220,7 +2220,7 @@ import { AndamioCardIconHeader } from "~/components/andamio";
 
 **Usage**:
 ```tsx
-import { AndamioActionFooter } from "~/components/andamio";
+import { AndamioActionFooter } from "~/ui/components/andamio";
 
 // Basic right-aligned buttons
 <AndamioActionFooter>

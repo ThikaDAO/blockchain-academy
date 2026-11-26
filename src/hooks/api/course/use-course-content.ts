@@ -43,7 +43,7 @@ import {
   transformAssignment,
   transformIntroduction,
 } from "./use-course-module";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
 
 // =============================================================================
 // Query Keys

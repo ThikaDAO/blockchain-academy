@@ -8,7 +8,7 @@
 //
 // Uses the public spec (/openapi/swagger.public.json), the same one
 // generate-types.sh reads. The gateway serves no other spec without auth.
-import { TRANSACTION_ENDPOINTS } from "../src/config/transaction-ui";
+import { TRANSACTION_ENDPOINTS } from "../src/client-server/transaction-ui";
 
 const GATEWAY_URL =
   process.env.NEXT_PUBLIC_ANDAMIO_GATEWAY_URL ?? "https://preprod.api.andamio.io";

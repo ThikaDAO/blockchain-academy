@@ -52,7 +52,7 @@ h1 {
 
 **Or use AndamioHeading** to decouple semantic level from visual size:
 ```tsx
-import { AndamioHeading } from "~/components/andamio";
+import { AndamioHeading } from "~/ui/components/andamio";
 
 // Semantic h2, visually sized as xl
 <AndamioHeading level={2} size="xl">Section Title</AndamioHeading>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { env } from "~/env";
-import { LandingHero } from "~/components/landing/landing-hero";
+import { LandingHero } from "~/ui/components/landing/landing-hero";
 
 export default function Home() {
   const network = env.NEXT_PUBLIC_CARDANO_NETWORK;

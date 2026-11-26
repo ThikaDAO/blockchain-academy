@@ -1,4 +1,4 @@
-import { AndamioStudioLoading } from "~/components/andamio/andamio-loading";
+import { AndamioStudioLoading } from "~/ui/components/andamio/andamio-loading";
 
 /**
  * Loading state for project studio detail.

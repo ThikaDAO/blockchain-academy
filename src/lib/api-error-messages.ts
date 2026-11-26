@@ -8,8 +8,8 @@
  * - Network errors
  */
 
-import type { ParsedError, ErrorMapEntry } from "~/types/errors";
-import { GatewayError } from "~/lib/gateway";
+import type { ParsedError, ErrorMapEntry } from "~/data/types/errors";
+import { GatewayError } from "~/client-server/gateway";
 
 /**
  * HTTP status code to user-friendly message mapping

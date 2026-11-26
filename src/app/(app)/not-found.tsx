@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { AndamioPageHeader } from "~/components/andamio";
-import { AndamioButton } from "~/components/andamio/andamio-button";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { DashboardIcon } from "~/components/icons";
+import { AndamioPageHeader } from "~/ui/components/andamio";
+import { AndamioButton } from "~/ui/components/andamio/andamio-button";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { DashboardIcon } from "~/ui/components/icons";
 
 /**
  * 404 Not Found boundary for the (app) route group

@@ -1,12 +1,12 @@
 import { Suspense } from "react";
-import { CliAuthFlow } from "~/components/auth/cli-auth-flow";
+import { CliAuthFlow } from "~/ui/components/auth/cli-auth-flow";
 import {
   AndamioCard,
   AndamioCardContent,
-} from "~/components/andamio/andamio-card";
-import { AndamioText } from "~/components/andamio/andamio-text";
-import { AndamioHeading } from "~/components/andamio/andamio-heading";
-import { LoadingIcon, TerminalIcon } from "~/components/icons";
+} from "~/ui/components/andamio/andamio-card";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
+import { AndamioHeading } from "~/ui/components/andamio/andamio-heading";
+import { LoadingIcon, TerminalIcon } from "~/ui/components/icons";
 
 function CliAuthLoading() {
   return (

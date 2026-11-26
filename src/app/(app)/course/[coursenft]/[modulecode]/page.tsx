@@ -3,9 +3,9 @@
 import React, { useMemo } from "react";
 import { useCourseParams } from "~/hooks/use-course-params";
 import Link from "next/link";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { AndamioBadge } from "~/components/andamio/andamio-badge";
-import { AndamioButton } from "~/components/andamio/andamio-button";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
+import { AndamioBadge } from "~/ui/components/andamio/andamio-badge";
+import { AndamioButton } from "~/ui/components/andamio/andamio-button";
 import {
   AndamioPageHeader,
   AndamioSectionHeader,
@@ -16,16 +16,16 @@ import {
   AndamioCardHeader,
   AndamioCardAction,
   AndamioCardIconHeader,
-} from "~/components/andamio";
-import { SettingsIcon, OnChainIcon, AssignmentIcon, NextIcon } from "~/components/icons";
-import { AndamioText } from "~/components/andamio/andamio-text";
+} from "~/ui/components/andamio";
+import { SettingsIcon, OnChainIcon, AssignmentIcon, NextIcon } from "~/ui/components/icons";
+import { AndamioText } from "~/ui/components/andamio/andamio-text";
 import { useCourse, useCourseModule, useSLTs } from "~/hooks/api";
 import { useTeacherCourses } from "~/hooks/api/course/use-course-teacher";
 import { useStudentAssignmentCommitments, getModuleCommitmentStatus } from "~/hooks/api/course/use-student-assignment-commitments";
 import { useStudentCredentials, type StudentCourseCredential } from "~/hooks/api/course/use-student-credentials";
-import { AssignmentStatusBadge } from "~/components/learner/assignment-status-badge";
-import { CourseBreadcrumb } from "~/components/courses/course-breadcrumb";
-import { SLTLessonTable, type CombinedSLTLesson } from "~/components/courses/slt-lesson-table";
+import { AssignmentStatusBadge } from "~/ui/components/learner/assignment-status-badge";
+import { CourseBreadcrumb } from "~/ui/components/courses/course-breadcrumb";
+import { SLTLessonTable, type CombinedSLTLesson } from "~/ui/components/courses/slt-lesson-table";
 
 /**
  * Public page displaying module details with SLTs and lessons

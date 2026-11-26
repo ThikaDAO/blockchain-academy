@@ -2,27 +2,27 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useAndamioAuth } from "~/client-server/auth/use-andamio-auth";
 import { DashboardProvider } from "~/contexts/dashboard-context";
-import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
-import { MyLearning } from "~/components/learner/my-learning";
-import { ProjectUnlockProgress } from "~/components/learner/project-unlock-progress";
-import { MintAccessToken } from "~/components/tx";
-import { WelcomeHero } from "~/components/dashboard/welcome-hero";
-import { GettingStarted } from "~/components/dashboard/getting-started";
-import { AccessTokenConfirmationAlert } from "~/components/dashboard/access-token-confirmation-alert";
-import { OnChainStatus } from "~/components/dashboard/on-chain-status";
-import { AccountDetailsCard } from "~/components/dashboard/account-details";
-import { PendingReviewsSummary } from "~/components/dashboard/pending-reviews-summary";
-import { PendingAssessmentsSummary } from "~/components/dashboard/pending-assessments-summary";
-import { StudentAccomplishments } from "~/components/dashboard/student-accomplishments";
-import { ContributingProjectsSummary } from "~/components/dashboard/contributing-projects-summary";
-import { ManagingProjectsSummary } from "~/components/dashboard/managing-projects-summary";
-import { OwnedCoursesSummary } from "~/components/dashboard/owned-courses-summary";
+import { ConnectWalletGate } from "~/ui/components/auth/connect-wallet-gate";
+import { MyLearning } from "~/ui/components/learner/my-learning";
+import { ProjectUnlockProgress } from "~/ui/components/learner/project-unlock-progress";
+import { MintAccessToken } from "~/ui/components/tx";
+import { WelcomeHero } from "~/ui/components/dashboard/welcome-hero";
+import { GettingStarted } from "~/ui/components/dashboard/getting-started";
+import { AccessTokenConfirmationAlert } from "~/ui/components/dashboard/access-token-confirmation-alert";
+import { OnChainStatus } from "~/ui/components/dashboard/on-chain-status";
+import { AccountDetailsCard } from "~/ui/components/dashboard/account-details";
+import { PendingReviewsSummary } from "~/ui/components/dashboard/pending-reviews-summary";
+import { PendingAssessmentsSummary } from "~/ui/components/dashboard/pending-assessments-summary";
+import { StudentAccomplishments } from "~/ui/components/dashboard/student-accomplishments";
+import { ContributingProjectsSummary } from "~/ui/components/dashboard/contributing-projects-summary";
+import { ManagingProjectsSummary } from "~/ui/components/dashboard/managing-projects-summary";
+import { OwnedCoursesSummary } from "~/ui/components/dashboard/owned-courses-summary";
 import {
   PostMintAuthPrompt,
   checkAndClearJustMintedFlag,
-} from "~/components/dashboard/post-mint-auth-prompt";
+} from "~/ui/components/dashboard/post-mint-auth-prompt";
 
 export default function DashboardPage() {
   const router = useRouter();

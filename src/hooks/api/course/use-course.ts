@@ -22,16 +22,16 @@
  */
 
 import { useQuery } from "@tanstack/react-query";
-// Import directly from gateway.ts to avoid circular dependency with ~/types/generated
+// Import directly from gateway.ts to avoid circular dependency with ~/data/types/generated
 import type {
   MergedCourseDetail,
   MergedCourseDetailResponse,
   MergedCourseListItem,
   MergedCoursesResponse,
   CourseModule as ApiCourseModule,
-} from "~/types/generated/gateway";
+} from "~/data/types/generated/gateway";
 import { type CourseModule } from "./use-course-module";
-import { GATEWAY_API_BASE } from "~/lib/api-utils";
+import { GATEWAY_API_BASE } from "~/client-server/api-utils";
 
 // =============================================================================
 // App-Level Types (exported for components)
