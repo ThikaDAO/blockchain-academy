@@ -15,14 +15,14 @@ Forkable Cardano dApp starter built on the Andamio Protocol. Course creation, cr
 # Fork this repo, then:
 git clone https://github.com/YOUR-USERNAME/andamio-app-template.git
 cd andamio-app-template
-npm install
+bun install
 cp .env.example .env
-npm run dev
+bun run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000). The app connects to Andamio APIs — no local backend needed.
 
-**Requires**: Node.js 20+
+**Requires**: [Bun](https://bun.sh) 1.3+ (this repo ships a `bun.lock`; `packageManager` is pinned)
 
 ## Environment
 
@@ -36,12 +36,12 @@ NEXT_PUBLIC_CARDANO_NETWORK="preprod"
 
 | Script | What it does |
 |--------|-------------|
-| `npm run dev` | Dev server with Turbopack |
-| `npm run build` | Production build |
-| `npm run check` | Lint + typecheck |
-| `npm run test:unit` | Run unit tests (`*.test.ts`/`*.test.tsx` under `src/`) |
-| `npm run generate:types` | Regenerate API types from gateway spec |
-| `npm run preview` | Build + start locally |
+| `bun run dev` | Dev server with Turbopack |
+| `bun run build` | Production build |
+| `bun run check` | Lint + typecheck |
+| `bun run test:unit` | Run unit tests (`*.test.ts`/`*.test.tsx` under `src/`) |
+| `bun run generate:types` | Regenerate API types from gateway spec |
+| `bun run preview` | Build + start locally |
 
 ## Tech Stack
 

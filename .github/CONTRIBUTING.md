@@ -23,7 +23,7 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 2. **Install dependencies**
    ```bash
-   npm install
+   bun install
    ```
 
 3. **Configure environment**
@@ -34,7 +34,7 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 4. **Start development server**
    ```bash
-   npm run dev
+   bun run dev
    ```
 
 5. **Open the app**
@@ -70,8 +70,8 @@ This project uses:
 Run checks before committing:
 
 ```bash
-npm run check       # Lint + type check
-npm run format:write  # Auto-format code
+bun run check       # Lint + type check
+bun run format:write  # Auto-format code
 ```
 
 ### Commit Messages
@@ -129,8 +129,8 @@ Examples:
 ## Testing
 
 Currently, the project relies on:
-- TypeScript type checking (`npm run typecheck`)
-- ESLint for code quality (`npm run lint`)
+- TypeScript type checking (`bun run typecheck`)
+- ESLint for code quality (`bun run lint`)
 - Manual testing with Cardano wallet on preprod network
 
 ## Documentation
@@ -145,7 +145,7 @@ When making changes:
 
 1. **Create a feature branch** from `main`
 2. **Make your changes** following the guidelines above
-3. **Run all checks** (`npm run check`)
+3. **Run all checks** (`bun run check`)
 4. **Update documentation** as needed
 5. **Submit a PR** with a clear description
 

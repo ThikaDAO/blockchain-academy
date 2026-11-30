@@ -237,7 +237,7 @@ The wrappers live in `src/components/andamio/` and are referenced ~200 times acr
 
 **Option A — IDE rename (recommended).** Open `src/components/andamio/index.ts`, then for each exported wrapper name (`AndamioButton`, `AndamioCard`, etc.) right-click → *Rename Symbol* (F2 in VS Code). TypeScript updates every import site automatically. Slow but airtight.
 
-**Option B — scoped sed.** Faster, but read the guards carefully and run `npm run check` after.
+**Option B — scoped sed.** Faster, but read the guards carefully and run `bun run check` after.
 
 ```bash
 # 1. Rename the wrapper exports in src/components/andamio/ itself.
@@ -260,13 +260,13 @@ find src -type f \( -name "*.ts" -o -name "*.tsx" \) \
   -exec sed -i '' 's|components/andamio|components/app|g' {} +
 
 # 4. Verify nothing broke.
-npm run check
+bun run check
 ```
 
 **Notes on the guards**:
 - The lowercase `andamio-` in `@andamio/core`, `@andamio/datum-utils`, and `andamio-auth.ts` is naturally skipped because the regex starts with capital `A`.
 - `useAndamioAuth` would otherwise match (the `A` in `Auth` satisfies `[A-Z]`), so it's excluded by the `!` line filter — leaving the auth hook untouched.
-- `src/types/generated/` is regenerated from the OpenAPI spec, so any rename inside would be silently undone on the next `npm run generate:types`.
+- `src/types/generated/` is regenerated from the OpenAPI spec, so any rename inside would be silently undone on the next `bun run generate:types`.
 
 **Cross-platform**: `sed -i ''` is BSD/macOS syntax. On Linux/WSL drop the empty string: `sed -i 's/...'`.
 
@@ -361,13 +361,13 @@ After customization, verify your changes:
 
 ```bash
 # Type check
-npm run typecheck
+bun run typecheck
 
 # Build
-npm run build
+bun run build
 
 # Start dev server
-npm run dev
+bun run dev
 ```
 
 Then visually check:

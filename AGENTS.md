@@ -14,7 +14,7 @@ Cardano dApp starter: Next.js 15, tRPC v11, Tailwind CSS v4, Mesh SDK, shadcn/ui
 
 ### Types
 - **Always** import from `~/types/generated` - never define API types locally
-- Regenerate: `npm run generate:types`
+- Regenerate: `bun run generate:types`
 
 ### Variable Naming
 - **Never** use `module` as a variable name → use `courseModule`
@@ -115,9 +115,9 @@ Wallet addresses: Convert hex to bech32 using `core.Address.fromString().toBech3
 ## Development
 
 ```bash
-npm run dev          # Start dev server
-npm run typecheck    # Type check
-npm run generate:types  # Regenerate API types
+bun run dev          # Start dev server
+bun run typecheck    # Type check
+bun run generate:types  # Regenerate API types
 ```
 
 ## Environment Variables
@@ -142,3 +142,13 @@ This repo includes [Agent Skills](https://agentskills.io) — portable instructi
 | `/task-lifecycle` | The commit → submit → review → assess flow and how to adapt it |
 
 Skills are in `.skills/*/SKILL.md`. See the [Agent Skills spec](https://agentskills.io/specification) for the format.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
