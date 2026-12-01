@@ -17,6 +17,7 @@ import { useCourseParams } from "~/hooks/use-course-params";
 import { UserCourseStatus } from "~/components/learner/user-course-status";
 import { OnChainSltsBadge } from "~/components/courses/on-chain-slts-viewer";
 import { CourseBreadcrumb } from "~/components/courses/course-breadcrumb";
+import { formatCohortSpine, getNextCohort } from "~/config/cohorts";
 import { CourseModuleCard } from "~/components/courses/course-module-card";
 import { useCourse, useCourseModules, useTeacherCourseModules } from "~/hooks/api";
 import { useStudentAssignmentCommitments, getModuleCommitmentStatus, groupCommitmentsByModule } from "~/hooks/api/course/use-student-assignment-commitments";
@@ -111,6 +112,7 @@ function CourseDetailContent() {
   // Flattened course data from hook - direct access to fields
   const courseTitle = course.title ?? "Course";
   const courseDescription = course.description;
+  const cohort = getNextCohort(courseId);
 
   // Empty modules state
   if (resolvedModules.length === 0) {
@@ -155,6 +157,11 @@ function CourseDetailContent() {
           <OnChainSltsBadge courseId={courseId} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {cohort && (
+            <AndamioBadge variant="outline" className="gap-1.5 text-xs font-normal">
+              {formatCohortSpine(cohort)}
+            </AndamioBadge>
+          )}
           <AndamioBadge variant="secondary" className="gap-1.5 text-xs font-normal">
             <CourseIcon className="h-3.5 w-3.5" />
             {resolvedModules.length} {resolvedModules.length === 1 ? "module" : "modules"}
