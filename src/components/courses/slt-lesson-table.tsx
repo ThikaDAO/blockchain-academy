@@ -1,17 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { CourseIcon, SuccessIcon, NextIcon } from "~/components/icons";
-import { AndamioBadge } from "~/components/andamio/andamio-badge";
-import { AndamioButton } from "~/components/andamio/andamio-button";
-import { AndamioText } from "~/components/andamio/andamio-text";
+import { CourseIcon, NextIcon, SuccessIcon } from "~/components/icons";
 import { AndamioEmptyState } from "~/components/andamio";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "~/components/ui/accordion";
 import { type CourseModule } from "~/hooks/api";
 
 /**
@@ -46,11 +37,13 @@ export interface SLTLessonTableProps {
 }
 
 /**
- * SLTAccordion - Displays learning targets as expandable accordion items
+ * The module's reading order: one row per learning target, each row a link.
  *
- * SLTs are the primary hierarchy. Expanding an SLT reveals its lesson
- * (if one exists) as a compact card with title, description, media badges,
- * and "Open Lesson" link. SLTs without lessons show a muted message.
+ * This was an accordion, and expanding a target revealed a card with the lesson
+ * title and an "Open Lesson" button. Two clicks to start reading, and the card
+ * repeated what the row already said: "I can find a bug in the Cardano XP app."
+ * expanded to "Finding a Bug". The row is the link now, labelled with the target
+ * the learner is being asked to meet, not with a lesson title that paraphrases it.
  */
 export function SLTLessonTable({
   data,
@@ -67,78 +60,63 @@ export function SLTLessonTable({
       <AndamioEmptyState
         icon={CourseIcon}
         title="No learning targets defined for this module"
-        className="border rounded-md"
+        className="rounded-md border"
       />
     );
   }
 
   return (
-    <Accordion type="multiple">
+    <ul className="divide-border divide-y">
       {data.map((item) => {
         const isOnChain = onChainSltTexts.has(item.slt_text);
         const hasLesson = !!item.lesson;
+        const isRead = read.has(item.module_index);
+        const href = `/course/${courseId}/${moduleCode}/${item.module_index}`;
+
+        const row = (
+          <>
+            <span className="text-muted-foreground w-5 shrink-0 font-mono text-xs tabular-nums">
+              {item.module_index}
+            </span>
+            <span className="min-w-0 flex-1 text-sm">{item.slt_text}</span>
+            {isOnChain && (
+              <SuccessIcon
+                className="text-primary h-3.5 w-3.5 shrink-0"
+                aria-label="Verified on-chain"
+              />
+            )}
+            {isRead && (
+              <span className="text-muted-foreground shrink-0 font-mono text-[10px] tracking-wide uppercase">
+                Read
+              </span>
+            )}
+            {hasLesson ? (
+              <NextIcon className="text-muted-foreground h-4 w-4 shrink-0" />
+            ) : (
+              <span className="text-muted-foreground shrink-0 text-xs">
+                No lesson
+              </span>
+            )}
+          </>
+        );
 
         return (
-          <AccordionItem key={item.slt_id} value={item.slt_id}>
-            <AccordionTrigger className="gap-3 hover:no-underline">
-              <div className="flex items-center gap-3 text-left">
-                <AndamioBadge variant="outline" className="font-mono text-xs shrink-0">
-                  {item.module_index}
-                </AndamioBadge>
-                {isOnChain && (
-                  <span title="Verified on-chain">
-                    <SuccessIcon className="h-3.5 w-3.5 text-primary shrink-0" />
-                  </span>
-                )}
-                <span className="font-medium">{item.slt_text}</span>
-                {read.has(item.module_index) && (
-                  <AndamioBadge variant="secondary" className="ml-auto shrink-0 text-[10px]">
-                    <SuccessIcon className="mr-1 h-3 w-3" />
-                    Read
-                  </AndamioBadge>
-                )}
+          <li key={item.slt_id}>
+            {hasLesson ? (
+              <Link
+                href={href}
+                className="hover:bg-muted/60 focus-visible:ring-ring -mx-2 flex items-center gap-3 rounded-md px-2 py-3 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              >
+                {row}
+              </Link>
+            ) : (
+              <div className="flex items-center gap-3 px-2 py-3 opacity-60">
+                {row}
               </div>
-            </AccordionTrigger>
-            <AccordionContent>
-              {hasLesson ? (
-                <div className="rounded-lg border bg-muted/30 p-4 ml-8">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                    <div className="flex-1 space-y-1">
-                      <AndamioText className="font-medium">
-                        {item.lesson!.title ?? `Lesson ${item.module_index}`}
-                      </AndamioText>
-                      {item.lesson!.description && (
-                        <AndamioText variant="small" className="line-clamp-2">
-                          {item.lesson!.description}
-                        </AndamioText>
-                      )}
-                      {(item.lesson!.image_url || item.lesson!.video_url) && (
-                        <div className="flex gap-1 pt-1">
-                          {item.lesson!.image_url && (
-                            <AndamioBadge variant="outline" className="text-xs">Image</AndamioBadge>
-                          )}
-                          {item.lesson!.video_url && (
-                            <AndamioBadge variant="outline" className="text-xs">Video</AndamioBadge>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                    <Link href={`/course/${courseId}/${moduleCode}/${item.module_index}`}>
-                      <AndamioButton variant="outline" size="sm" rightIcon={<NextIcon className="h-3.5 w-3.5" />}>
-                        Open Lesson
-                      </AndamioButton>
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <AndamioText variant="muted" className="ml-8 text-sm italic">
-                  No lesson available for this learning target
-                </AndamioText>
-              )}
-            </AccordionContent>
-          </AccordionItem>
+            )}
+          </li>
         );
       })}
-    </Accordion>
+    </ul>
   );
 }
