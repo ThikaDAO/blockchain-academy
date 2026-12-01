@@ -6,7 +6,10 @@ import { useAddress } from "@meshsdk/react";
 
 import { AndamioText } from "~/components/andamio/andamio-text";
 import { AndamioButton } from "~/components/andamio/andamio-button";
-import { AndamioCard, AndamioCardContent } from "~/components/andamio/andamio-card";
+import {
+  AndamioCard,
+  AndamioCardContent,
+} from "~/components/andamio/andamio-card";
 import { CopyIcon, NextIcon, WalletIcon } from "~/components/icons";
 import { formatAda, useWalletBalance } from "~/hooks/wallet/use-wallet-balance";
 import { ReceiveDialog } from "./receive-dialog";
@@ -22,7 +25,8 @@ import { SendDialog } from "./send-dialog";
  */
 export function WalletBalanceCard() {
   const address = useAddress();
-  const { lovelace, tokens, singleCopies, isLoading, error } = useWalletBalance();
+  const { lovelace, tokens, singleCopies, isLoading, error } =
+    useWalletBalance();
   const [sendOpen, setSendOpen] = React.useState(false);
   const [receiveOpen, setReceiveOpen] = React.useState(false);
 
@@ -46,14 +50,17 @@ export function WalletBalanceCard() {
         <AndamioCardContent className="space-y-4 py-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
-              <AndamioText variant="small" className="font-mono uppercase tracking-wide text-muted-foreground">
+              <AndamioText
+                variant="small"
+                className="text-muted-foreground font-mono tracking-wide uppercase"
+              >
                 Balance
               </AndamioText>
               <div className="flex items-baseline gap-2">
                 <span className="text-3xl font-semibold tabular-nums">
                   {isLoading ? "—" : formatAda(lovelace)}
                 </span>
-                <span className="text-sm text-muted-foreground">ADA</span>
+                <span className="text-muted-foreground text-sm">ADA</span>
               </div>
               <AndamioText variant="small" className="text-muted-foreground">
                 {tokens.length} {tokens.length === 1 ? "token" : "tokens"} ·{" "}
@@ -81,10 +88,10 @@ export function WalletBalanceCard() {
             aria-label="Copy wallet address"
           >
             <span className="flex min-w-0 items-center gap-2">
-              <WalletIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+              <WalletIcon className="text-muted-foreground h-3.5 w-3.5 shrink-0" />
               <span className="truncate font-mono text-xs">{shortAddress}</span>
             </span>
-            <CopyIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <CopyIcon className="text-muted-foreground h-3.5 w-3.5 shrink-0" />
           </button>
 
           {error && (
@@ -106,19 +113,29 @@ export function WalletAssetRow({
   name,
   quantity,
   policyId,
+  label,
 }: {
   name: string;
   quantity: string;
   policyId: string;
+  /** What this asset provably is, e.g. "Access token". */
+  label?: string;
 }) {
   return (
     <div className="flex items-center gap-3 py-2.5">
       <span className="bg-muted flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
-        <WalletIcon className="h-3.5 w-3.5 text-muted-foreground" />
+        <WalletIcon className="text-muted-foreground h-3.5 w-3.5" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm">{name}</p>
-        <p className="truncate font-mono text-[10px] text-muted-foreground">
+        <p className="truncate text-sm">
+          {name}
+          {label && (
+            <span className="bg-muted text-muted-foreground ml-2 rounded px-1.5 py-0.5 text-[10px] font-normal">
+              {label}
+            </span>
+          )}
+        </p>
+        <p className="text-muted-foreground truncate font-mono text-[10px]">
           {policyId.slice(0, 16)}…
         </p>
       </div>
@@ -142,12 +159,15 @@ export function WalletAssetEmpty({
   return (
     <div className="border-border rounded-md border border-dashed px-4 py-8 text-center">
       <AndamioText className="text-sm font-medium">{title}</AndamioText>
-      <AndamioText variant="small" className="mx-auto mt-1 max-w-sm text-muted-foreground">
+      <AndamioText
+        variant="small"
+        className="text-muted-foreground mx-auto mt-1 max-w-sm"
+      >
         {description}
       </AndamioText>
       <a
         href={href}
-        className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+        className="text-primary mt-3 inline-flex items-center gap-1 text-sm font-medium hover:underline"
       >
         {cta}
         <NextIcon className="h-3.5 w-3.5" />

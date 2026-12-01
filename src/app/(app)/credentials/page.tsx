@@ -129,7 +129,7 @@ export default function CredentialsPage() {
         {(
           [
             ["assets", `Assets (${wallet.tokens.length})`],
-            ["single", `Single-copy (${wallet.singleCopies.length})`],
+            ["single", `NFTs (${wallet.singleCopies.length})`],
             ["credentials", `Credentials (${completedCourses.length})`],
           ] as const
         ).map(([key, label]) => (
@@ -173,8 +173,8 @@ export default function CredentialsPage() {
         <div className="divide-border divide-y">
           {wallet.singleCopies.length === 0 ? (
             <WalletAssetEmpty
-              title="Nothing single-copy yet"
-              description="Credentials and one-of-one assets show here. A single copy is a heuristic, not a promise: without metadata the app cannot tell an NFT from a token you hold one of."
+              title="No NFTs yet"
+              description="Credentials, access tokens and one-of-one assets show here, meaning anything you hold exactly one of."
               href="/course"
               cta="Earn your first credential"
             />
@@ -185,6 +185,7 @@ export default function CredentialsPage() {
                 name={asset.name}
                 quantity="1"
                 policyId={asset.policyId}
+                label={asset.isAccessToken ? "Access token" : undefined}
               />
             ))
           )}

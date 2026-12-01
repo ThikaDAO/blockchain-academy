@@ -3,12 +3,16 @@
 import React from "react";
 import { useAssets, useLovelace } from "@meshsdk/react";
 
+import { env } from "~/env";
+
 export interface WalletToken {
   unit: string;
   policyId: string;
   /** Decoded asset name when it is printable, otherwise the hex suffix. */
   name: string;
   quantity: bigint;
+  /** The Andamio access token: the one asset the app can name with certainty. */
+  isAccessToken: boolean;
 }
 
 export interface WalletBalance {
@@ -17,11 +21,12 @@ export interface WalletBalance {
   /** Fungible-looking assets: anything held in more than one copy. */
   tokens: WalletToken[];
   /**
-   * Single-copy assets.
+   * Assets held exactly once: NFTs, credentials, access tokens.
    *
    * A heuristic, stated as one: without on-chain metadata there is no reliable
    * way to tell a one-of-one NFT from a fungible token you happen to hold exactly
-   * one of. The label in the UI says so rather than claiming certainty.
+   * one of. The UI names it NFTs because that is what it almost always is, and
+   * labels the one case it can prove.
    */
   singleCopies: WalletToken[];
   isLoading: boolean;
@@ -31,7 +36,9 @@ export interface WalletBalance {
 function decodeName(hex: string): string {
   if (!hex) return "(no name)";
   try {
-    const bytes = new Uint8Array(hex.match(/.{1,2}/g)?.map((b) => parseInt(b, 16)) ?? []);
+    const bytes = new Uint8Array(
+      hex.match(/.{1,2}/g)?.map((b) => parseInt(b, 16)) ?? [],
+    );
     const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     // Printable ASCII only: plenty of assets carry binary names.
     return /^[\x20-\x7e]+$/.test(text) ? text : hex.slice(0, 12);
@@ -71,6 +78,8 @@ export function useWalletBalance(): WalletBalance {
           policyId: asset.policyId,
           name: decodeName(asset.assetName ?? ""),
           quantity,
+          isAccessToken:
+            asset.policyId === env.NEXT_PUBLIC_ACCESS_TOKEN_POLICY_ID,
         };
         if (quantity === BigInt(1)) singleCopies.push(entry);
         else tokens.push(entry);
@@ -78,7 +87,9 @@ export function useWalletBalance(): WalletBalance {
       tokens = tokens.sort((a, b) => (a.name > b.name ? 1 : -1));
       singleCopies = singleCopies.sort((a, b) => (a.name > b.name ? 1 : -1));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Could not read the wallet");
+      setError(
+        caught instanceof Error ? caught.message : "Could not read the wallet",
+      );
     }
 
     return {
@@ -97,7 +108,9 @@ export function formatAda(lovelace: bigint, decimals = 2): string {
   const whole = lovelace / BigInt(1_000_000);
   const fraction = lovelace % BigInt(1_000_000);
   const frac = fraction.toString().padStart(6, "0").slice(0, decimals);
-  const wholeWithCommas = whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const wholeWithCommas = whole
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return decimals > 0 ? `${wholeWithCommas}.${frac}` : wholeWithCommas;
 }
 
