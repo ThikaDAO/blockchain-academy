@@ -229,7 +229,12 @@ export default function LessonDetailPage() {
           courseId={courseId}
           moduleCode={moduleCode}
         />
-        <ReadingScrubber metrics={metrics} onSeek={seek} />
+        <ReadingScrubber
+          metrics={metrics}
+          onSeek={seek}
+          lessonPosition={lessonPosition}
+          totalLessons={totalLessons}
+        />
       </div>
     </div>
   );
