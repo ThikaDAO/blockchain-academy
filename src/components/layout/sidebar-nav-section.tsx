@@ -72,9 +72,11 @@ export function SidebarNavSection({
         level={3}
         size="base"
         className={cn(
-          "px-2 font-medium uppercase tracking-wider mb-1",
+          "mb-1 px-2 font-medium tracking-wider uppercase",
           styles.sectionHeaderSize,
-          section.muted ? "text-muted-foreground/50" : "text-muted-foreground/70"
+          section.muted
+            ? "text-muted-foreground/50"
+            : "text-muted-foreground/70",
         )}
       >
         {section.title}
@@ -122,7 +124,7 @@ function SidebarNavItem({
   const content = (
     <div
       className={cn(
-        "group flex items-center rounded-md transition-standard cursor-pointer select-none",
+        "group transition-standard flex cursor-pointer items-center rounded-md select-none",
         styles.itemPadding,
         styles.fontSize,
         styles.gap,
@@ -130,7 +132,7 @@ function SidebarNavItem({
         isActive
           ? "bg-sidebar-accent text-sidebar-accent-foreground"
           : "text-muted-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
-        muted && !isActive && "opacity-60"
+        muted && !isActive && "opacity-60",
       )}
     >
       <Icon
@@ -139,22 +141,22 @@ function SidebarNavItem({
           styles.iconSize,
           isActive
             ? "text-primary"
-            : "text-muted-foreground group-hover:text-sidebar-foreground"
+            : "text-muted-foreground group-hover:text-sidebar-foreground",
         )}
       />
 
       {showDescription ? (
-        <div className="flex-1 min-w-0">
+        <div className="min-w-0 flex-1">
           <span
             className={cn(
               "block truncate",
-              isActive && "font-medium text-sidebar-foreground"
+              isActive && "text-sidebar-foreground font-medium",
             )}
           >
             {item.name}
           </span>
           {item.description && (
-            <span className="block text-[11px] text-muted-foreground truncate">
+            <span className="text-muted-foreground block truncate text-[11px]">
               {item.description}
             </span>
           )}
@@ -163,8 +165,8 @@ function SidebarNavItem({
         <span
           className={cn(
             "truncate",
-            isActive && "font-medium text-sidebar-foreground",
-            muted && !isActive && "font-normal"
+            isActive && "text-sidebar-foreground font-medium",
+            muted && !isActive && "font-normal",
           )}
         >
           {item.name}
@@ -174,8 +176,8 @@ function SidebarNavItem({
       {isActive && (
         <NextIcon
           className={cn(
-            "text-muted-foreground flex-shrink-0 ml-auto",
-            variant === "desktop" ? "h-3 w-3" : "h-4 w-4"
+            "text-muted-foreground ml-auto flex-shrink-0",
+            variant === "desktop" ? "h-3 w-3" : "h-4 w-4",
           )}
         />
       )}
