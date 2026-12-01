@@ -54,7 +54,10 @@ export function ReadingScrubber({
   };
 
   return (
-    <div className="border-border bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky bottom-0 z-20 border-t backdrop-blur">
+    // Opaque on purpose: a translucent bar sits over whatever is behind it, and
+    // the orange assignment button smears through as a pink block. Nothing here
+    // needs to be see-through.
+    <div className="border-border bg-background sticky bottom-0 z-20 border-t">
       <div className="mx-auto flex w-full max-w-[46rem] items-center gap-4 px-4 py-2">
         <div
           ref={trackRef}
