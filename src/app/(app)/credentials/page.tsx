@@ -4,6 +4,8 @@ import React, { useMemo } from "react";
 import Link from "next/link";
 import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
 import { useStudentCourses } from "~/hooks/api";
+import { useStudentCredentials } from "~/hooks/api/course/use-student-credentials";
+import { CredentialBadgeCard } from "~/components/learner/credential-badge-card";
 import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
 import {
   AndamioPageHeader,
@@ -45,6 +47,21 @@ export default function CredentialsPage() {
     if (!studentCourses) return [];
     return studentCourses.filter((course) => course.enrollmentStatus === "completed");
   }, [studentCourses]);
+
+  // Awards, as (course policy id, SLT hash) pairs. The badge service renders
+  // exactly this pair, so nothing else is needed to show the artifact.
+  const { data: courseCredentials } = useStudentCredentials();
+  const badges = useMemo(
+    () =>
+      (courseCredentials ?? []).flatMap((entry) =>
+        entry.claimedCredentials.map((sltHash) => ({
+          courseId: entry.courseId,
+          courseTitle: entry.courseTitle,
+          sltHash,
+        })),
+      ),
+    [courseCredentials],
+  );
 
   // Not authenticated state
   if (!isAuthenticated || !user) {
@@ -168,6 +185,30 @@ export default function CredentialsPage() {
           </div>
         </AndamioCardContent>
       </AndamioCard>
+
+      {/* Badges: the artifact, not a row with an "Earned" badge. Rendered from the
+          policy id and SLT hash the credentials endpoint already returns. */}
+      {badges.length > 0 && (
+        <div className="space-y-3">
+          <div>
+            <AndamioText className="text-sm font-medium">Your badges</AndamioText>
+            <AndamioText variant="small" className="text-muted-foreground">
+              Each badge encodes its course policy and credential hash in the artwork,
+              so anyone can check it without a wallet.
+            </AndamioText>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {badges.map((badge) => (
+              <CredentialBadgeCard
+                key={`${badge.courseId}.${badge.sltHash}`}
+                policyId={badge.courseId}
+                sltHash={badge.sltHash}
+                courseTitle={badge.courseTitle}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Credentials Grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
