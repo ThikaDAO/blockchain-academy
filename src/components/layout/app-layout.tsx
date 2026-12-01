@@ -2,7 +2,7 @@
 
 import React from "react";
 import { AppSidebar } from "./app-sidebar";
-import { AuthStatusBar } from "./auth-status-bar";
+import { AppHeader } from "./app-header";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -12,14 +12,14 @@ interface AppLayoutProps {
  * Professional full-screen app layout with responsive design
  * - Mobile: Hamburger menu in status bar, full-width content
  * - Desktop (md+): Sidebar on left, content on right
- * - Minimal status bar at top
+ * - No top bar on desktop; mobile gets a 48px header
  * - Spacious main content area with refined padding
  */
 export function AppLayout({ children }: AppLayoutProps) {
   return (
     <div className="bg-background flex h-screen w-full flex-col overflow-hidden overscroll-none">
-      {/* Status Bar - Minimal height */}
-      <AuthStatusBar />
+      {/* Mobile header. Desktop has no top bar: the rail carries navigation and identity. */}
+      <AppHeader />
 
       {/* Main Container */}
       <div className="flex min-h-0 flex-1 overflow-hidden">

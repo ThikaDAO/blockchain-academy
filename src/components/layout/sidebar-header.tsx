@@ -71,19 +71,19 @@ export function SidebarHeader({
     return (
       <div
         className={cn(
-          "flex items-center gap-2.5 border-b border-sidebar-border px-3",
+          "border-sidebar-border flex items-center gap-2.5 border-b px-3",
           headerHeight,
-          className
+          className,
         )}
       >
-        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground flex-shrink-0">
+        <div className="bg-primary text-primary-foreground flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md">
           <ModuleIcon className="h-3.5 w-3.5" />
         </div>
-        <Link href={linkHref} className="flex flex-col min-w-0">
-          <span className="text-sm font-semibold text-sidebar-foreground truncate">
+        <Link href={linkHref} className="flex min-w-0 flex-col">
+          <span className="text-sidebar-foreground truncate text-sm font-semibold">
             {BRANDING.name}
           </span>
-          <span className="text-[9px] text-muted-foreground truncate leading-tight">
+          <span className="text-muted-foreground truncate text-[9px] leading-tight">
             {subtitle}
           </span>
         </Link>
@@ -95,9 +95,9 @@ export function SidebarHeader({
   return (
     <div
       className={cn(
-        "flex items-center border-b border-sidebar-border px-3",
+        "border-sidebar-border flex items-center border-b px-3",
         headerHeight,
-        className
+        className,
       )}
     >
       <Link href={linkHref}>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
-import { AuthStatusBar } from "./auth-status-bar";
+import { AppHeader } from "./app-header";
 import { AppSidebar } from "./app-sidebar";
 import {
   StudioHeader,
@@ -53,7 +53,7 @@ export function StudioLayout({
   initialActions,
 }: StudioLayoutProps) {
   const [breadcrumbs, setBreadcrumbs] = useState<BreadcrumbItem[] | undefined>(
-    initialBreadcrumbs
+    initialBreadcrumbs,
   );
   const [title, setTitle] = useState<string | undefined>(initialTitle);
   const [status, setStatusState] = useState<string | undefined>(initialStatus);
@@ -65,12 +65,13 @@ export function StudioLayout({
   const setStatus = useCallback(
     (
       newStatus: string,
-      variant: "default" | "secondary" | "destructive" | "outline" = "secondary"
+      variant:
+        "default" | "secondary" | "destructive" | "outline" = "secondary",
     ) => {
       setStatusState(newStatus);
       setStatusVariant(variant);
     },
-    []
+    [],
   );
 
   const contextValue: StudioHeaderContextValue = {
@@ -82,9 +83,9 @@ export function StudioLayout({
 
   return (
     <StudioHeaderContext.Provider value={contextValue}>
-      <div className="flex h-screen w-full flex-col overflow-hidden overscroll-none bg-background">
-        {/* Status Bar - Same as main app */}
-        <AuthStatusBar />
+      <div className="bg-background flex h-screen w-full flex-col overflow-hidden overscroll-none">
+        {/* Mobile header - Same as main app */}
+        <AppHeader />
 
         {/* Main Container */}
         <div className="flex min-h-0 flex-1 overflow-hidden">

@@ -31,7 +31,10 @@ export function MobileNav() {
 
   // Same role-derived navigation as the desktop sidebar
   const { isOperator } = useViewerRoles();
-  const navigationSections = getNavigationSections({ isAuthenticated, isOperator });
+  const navigationSections = getNavigationSections({
+    isAuthenticated,
+    isOperator,
+  });
 
   const handleNavigate = () => {
     setOpen(false);
@@ -43,7 +46,7 @@ export function MobileNav() {
         <AndamioButton
           variant="ghost"
           size="sm"
-          className="text-primary-foreground/80 hover:text-primary-foreground h-10 w-10 p-0 md:hidden"
+          className="text-foreground hover:bg-muted h-9 w-9 p-0 md:hidden"
           aria-label="Open navigation menu"
         >
           <MenuIcon className="h-4 w-4" />
@@ -83,7 +86,7 @@ export function MobileNav() {
           <SidebarUserSection
             variant="expanded"
             showDisconnect
-            onDisconnect={handleNavigate}
+            onSignOut={handleNavigate}
             className="border-t-0"
           />
         </SheetFooter>
