@@ -118,6 +118,11 @@ export interface NavSection {
   items: NavItem[];
   /** Whether this section requires authentication to show */
   requiresAuth?: boolean;
+  /**
+   * Whether this section requires an operator role (owns, teaches or manages
+   * something). Roles come from on-chain membership, not a setting.
+   */
+  requiresOperator?: boolean;
   /** Whether to render section in a smaller/muted style (e.g., dev tools) */
   muted?: boolean;
 }

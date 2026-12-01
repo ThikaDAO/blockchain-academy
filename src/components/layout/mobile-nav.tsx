@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useViewerRoles } from "~/hooks/api/use-viewer-roles";
 import { AndamioButton } from "~/components/andamio/andamio-button";
 import {
   Sheet,
@@ -28,8 +29,9 @@ export function MobileNav() {
   const { isAuthenticated } = useAndamioAuth();
   const [open, setOpen] = useState(false);
 
-  // Get navigation sections filtered by auth state (same as desktop)
-  const navigationSections = getNavigationSections(isAuthenticated);
+  // Same role-derived navigation as the desktop sidebar
+  const { isOperator } = useViewerRoles();
+  const navigationSections = getNavigationSections({ isAuthenticated, isOperator });
 
   const handleNavigate = () => {
     setOpen(false);

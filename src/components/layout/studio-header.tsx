@@ -87,6 +87,19 @@ export function StudioHeader({
             )}
           </div>
 
+          {/* Mode marker + way back to the learner shell */}
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <AndamioBadge variant="secondary" className="text-[10px] h-5 hidden sm:inline-flex">
+              Operator
+            </AndamioBadge>
+            <Link
+              href="/dashboard"
+              className="text-xs text-muted-foreground hover:text-foreground whitespace-nowrap"
+            >
+              Back to learning
+            </Link>
+          </div>
+
           {/* Right: Actions */}
           {actions && (
             <div className="flex items-center gap-2 flex-shrink-0">

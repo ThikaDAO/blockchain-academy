@@ -13,12 +13,8 @@ import { GettingStarted } from "~/components/dashboard/getting-started";
 import { AccessTokenConfirmationAlert } from "~/components/dashboard/access-token-confirmation-alert";
 import { OnChainStatus } from "~/components/dashboard/on-chain-status";
 import { AccountDetailsCard } from "~/components/dashboard/account-details";
-import { PendingReviewsSummary } from "~/components/dashboard/pending-reviews-summary";
-import { PendingAssessmentsSummary } from "~/components/dashboard/pending-assessments-summary";
 import { StudentAccomplishments } from "~/components/dashboard/student-accomplishments";
 import { ContributingProjectsSummary } from "~/components/dashboard/contributing-projects-summary";
-import { ManagingProjectsSummary } from "~/components/dashboard/managing-projects-summary";
-import { OwnedCoursesSummary } from "~/components/dashboard/owned-courses-summary";
 import {
   PostMintAuthPrompt,
   checkAndClearJustMintedFlag,
@@ -109,19 +105,6 @@ export default function DashboardPage() {
           <div className="grid gap-6 md:grid-cols-2">
             <StudentAccomplishments accessTokenAlias={user.accessTokenAlias} />
             <OnChainStatus accessTokenAlias={user.accessTokenAlias} />
-          </div>
-        </section>
-
-        {/* Teaching & Managing */}
-        <section className="space-y-4">
-          <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
-            Teaching & Managing
-          </h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            <PendingReviewsSummary accessTokenAlias={user.accessTokenAlias} />
-            <PendingAssessmentsSummary accessTokenAlias={user.accessTokenAlias} />
-            <OwnedCoursesSummary accessTokenAlias={user.accessTokenAlias} />
-            <ManagingProjectsSummary accessTokenAlias={user.accessTokenAlias} />
           </div>
         </section>
 
