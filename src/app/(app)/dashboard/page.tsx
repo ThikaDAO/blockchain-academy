@@ -4,11 +4,10 @@ import React from "react";
 import { useRouter } from "next/navigation";
 import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
 import { DashboardProvider } from "~/contexts/dashboard-context";
+import { LearnerHomeTop } from "~/components/learner/learner-home-top";
 import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
-import { MyLearning } from "~/components/learner/my-learning";
 import { ProjectUnlockProgress } from "~/components/learner/project-unlock-progress";
 import { MintAccessToken } from "~/components/tx";
-import { WelcomeHero } from "~/components/dashboard/welcome-hero";
 import { GettingStarted } from "~/components/dashboard/getting-started";
 import { AccessTokenConfirmationAlert } from "~/components/dashboard/access-token-confirmation-alert";
 import { OnChainStatus } from "~/components/dashboard/on-chain-status";
@@ -88,11 +87,8 @@ export default function DashboardPage() {
   return (
     <DashboardProvider>
       <div className="space-y-6">
-        {/* Welcome Hero - Main identity display */}
-        <WelcomeHero accessTokenAlias={user.accessTokenAlias!} />
-
-        {/* My Learning Section */}
-        <MyLearning />
+        {/* One resume object, then what is waiting. Everything else below. */}
+        <LearnerHomeTop />
 
         {/* Project Unlock Progress - Shows prerequisites progress or aspirational empty state */}
         <ProjectUnlockProgress />
