@@ -102,63 +102,81 @@ export default function LessonDetailPage() {
     );
   }
 
-  // Lesson display
+  // Reading surface. One lesson is one scroll: measured column, a progress strip,
+  // and navigation at the end. See docs/DESIGN.md and issue #8.
+  const lessonPosition = Math.max(
+    1,
+    lessonsWithNav.findIndex((item) => String(item.index) === String(moduleIndex)) + 1,
+  );
+  const totalLessons = lessonsWithNav.length;
+  const lessonTitle =
+    typeof lesson.title === "string" ? lesson.title : `Lesson ${moduleIndex}`;
+
   return (
-    <div className="space-y-6">
+    <div className="mx-auto w-full max-w-[46rem] space-y-6">
       {/* Breadcrumb Navigation */}
       {course && courseModule && (
         <CourseBreadcrumb
           mode="public"
           course={{ nftPolicyId: courseId, title: course.title ?? "Course" }}
           courseModule={{ code: courseModule.moduleCode ?? "", title: courseModule.title ?? "Module" }}
-          lesson={{ index: moduleIndex, title: typeof lesson.title === "string" ? lesson.title : undefined }}
+          lesson={{ index: moduleIndex, title: lessonTitle }}
           currentPage="lesson"
         />
       )}
 
-      {/* Student Learning Target */}
-      <AndamioCard>
-        <AndamioCardHeader>
-          <div className="flex items-start justify-between">
-            <div className="space-y-1">
-              <AndamioCardDescription>Learning Target #{moduleIndex}</AndamioCardDescription>
-              <AndamioCardTitle>Learning Target {moduleIndex}</AndamioCardTitle>
+      {/* Progress strip: the only persistent chrome above the text */}
+      {totalLessons > 0 && (
+        <div className="sticky top-0 z-10 -mx-4 border-b border-border bg-background/95 px-4 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:mx-0 sm:rounded-md sm:border">
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+              {courseModule?.title ? `${courseModule.title} · ` : ""}
+              Lesson {lessonPosition} of {totalLessons}
+            </span>
+            <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+              <div
+                className="h-1 rounded-full bg-primary transition-[width]"
+                style={{ width: `${(lessonPosition / totalLessons) * 100}%` }}
+              />
             </div>
           </div>
-        </AndamioCardHeader>
-      </AndamioCard>
-
-      {/* Lesson Title and Description */}
-      <div className="space-y-4">
-        <div>
-          <AndamioHeading level={1} size="3xl">
-            {typeof lesson.title === "string" ? lesson.title : `Lesson ${moduleIndex}`}
-          </AndamioHeading>
-          {typeof lesson.description === "string" && lesson.description && (
-            <AndamioText variant="lead" className="mt-2">
-              {lesson.description}
-            </AndamioText>
-          )}
         </div>
-      </div>
+      )}
 
-      {/* Media Section */}
+      {/* Title block: eyebrow, serif title, description at measure */}
+      <header className="space-y-2">
+        <AndamioText variant="small" className="font-mono uppercase tracking-wide text-muted-foreground">
+          Learning target {moduleIndex}
+        </AndamioText>
+        <AndamioHeading level={1} size="3xl" className="font-serif">
+          {lessonTitle}
+        </AndamioHeading>
+        {typeof lesson.description === "string" && lesson.description && (
+          <div className="prose-content">
+            <p>{lesson.description}</p>
+          </div>
+        )}
+      </header>
+
+      {/* Media sits in the flow, never beside the text */}
       <LessonMediaSection
         videoUrl={typeof lesson.videoUrl === "string" ? lesson.videoUrl : undefined}
         imageUrl={typeof lesson.imageUrl === "string" ? lesson.imageUrl : undefined}
-        imageAlt={typeof lesson.title === "string" ? lesson.title : "Lesson image"}
+        imageAlt={lessonTitle}
       />
 
-      {/* Lesson Content */}
+      {/* Lesson Content at the reading measure */}
       {!!lesson.contentJson && (
-        <ContentViewer
-          content={lesson.contentJson}
-          emptyContent={
-            <AndamioText variant="muted" className="italic">
-              Unable to parse lesson content
-            </AndamioText>
-          }
-        />
+        <div className="prose-content">
+          <ContentViewer
+            content={lesson.contentJson}
+            emptyContent={
+              <AndamioText variant="muted" className="italic">
+                Unable to parse lesson content
+              </AndamioText>
+            }
+          />
+        </div>
       )}
 
       {/* Empty content state */}
