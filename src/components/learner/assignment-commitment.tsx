@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
 import { useSuccessNotification } from "~/hooks/ui/use-success-notification";
@@ -12,7 +12,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useAssignmentCommitment, useSubmitEvidence } from "~/hooks/api/course";
 import { courseStudentKeys, useStudentCourses } from "~/hooks/api/course/use-course-student";
 import { useCourse } from "~/hooks/api/course/use-course";
-import { isJSONContent } from "~/lib/assignment-status";
+import { isJSONContent, isAwaitingSubmission } from "~/lib/assignment-status";
 import { AndamioButton } from "~/components/andamio/andamio-button";
 import { AndamioLabel } from "~/components/andamio/andamio-label";
 import { AndamioCard, AndamioCardContent, AndamioCardDescription, AndamioCardHeader, AndamioCardTitle } from "~/components/andamio/andamio-card";
@@ -214,6 +214,32 @@ export function AssignmentCommitment({
     setHasUnsavedChanges(false);
     triggerSuccess("Your work is saved and ready to submit. Review it below, then confirm.");
   };
+
+  /**
+   * Evidence can be saved to the DB while its transaction has not been sent yet
+   * (the Finalize step writes it, the submit step sends it). After a reload the
+   * local finalized state is gone, so restore it once: otherwise the page falls
+   * into the read-only branch and the transaction can never be sent.
+   */
+  const restoredSavedEvidence = useRef(false);
+  useEffect(() => {
+    if (restoredSavedEvidence.current) return;
+    if (
+      commitment?.networkStatus === "IN_PROGRESS" &&
+      commitment.networkEvidence &&
+      commitment.networkEvidenceHash
+    ) {
+      restoredSavedEvidence.current = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot restore of server state into the local edit state; runs once per commitment
+      setEvidenceHash(commitment.networkEvidenceHash);
+      setEvidenceContent(commitment.networkEvidence);
+      setIsLocked(true);
+    }
+  }, [
+    commitment?.networkStatus,
+    commitment?.networkEvidence,
+    commitment?.networkEvidenceHash,
+  ]);
 
   const handleUnlockEvidence = () => {
     setIsLocked(false);
@@ -517,7 +543,12 @@ export function AssignmentCommitment({
             )}
           </div>
 
-        ) : !commitment || commitment.networkStatus === "PENDING_TX_COMMIT" ? (
+        ) : !commitment ||
+          commitment.networkStatus === "PENDING_TX_COMMIT" ||
+          isAwaitingSubmission(
+            commitment.networkStatus,
+            !!commitment.networkEvidenceHash,
+          ) ? (
           /* Branch: No commitment OR evidence saved but TX not yet submitted */
           <div className="space-y-4">
             {!isLocked ? (
