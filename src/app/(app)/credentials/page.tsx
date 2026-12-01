@@ -16,6 +16,7 @@ import {
   useWalletBalance,
 } from "~/hooks/wallet/use-wallet-balance";
 import { ConnectWalletGate } from "~/components/auth/connect-wallet-gate";
+import { useWallet } from "@meshsdk/react";
 import {
   AndamioPageHeader,
   AndamioPageLoading,
@@ -47,7 +48,8 @@ import {
  * API Endpoint: POST /api/v2/course/student/courses/list
  */
 export default function CredentialsPage() {
-  const { isAuthenticated, user } = useAndamioAuth();
+  const { user } = useAndamioAuth();
+  const { connected } = useWallet();
   const [tab, setTab] = useState<"assets" | "single" | "credentials">(
     "credentials",
   );
@@ -83,62 +85,21 @@ export default function CredentialsPage() {
     [courseCredentials],
   );
 
-  // Not authenticated state
-  if (!isAuthenticated || !user) {
+  // No wallet, no wallet. Everything after this point needs one, and needs
+  // nothing else: balances come from the extension, credentials do not.
+  if (!connected) {
     return (
       <ConnectWalletGate
-        title="My Credentials"
-        description="Connect your wallet to view your on-chain credentials"
+        title="My Wallet"
+        description="Connect your wallet to see your balance, your assets and your credentials"
       />
     );
   }
 
-  // No access token
-  if (!user.accessTokenAlias) {
-    return (
-      <div className="space-y-6">
-        <AndamioPageHeader
-          title="My Credentials"
-          description="View your on-chain course completions and earned credentials"
-        />
-        <AndamioEmptyState
-          icon={CredentialIcon}
-          title="Access Token Required"
-          description="You need an access token to view your credentials. Mint one from your dashboard."
-          action={
-            <Link href="/dashboard">
-              <AndamioButton>Go to Dashboard</AndamioButton>
-            </Link>
-          }
-        />
-      </div>
-    );
-  }
+  const credentialsLoading = isLoading;
 
-  // Loading state
-  if (isLoading) {
-    return <AndamioPageLoading variant="list" />;
-  }
-
-  // Error state
-  if (error) {
-    return (
-      <div className="space-y-6">
-        <AndamioPageHeader
-          title="My Credentials"
-          description="View your on-chain course completions and earned credentials"
-        />
-        <AndamioEmptyState
-          icon={CredentialIcon}
-          title="Unable to Load Credentials"
-          description="There was an error loading your credentials from the blockchain."
-          action={
-            <AndamioButton onClick={() => refetch()}>Try Again</AndamioButton>
-          }
-        />
-      </div>
-    );
-  }
+  const credentialsError = error;
+  const needsAccessToken = !user?.accessTokenAlias;
 
   // Credentials display
   return (
@@ -232,147 +193,180 @@ export default function CredentialsPage() {
 
       {tab === "credentials" && (
         <>
-          {/* Summary Card */}
-          <AndamioCard>
-            <AndamioCardContent className="py-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="bg-primary/20 flex h-12 w-12 items-center justify-center rounded-full">
-                    <CredentialIcon className="text-primary h-6 w-6" />
-                  </div>
-                  <div>
-                    <AndamioText className="text-2xl font-bold">
-                      {completedCourses.length}
-                    </AndamioText>
-                    <AndamioText variant="muted">
-                      {completedCourses.length === 1
-                        ? "Credential Earned"
-                        : "Credentials Earned"}
-                    </AndamioText>
-                  </div>
-                </div>
-                <div className="text-muted-foreground flex items-center gap-2">
-                  <OnChainIcon className="h-4 w-4" />
-                  <AndamioText variant="small">Verified on Cardano</AndamioText>
-                </div>
-              </div>
-            </AndamioCardContent>
-          </AndamioCard>
-
-          {/* Badges: the artifact, not a row with an "Earned" badge. Rendered from the
-          policy id and SLT hash the credentials endpoint already returns. */}
-          {badges.length > 0 && (
-            <div className="space-y-3">
-              <div>
-                <AndamioText className="text-sm font-medium">
-                  Your badges
-                </AndamioText>
-                <AndamioText variant="small" className="text-muted-foreground">
-                  Each badge encodes its course policy and credential hash in
-                  the artwork, so anyone can check it without a wallet.
-                </AndamioText>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {badges.map((badge) => (
-                  <CredentialBadgeCard
-                    key={`${badge.courseId}.${badge.sltHash}`}
-                    policyId={badge.courseId}
-                    sltHash={badge.sltHash}
-                    courseTitle={badge.courseTitle}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Credentials Grid */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {completedCourses.map((course) => (
-              <AndamioCard
-                key={course.courseId}
-                className="group transition-shadow hover:shadow-md"
-              >
-                <AndamioCardHeader className="pb-3">
-                  <div className="flex items-start justify-between">
-                    <AndamioCardIconHeader
-                      icon={CredentialIcon}
-                      title="Course Credential"
-                      iconColor="text-primary"
-                    />
-                    <AndamioBadge status="success">Earned</AndamioBadge>
-                  </div>
-                </AndamioCardHeader>
-                <AndamioCardContent className="space-y-4">
-                  {/* Course Title */}
-                  {course.title && (
-                    <div className="space-y-1">
-                      <AndamioText
-                        variant="small"
-                        className="text-muted-foreground text-xs tracking-wide uppercase"
-                      >
-                        Course
-                      </AndamioText>
-                      <AndamioText className="font-medium">
-                        {course.title}
-                      </AndamioText>
-                    </div>
-                  )}
-
-                  {/* Course ID */}
-                  <div className="space-y-1">
-                    <AndamioText
-                      variant="small"
-                      className="text-muted-foreground text-xs tracking-wide uppercase"
-                    >
-                      Course ID
-                    </AndamioText>
-                    <code className="bg-muted block truncate rounded px-2 py-1 font-mono text-xs">
-                      {course.courseId}
-                    </code>
-                  </div>
-
-                  {/* On-chain info */}
-                  <div className="text-muted-foreground flex items-center gap-2">
-                    <OnChainIcon className="h-3.5 w-3.5" />
-                    <AndamioText variant="small" className="text-xs">
-                      Verified on Cardano blockchain
-                    </AndamioText>
-                  </div>
-
-                  {/* Actions */}
-                  <div className="space-y-1">
-                    <Link
-                      href={`/course/${course.courseId}`}
-                      className="hover:bg-muted/50 -mx-2 flex items-center justify-between rounded-md p-2 transition-colors"
-                    >
-                      <AndamioText
-                        variant="small"
-                        className="text-primary font-medium"
-                      >
-                        View Course
-                      </AndamioText>
-                      <ExternalLinkIcon className="text-muted-foreground group-hover:text-primary h-4 w-4 transition-colors" />
-                    </Link>
-                    <Link
-                      href="/project"
-                      className="hover:bg-muted/50 -mx-2 flex items-center justify-between rounded-md p-2 transition-colors"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <ContributorIcon className="text-muted-foreground h-3.5 w-3.5" />
-                        <AndamioText
-                          variant="small"
-                          className="text-primary font-medium"
-                        >
-                          View eligible projects
+          {needsAccessToken ? (
+            <AndamioEmptyState
+              icon={CredentialIcon}
+              title="Access Token Required"
+              description="Credentials belong to an Andamio access token, not to a wallet. Mint one from your dashboard to see what you have earned."
+              action={
+                <Link href="/dashboard">
+                  <AndamioButton>Go to Dashboard</AndamioButton>
+                </Link>
+              }
+            />
+          ) : credentialsLoading ? (
+            <AndamioPageLoading variant="list" />
+          ) : credentialsError ? (
+            <AndamioEmptyState
+              icon={CredentialIcon}
+              title="Unable to Load Credentials"
+              description="There was an error loading your credentials from the blockchain."
+              action={
+                <AndamioButton onClick={() => refetch()}>
+                  Try Again
+                </AndamioButton>
+              }
+            />
+          ) : (
+            <>
+              {/* Summary Card */}
+              <AndamioCard>
+                <AndamioCardContent className="py-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-primary/20 flex h-12 w-12 items-center justify-center rounded-full">
+                        <CredentialIcon className="text-primary h-6 w-6" />
+                      </div>
+                      <div>
+                        <AndamioText className="text-2xl font-bold">
+                          {completedCourses.length}
+                        </AndamioText>
+                        <AndamioText variant="muted">
+                          {completedCourses.length === 1
+                            ? "Credential Earned"
+                            : "Credentials Earned"}
                         </AndamioText>
                       </div>
-                      <ExternalLinkIcon className="text-muted-foreground group-hover:text-primary h-4 w-4 transition-colors" />
-                    </Link>
+                    </div>
+                    <div className="text-muted-foreground flex items-center gap-2">
+                      <OnChainIcon className="h-4 w-4" />
+                      <AndamioText variant="small">
+                        Verified on Cardano
+                      </AndamioText>
+                    </div>
                   </div>
                 </AndamioCardContent>
               </AndamioCard>
-            ))}
-          </div>
+
+              {/* Badges: the artifact, not a row with an "Earned" badge. Rendered from the
+          policy id and SLT hash the credentials endpoint already returns. */}
+              {badges.length > 0 && (
+                <div className="space-y-3">
+                  <div>
+                    <AndamioText className="text-sm font-medium">
+                      Your badges
+                    </AndamioText>
+                    <AndamioText
+                      variant="small"
+                      className="text-muted-foreground"
+                    >
+                      Each badge encodes its course policy and credential hash
+                      in the artwork, so anyone can check it without a wallet.
+                    </AndamioText>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {badges.map((badge) => (
+                      <CredentialBadgeCard
+                        key={`${badge.courseId}.${badge.sltHash}`}
+                        policyId={badge.courseId}
+                        sltHash={badge.sltHash}
+                        courseTitle={badge.courseTitle}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Credentials Grid */}
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {completedCourses.map((course) => (
+                  <AndamioCard
+                    key={course.courseId}
+                    className="group transition-shadow hover:shadow-md"
+                  >
+                    <AndamioCardHeader className="pb-3">
+                      <div className="flex items-start justify-between">
+                        <AndamioCardIconHeader
+                          icon={CredentialIcon}
+                          title="Course Credential"
+                          iconColor="text-primary"
+                        />
+                        <AndamioBadge status="success">Earned</AndamioBadge>
+                      </div>
+                    </AndamioCardHeader>
+                    <AndamioCardContent className="space-y-4">
+                      {/* Course Title */}
+                      {course.title && (
+                        <div className="space-y-1">
+                          <AndamioText
+                            variant="small"
+                            className="text-muted-foreground text-xs tracking-wide uppercase"
+                          >
+                            Course
+                          </AndamioText>
+                          <AndamioText className="font-medium">
+                            {course.title}
+                          </AndamioText>
+                        </div>
+                      )}
+
+                      {/* Course ID */}
+                      <div className="space-y-1">
+                        <AndamioText
+                          variant="small"
+                          className="text-muted-foreground text-xs tracking-wide uppercase"
+                        >
+                          Course ID
+                        </AndamioText>
+                        <code className="bg-muted block truncate rounded px-2 py-1 font-mono text-xs">
+                          {course.courseId}
+                        </code>
+                      </div>
+
+                      {/* On-chain info */}
+                      <div className="text-muted-foreground flex items-center gap-2">
+                        <OnChainIcon className="h-3.5 w-3.5" />
+                        <AndamioText variant="small" className="text-xs">
+                          Verified on Cardano blockchain
+                        </AndamioText>
+                      </div>
+
+                      {/* Actions */}
+                      <div className="space-y-1">
+                        <Link
+                          href={`/course/${course.courseId}`}
+                          className="hover:bg-muted/50 -mx-2 flex items-center justify-between rounded-md p-2 transition-colors"
+                        >
+                          <AndamioText
+                            variant="small"
+                            className="text-primary font-medium"
+                          >
+                            View Course
+                          </AndamioText>
+                          <ExternalLinkIcon className="text-muted-foreground group-hover:text-primary h-4 w-4 transition-colors" />
+                        </Link>
+                        <Link
+                          href="/project"
+                          className="hover:bg-muted/50 -mx-2 flex items-center justify-between rounded-md p-2 transition-colors"
+                        >
+                          <div className="flex items-center gap-1.5">
+                            <ContributorIcon className="text-muted-foreground h-3.5 w-3.5" />
+                            <AndamioText
+                              variant="small"
+                              className="text-primary font-medium"
+                            >
+                              View eligible projects
+                            </AndamioText>
+                          </div>
+                          <ExternalLinkIcon className="text-muted-foreground group-hover:text-primary h-4 w-4 transition-colors" />
+                        </Link>
+                      </div>
+                    </AndamioCardContent>
+                  </AndamioCard>
+                ))}
+              </div>
+            </>
+          )}
         </>
       )}
     </div>
