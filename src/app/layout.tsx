@@ -1,7 +1,7 @@
 import "~/styles/globals.css";
 
 import { type Metadata, type Viewport } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 
 import { TRPCReactProvider } from "~/trpc/react";
@@ -51,11 +51,22 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+/**
+ * Content voice. Serif is for reading: course descriptions, lesson prose,
+ * assignment briefs, credential copy. It never appears in chrome, and sans never
+ * appears in long-form body copy. See docs/DESIGN.md.
+ */
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-source-serif",
+  display: "swap",
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable} overflow-hidden overscroll-none`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} ${sourceSerif.variable} overflow-hidden overscroll-none`} suppressHydrationWarning>
       <body className="font-sans overflow-hidden overscroll-none">
         <ThemeProvider
           attribute="class"
