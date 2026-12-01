@@ -3,6 +3,7 @@
 import React from "react";
 import { usePathname } from "next/navigation";
 import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { useViewerRoles } from "~/hooks/api/use-viewer-roles";
 import { getNavigationSections, isNavItemActive, SIDEBAR_LAYOUT } from "~/config";
 import { cn } from "~/lib/utils";
 import { SidebarHeader } from "./sidebar-header";
@@ -18,9 +19,11 @@ import { SidebarUserSection } from "./sidebar-user-section";
 export function AppSidebar() {
   const pathname = usePathname();
   const { isAuthenticated } = useAndamioAuth();
+  const { isOperator } = useViewerRoles();
 
-  // Get navigation sections filtered by auth state
-  const navigationSections = getNavigationSections(isAuthenticated);
+  // Navigation is role-derived: the Studio section only exists for wallets that
+  // own, teach or manage something.
+  const navigationSections = getNavigationSections({ isAuthenticated, isOperator });
 
   return (
     <div

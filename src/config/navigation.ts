@@ -61,7 +61,16 @@ export const SIDEBAR_NAVIGATION: NavSection[] = [
   {
     title: "Studio",
     requiresAuth: true,
+    // Operator-only: owning, teaching or managing something. Derived from on-chain
+    // membership (see useViewerRoles), never from a settings toggle.
+    requiresOperator: true,
     items: [
+      {
+        name: "Overview",
+        href: "/studio/overview",
+        icon: DashboardIcon,
+        description: "Your operator home",
+      },
       {
         name: "Course Studio",
         href: "/studio/course",
@@ -79,12 +88,26 @@ export const SIDEBAR_NAVIGATION: NavSection[] = [
 ];
 
 /**
- * Get navigation sections filtered by authentication state.
+ * Navigation visibility inputs. Sections that need an operator role stay hidden
+ * until the dashboard payload confirms one.
  */
-export function getNavigationSections(isAuthenticated: boolean): NavSection[] {
-  return SIDEBAR_NAVIGATION.filter(
-    (section) => !section.requiresAuth || isAuthenticated
-  );
+export interface NavigationVisibility {
+  isAuthenticated: boolean;
+  isOperator?: boolean;
+}
+
+/**
+ * Get navigation sections filtered by authentication and role.
+ */
+export function getNavigationSections({
+  isAuthenticated,
+  isOperator = false,
+}: NavigationVisibility): NavSection[] {
+  return SIDEBAR_NAVIGATION.filter((section) => {
+    if (section.requiresAuth && !isAuthenticated) return false;
+    if (section.requiresOperator && !isOperator) return false;
+    return true;
+  });
 }
 
 /**
