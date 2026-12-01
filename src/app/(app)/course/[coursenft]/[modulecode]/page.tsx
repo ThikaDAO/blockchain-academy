@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useCourseParams } from "~/hooks/use-course-params";
 import Link from "next/link";
 import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
@@ -25,6 +25,8 @@ import { useStudentAssignmentCommitments, getModuleCommitmentStatus } from "~/ho
 import { useStudentCredentials, type StudentCourseCredential } from "~/hooks/api/course/use-student-credentials";
 import { AssignmentStatusBadge } from "~/components/learner/assignment-status-badge";
 import { CourseBreadcrumb } from "~/components/courses/course-breadcrumb";
+import { useCourseModules } from "~/hooks/api/course/use-course-module";
+import { isLessonRead } from "~/lib/lesson-progress";
 import { SLTLessonTable, type CombinedSLTLesson } from "~/components/courses/slt-lesson-table";
 
 /**
@@ -42,7 +44,7 @@ import { SLTLessonTable, type CombinedSLTLesson } from "~/components/courses/slt
 export default function ModuleLessonsPage() {
   const { courseId, moduleCode: moduleCodeParam } = useCourseParams();
   const moduleCode = moduleCodeParam!;
-  const { isAuthenticated } = useAndamioAuth();
+  const { isAuthenticated, user } = useAndamioAuth();
 
   // Check if user is a teacher for this course (cache hit if already fetched)
   const { data: teacherCourses } = useTeacherCourses();
@@ -140,6 +142,29 @@ export default function ModuleLessonsPage() {
     return null;
   }, [onChainModules, combinedData]);
 
+  // Reading progress, per device. localStorage holds the ticks; the module list
+  // holds the order and the neighbour.
+  const alias = user?.accessTokenAlias ?? null;
+  const lessonIndexes = useMemo(
+    () => combinedData.map((item) => item.module_index),
+    [combinedData],
+  );
+  const [readIndexes, setReadIndexes] = useState<number[]>([]);
+
+  useEffect(() => {
+    if (!alias) {
+      setReadIndexes([]);
+      return;
+    }
+    setReadIndexes(
+      lessonIndexes.filter((index) => isLessonRead(alias, courseId, moduleCode, index)),
+    );
+  }, [alias, courseId, moduleCode, lessonIndexes]);
+
+  const { data: courseModules = [] } = useCourseModules(courseId);
+  const positionInCourse = courseModules.findIndex((m) => m.moduleCode === moduleCode);
+  const nextModule = positionInCourse >= 0 ? courseModules[positionInCourse + 1] : undefined;
+
   // Combined loading state
   const isLoading = moduleLoading || sltsLoading;
 
@@ -184,9 +209,23 @@ export default function ModuleLessonsPage() {
           ) : undefined
         }
       />
-      <AndamioBadge variant="outline" className="font-mono text-xs">
-        {courseModule.moduleCode}
-      </AndamioBadge>
+      {/* Module strip: where am I, what state, how much read. */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <AndamioBadge variant="outline" className="font-mono text-xs">
+          {courseModule.moduleCode}
+        </AndamioBadge>
+        {positionInCourse >= 0 && courseModules.length > 0 && (
+          <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+            Module {positionInCourse + 1} of {courseModules.length}
+          </span>
+        )}
+        {moduleCommitmentStatus && <AssignmentStatusBadge status={moduleCommitmentStatus} />}
+        {lessonIndexes.length > 0 && (
+          <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+            {readIndexes.length} of {lessonIndexes.length} lessons read
+          </span>
+        )}
+      </div>
 
       {/* Student Learning Targets & Lessons Combined */}
       <AndamioCard>
@@ -208,6 +247,7 @@ export default function ModuleLessonsPage() {
             courseId={courseId}
             moduleCode={moduleCode}
             onChainModule={onChainModule}
+            readIndexes={readIndexes}
           />
         </AndamioCardContent>
       </AndamioCard>
@@ -218,6 +258,24 @@ export default function ModuleLessonsPage() {
         moduleCode={moduleCode}
         commitmentStatus={moduleCommitmentStatus}
       />
+
+      {/* Where to go next. A module that ends with no exit strands the learner. */}
+      {nextModule?.moduleCode && (
+        <Link
+          href={`/course/${courseId}/${nextModule.moduleCode}`}
+          className="flex items-center justify-between gap-3 rounded-lg border border-border px-4 py-3 transition-colors hover:bg-muted/40"
+        >
+          <div className="min-w-0">
+            <AndamioText variant="small" className="font-mono uppercase tracking-wide text-muted-foreground">
+              Next module
+            </AndamioText>
+            <AndamioText className="truncate text-sm font-medium">
+              {nextModule.title ?? nextModule.moduleCode}
+            </AndamioText>
+          </div>
+          <NextIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </Link>
+      )}
     </div>
   );
 }

@@ -38,6 +38,11 @@ export interface SLTLessonTableProps {
   moduleCode: string;
   /** On-chain module data for verification badges (flattened format) */
   onChainModule?: CourseModule | null;
+  /**
+   * Lesson indexes already opened on this device (see lib/lesson-progress).
+   * Reading order lives here so the learner can see what is left.
+   */
+  readIndexes?: number[];
 }
 
 /**
@@ -52,8 +57,10 @@ export function SLTLessonTable({
   courseId,
   moduleCode,
   onChainModule,
+  readIndexes = [],
 }: SLTLessonTableProps) {
   const onChainSltTexts = new Set(onChainModule?.onChainSlts ?? []);
+  const read = new Set(readIndexes);
 
   if (data.length === 0) {
     return (
@@ -84,6 +91,12 @@ export function SLTLessonTable({
                   </span>
                 )}
                 <span className="font-medium">{item.slt_text}</span>
+                {read.has(item.module_index) && (
+                  <AndamioBadge variant="secondary" className="ml-auto shrink-0 text-[10px]">
+                    <SuccessIcon className="mr-1 h-3 w-3" />
+                    Read
+                  </AndamioBadge>
+                )}
               </div>
             </AccordionTrigger>
             <AccordionContent>
