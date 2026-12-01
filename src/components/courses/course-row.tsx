@@ -7,6 +7,7 @@ import { AndamioBadge } from "~/components/andamio/andamio-badge";
 import { AndamioImage } from "~/components/andamio/andamio-image";
 import { CourseIcon, NextIcon, SuccessIcon } from "~/components/icons";
 import { type Course } from "~/hooks/api";
+import { formatCohortSpine, getNextCohort } from "~/config/cohorts";
 
 /**
  * CourseRow — the catalogue unit.
@@ -28,6 +29,7 @@ export function CourseRow({ course, enrollmentStatus }: CourseRowProps) {
   const { courseId, title, description, imageUrl, teachers, status } = course;
   const displayTitle = title || courseId?.slice(0, 24) || "Untitled course";
   const teacherCount = teachers?.length ?? 0;
+  const cohort = getNextCohort(courseId);
 
   return (
     <Link
@@ -71,6 +73,15 @@ export function CourseRow({ course, enrollmentStatus }: CourseRowProps) {
         )}
 
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          {/* Cohort facts, when a cohort is configured for this course. */}
+          {cohort && (
+            <span className="font-mono text-[11px] text-muted-foreground">
+              {formatCohortSpine(cohort)}
+            </span>
+          )}
+          {cohort && (enrollmentStatus || status === "draft" || teacherCount > 0) && (
+            <span className="text-border">·</span>
+          )}
           {enrollmentStatus === "completed" ? (
             <AndamioBadge status="success" className="text-[10px]">
               <SuccessIcon className="mr-1 h-3 w-3" />
