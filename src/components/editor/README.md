@@ -605,7 +605,7 @@ The following features and Tiptap extensions are recommended for future implemen
 **Why**: Essential for course content, comparison charts, and structured data presentation.
 
 ```bash
-npm install @tiptap/extension-table @tiptap/extension-table-row @tiptap/extension-table-header @tiptap/extension-table-cell
+bun add @tiptap/extension-table @tiptap/extension-table-row @tiptap/extension-table-header @tiptap/extension-table-cell
 ```
 
 **Features to add**:
@@ -619,7 +619,7 @@ npm install @tiptap/extension-table @tiptap/extension-table-row @tiptap/extensio
 **Why**: Perfect for assignment requirements, learning objectives, and to-do items.
 
 ```bash
-npm install @tiptap/extension-task-list @tiptap/extension-task-item
+bun add @tiptap/extension-task-list @tiptap/extension-task-item
 ```
 
 **Features to add**:
@@ -651,35 +651,35 @@ import { BubbleMenu } from '@tiptap/react';
 **Why**: Useful for emphasizing key terms, definitions, and important concepts.
 
 ```bash
-npm install @tiptap/extension-highlight
+bun add @tiptap/extension-highlight
 ```
 
 #### 6. Subscript & Superscript
 **Why**: Essential for mathematical notation, chemical formulas, and footnotes.
 
 ```bash
-npm install @tiptap/extension-subscript @tiptap/extension-superscript
+bun add @tiptap/extension-subscript @tiptap/extension-superscript
 ```
 
 #### 7. Placeholder Extension Improvements
 **Why**: Show different placeholders for different block types (e.g., "Add a heading..." for H1).
 
 ```bash
-npm install @tiptap/extension-placeholder
+bun add @tiptap/extension-placeholder
 ```
 
 #### 8. Typography Smart Quotes (`@tiptap/extension-typography`)
 **Why**: Auto-converts straight quotes to curly quotes, -- to em-dash, etc.
 
 ```bash
-npm install @tiptap/extension-typography
+bun add @tiptap/extension-typography
 ```
 
 #### 9. Character Count with Limit (`@tiptap/extension-character-count`)
 **Why**: Enforce content length limits for assignments, descriptions, etc.
 
 ```bash
-npm install @tiptap/extension-character-count
+bun add @tiptap/extension-character-count
 ```
 
 ### Nice-to-Have Recommendations
@@ -688,7 +688,7 @@ npm install @tiptap/extension-character-count
 **Why**: Multiple users editing the same document simultaneously.
 
 ```bash
-npm install @tiptap/extension-collaboration @tiptap/extension-collaboration-cursor yjs y-websocket
+bun add @tiptap/extension-collaboration @tiptap/extension-collaboration-cursor yjs y-websocket
 ```
 
 **Complexity**: High - requires WebSocket server setup.
@@ -697,7 +697,7 @@ npm install @tiptap/extension-collaboration @tiptap/extension-collaboration-curs
 **Why**: Reference other users, courses, or resources inline.
 
 ```bash
-npm install @tiptap/extension-mention
+bun add @tiptap/extension-mention
 ```
 
 #### 12. Emoji Picker
@@ -711,7 +711,7 @@ npm install @tiptap/extension-mention
 **Why**: Embed educational videos directly in content.
 
 ```bash
-npm install @tiptap/extension-youtube
+bun add @tiptap/extension-youtube
 ```
 
 #### 14. Drawing / Diagrams
@@ -750,7 +750,7 @@ To add a new extension to the shared configuration:
 
 1. **Install the package**:
    ```bash
-   npm install @tiptap/extension-name
+   bun add @tiptap/extension-name
    ```
 
 2. **Update `extension-kits/shared.ts`**:

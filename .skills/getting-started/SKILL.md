@@ -30,7 +30,7 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:3000
 If not running, start it:
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 Tell the developer to open http://localhost:3000 in their browser so they can watch the changes happen live.

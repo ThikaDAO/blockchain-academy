@@ -76,7 +76,7 @@ Check [component-index.md](./component-index.md) for existing components. Only r
 
 #### Step 6: Run Typecheck
 
-After changes: `npm run typecheck`
+After changes: `bun run typecheck`
 
 #### Step 7: Report
 
