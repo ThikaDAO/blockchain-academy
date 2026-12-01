@@ -8,7 +8,7 @@ import {
   NodeViewWrapper,
 } from "@tiptap/react";
 import { useCallback, useRef, useState } from "react";
-import Image from "next/image";
+import { AndamioImage } from "~/components/andamio/andamio-image";
 import {
   AndamioToggleGroup,
   AndamioToggleGroupItem,
@@ -87,7 +87,7 @@ export const ImageBlockView = (props: ImageBlockViewProps) => {
       >
         <div contentEditable={false} ref={imageWrapperRef}>
           {src ? (
-            <Image
+            <AndamioImage
               width={width}
               height={height}
               className="block rounded-lg shadow-lg"

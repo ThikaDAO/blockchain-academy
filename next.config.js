@@ -6,6 +6,7 @@ import "./src/env.js";
 import { readFileSync } from "fs";
 import { execSync } from "child_process";
 import { fileURLToPath } from "url";
+import { createRequire } from "node:module";
 import { dirname } from "path";
 
 // Read version from package.json (single source of truth)
@@ -21,6 +22,11 @@ try {
   // Not a git repo or git not available — keep "unknown"
 }
 
+// Remote image allowlist, shared with src/lib/image-host.ts so the optimizer
+// config and the client-side check cannot drift apart.
+const require = createRequire(import.meta.url);
+const { allowedHosts: imageAllowedHosts } = require("./src/config/image-hosts.json");
+
 /** @type {import("next").NextConfig} */
 const config = {
     output: 'standalone',
@@ -34,61 +40,14 @@ const config = {
     },
     transpilePackages: ["@andamio/core"],
     images: {
+    // Generated from src/config/image-hosts.json. Add a host there, not here.
+    // Anything not listed still renders: AndamioImage falls back to a plain
+    // <img>, because course and project covers are user-supplied URLs.
+    // Every entry is an SSRF surface on the optimizer, so keep the list short.
     remotePatterns: [
-      // -----------------------------------------------------------------------
-      // PRODUCTION: Explicit allowlist of trusted image hostnames.
-      // Before deploying, replace this list with only the domains your app
-      // actually serves images from. Allowing arbitrary hostnames exposes your
-      // server to image-proxy abuse and SSRF attacks.
-      // -----------------------------------------------------------------------
-      {
-        protocol: "https",
-        hostname: "*.andamio.io",
-      },
-      {
-        protocol: "https",
-        hostname: "andamio.io",
-      },
-      {
-        protocol: "https",
-        hostname: "storage.googleapis.com",
-      },
-      {
-        protocol: "https",
-        hostname: "drive.google.com",
-      },
-      {
-        protocol: "https",
-        hostname: "cdn.discordapp.com",
-      },
-      {
-        protocol: "https",
-        hostname: "raw.githubusercontent.com",
-      },
-      {
-        protocol: "https",
-        hostname: "gimbalabs.com",
-      },
-      {
-        protocol: "https",
-        hostname: "meshjs.dev",
-      },
-      {
-        protocol: "https",
-        hostname: "img.freepik.com",
-      },
-      {
-        protocol: "https",
-        hostname: "i.imgur.com",
-      },
-      {
-        protocol: "https",
-        hostname: "cdn.corenexis.com",
-      },
-      {
-        protocol: "https",
-        hostname: "*.ftcdn.net",
-      },
+      .../** @type {import("next/dist/shared/lib/image-config").RemotePattern[]} */ (
+        imageAllowedHosts.map((hostname) => ({ protocol: "https", hostname }))
+      ),
       // -----------------------------------------------------------------------
       // DEVELOPMENT ONLY: Allow localhost image sources for convenience.
       // -----------------------------------------------------------------------

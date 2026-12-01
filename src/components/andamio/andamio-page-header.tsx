@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { AndamioImage } from "./andamio-image";
 import { cn } from "~/lib/utils";
 import { AndamioText } from "./andamio-text";
 import { AndamioHeading } from "./andamio-heading";
@@ -93,7 +93,7 @@ export function AndamioPageHeader({
       >
         {/* Image or gradient fallback */}
         {showImage ? (
-          <Image
+          <AndamioImage
             src={imageUrl}
             alt={imageAlt ?? title}
             fill

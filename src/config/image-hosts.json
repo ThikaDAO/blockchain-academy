@@ -1,0 +1,17 @@
+{
+  "$comment": "Single source of truth for remote image hosts. next.config.js builds images.remotePatterns from this list, and src/lib/image-host.ts uses the same list to decide whether a URL may go through next/image. '*.example.com' matches exactly one extra label, matching Next.js wildcard semantics. Every entry is an SSRF surface on the image optimizer, so keep the list short.",
+  "allowedHosts": [
+    "*.andamio.io",
+    "andamio.io",
+    "storage.googleapis.com",
+    "drive.google.com",
+    "cdn.discordapp.com",
+    "raw.githubusercontent.com",
+    "gimbalabs.com",
+    "meshjs.dev",
+    "img.freepik.com",
+    "i.imgur.com",
+    "cdn.corenexis.com",
+    "*.ftcdn.net"
+  ]
+}

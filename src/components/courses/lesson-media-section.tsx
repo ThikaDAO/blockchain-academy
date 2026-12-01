@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import { AndamioImage } from "~/components/andamio/andamio-image";
 import {
   AndamioCard,
   AndamioCardContent,
@@ -62,7 +62,7 @@ export function LessonMediaSection({
           </AndamioCardHeader>
           <AndamioCardContent>
             <div className="relative w-full aspect-video">
-              <Image
+              <AndamioImage
                 src={imageUrl}
                 alt={imageAlt}
                 fill
