@@ -6,6 +6,7 @@ import {
   normalizeCommitmentNetworkStatus,
   isCompletedStatus,
   isClaimableStatus,
+  isAwaitingSubmission,
 } from "./assignment-status";
 
 // =============================================================================
@@ -236,5 +237,30 @@ describe("isClaimableStatus", () => {
     assert.equal(isClaimableStatus("ASSIGNMENT_ACCEPTED"), true);
     assert.equal(isClaimableStatus("CREDENTIAL_CLAIMED"), false);
     assert.equal(isClaimableStatus("PENDING_APPROVAL"), false);
+  });
+});
+
+describe("isAwaitingSubmission", () => {
+  it("treats saved evidence with no transaction sent as the submit step", () => {
+    // The DB reports AWAITING_SUBMISSION, which normalizes to IN_PROGRESS. This is
+    // the state that left a learner on a read-only page with no submit button.
+    assert.equal(isAwaitingSubmission("IN_PROGRESS", true), true);
+  });
+
+  it("does not treat a started but unsaved module as the submit step", () => {
+    assert.equal(isAwaitingSubmission("IN_PROGRESS", false), false);
+  });
+
+  it("never offers submit once the work is submitted or reviewed", () => {
+    assert.equal(isAwaitingSubmission("PENDING_APPROVAL", true), false);
+    assert.equal(isAwaitingSubmission("ASSIGNMENT_ACCEPTED", true), false);
+    assert.equal(isAwaitingSubmission("ASSIGNMENT_DENIED", true), false);
+    assert.equal(isAwaitingSubmission("CREDENTIAL_CLAIMED", true), false);
+  });
+
+  it("leaves in-flight and missing states to their own branches", () => {
+    assert.equal(isAwaitingSubmission("PENDING_TX_SUBMIT", true), false);
+    assert.equal(isAwaitingSubmission(undefined, true), false);
+    assert.equal(isAwaitingSubmission(null, true), false);
   });
 });

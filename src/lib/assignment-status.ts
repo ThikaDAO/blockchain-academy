@@ -113,3 +113,19 @@ export function isCompletedStatus(status: AssignmentStatus): boolean {
 export function isClaimableStatus(status: AssignmentStatus): boolean {
   return status === "ASSIGNMENT_ACCEPTED";
 }
+
+/**
+ * True when the learner's evidence is saved but its transaction has not been
+ * sent yet, which is the only state where the submit step makes sense.
+ *
+ * The DB reports this as `AWAITING_SUBMISSION` (normalized to `IN_PROGRESS`), so
+ * the presence of an evidence hash is what separates "written, not broadcast"
+ * from "nothing started". Getting this wrong strands the learner: the page
+ * renders read-only and the transaction can never be sent.
+ */
+export function isAwaitingSubmission(
+  networkStatus: CommitmentNetworkStatus | null | undefined,
+  hasEvidenceHash: boolean,
+): boolean {
+  return networkStatus === "IN_PROGRESS" && hasEvidenceHash;
+}
