@@ -4,7 +4,11 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
 import { useViewerRoles } from "~/hooks/api/use-viewer-roles";
-import { getNavigationSections, isNavItemActive, SIDEBAR_LAYOUT } from "~/config";
+import {
+  getNavigationSections,
+  isNavItemActive,
+  SIDEBAR_LAYOUT,
+} from "~/config";
 import { cn } from "~/lib/utils";
 import { SidebarHeader } from "./sidebar-header";
 import { SidebarNavList } from "./sidebar-nav-section";
@@ -23,13 +27,16 @@ export function AppSidebar() {
 
   // Navigation is role-derived: the Studio section only exists for wallets that
   // own, teach or manage something.
-  const navigationSections = getNavigationSections({ isAuthenticated, isOperator });
+  const navigationSections = getNavigationSections({
+    isAuthenticated,
+    isOperator,
+  });
 
   return (
     <div
       className={cn(
-        "flex h-full flex-col border-r border-sidebar-border bg-sidebar",
-        SIDEBAR_LAYOUT.width
+        "border-sidebar-border bg-sidebar flex h-full flex-col border-r",
+        SIDEBAR_LAYOUT.width,
       )}
     >
       {/* Brand Header */}
@@ -46,7 +53,7 @@ export function AppSidebar() {
       </nav>
 
       {/* User Section */}
-      <SidebarUserSection variant="compact" showDisconnect />
+      <SidebarUserSection variant="compact" />
     </div>
   );
 }

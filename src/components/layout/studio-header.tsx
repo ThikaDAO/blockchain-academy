@@ -43,27 +43,27 @@ export function StudioHeader({
   const displayBreadcrumbs = breadcrumbs ?? generateBreadcrumbs(pathname);
 
   return (
-    <header className="h-11 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 flex-shrink-0">
+    <header className="border-border bg-background/95 supports-[backdrop-filter]:bg-background/60 h-11 flex-shrink-0 border-b backdrop-blur">
       <div className="h-full px-4">
         <div className="flex h-full items-center justify-between gap-4">
           {/* Left: Breadcrumbs */}
-          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5">
             {displayBreadcrumbs.length > 0 && (
-              <nav className="flex items-center gap-1.5 min-w-0 overflow-hidden">
+              <nav className="flex min-w-0 items-center gap-1.5 overflow-hidden">
                 {displayBreadcrumbs.map((crumb, index) => (
                   <React.Fragment key={index}>
                     {index > 0 && (
-                      <NextIcon className="h-3 w-3 text-muted-foreground flex-shrink-0" />
+                      <NextIcon className="text-muted-foreground h-3 w-3 flex-shrink-0" />
                     )}
                     {crumb.href ? (
                       <Link
                         href={crumb.href}
-                        className="text-[15px] text-muted-foreground hover:text-foreground truncate max-w-[150px] sm:max-w-[200px]"
+                        className="text-muted-foreground hover:text-foreground max-w-[150px] truncate text-[15px] sm:max-w-[200px]"
                       >
                         {crumb.label}
                       </Link>
                     ) : (
-                      <span className="text-[15px] font-medium text-foreground truncate max-w-[150px] sm:max-w-[200px]">
+                      <span className="text-foreground max-w-[150px] truncate text-[15px] font-medium sm:max-w-[200px]">
                         {crumb.label}
                       </span>
                     )}
@@ -75,11 +75,14 @@ export function StudioHeader({
             {/* Title + Status (if no breadcrumbs) */}
             {title && displayBreadcrumbs.length === 0 && (
               <div className="flex items-center gap-2">
-                <span className="text-sm font-medium truncate max-w-[200px]">
+                <span className="max-w-[200px] truncate text-sm font-medium">
                   {title}
                 </span>
                 {status && (
-                  <AndamioBadge variant={statusVariant} className="text-[10px] h-5">
+                  <AndamioBadge
+                    variant={statusVariant}
+                    className="h-5 text-[10px]"
+                  >
                     {status}
                   </AndamioBadge>
                 )}
@@ -88,13 +91,16 @@ export function StudioHeader({
           </div>
 
           {/* Mode marker + way back to the learner shell */}
-          <div className="flex items-center gap-2 flex-shrink-0">
-            <AndamioBadge variant="secondary" className="text-[10px] h-5 hidden sm:inline-flex">
+          <div className="flex flex-shrink-0 items-center gap-2">
+            <AndamioBadge
+              variant="secondary"
+              className="hidden h-5 text-[10px] sm:inline-flex"
+            >
               Operator
             </AndamioBadge>
             <Link
               href="/dashboard"
-              className="text-xs text-muted-foreground hover:text-foreground whitespace-nowrap"
+              className="text-muted-foreground hover:text-foreground text-xs whitespace-nowrap"
             >
               Back to learning
             </Link>
@@ -102,7 +108,7 @@ export function StudioHeader({
 
           {/* Right: Actions */}
           {actions && (
-            <div className="flex items-center gap-2 flex-shrink-0">
+            <div className="flex flex-shrink-0 items-center gap-2">
               {actions}
             </div>
           )}
@@ -171,11 +177,15 @@ function generateBreadcrumbs(pathname: string): BreadcrumbItem[] {
 export interface StudioHeaderContextValue {
   setBreadcrumbs: (breadcrumbs: BreadcrumbItem[]) => void;
   setTitle: (title: string) => void;
-  setStatus: (status: string, variant?: StudioHeaderProps["statusVariant"]) => void;
+  setStatus: (
+    status: string,
+    variant?: StudioHeaderProps["statusVariant"],
+  ) => void;
   setActions: (actions: React.ReactNode) => void;
 }
 
-export const StudioHeaderContext = React.createContext<StudioHeaderContextValue | null>(null);
+export const StudioHeaderContext =
+  React.createContext<StudioHeaderContextValue | null>(null);
 
 export function useStudioHeader() {
   const context = React.useContext(StudioHeaderContext);
