@@ -2,6 +2,8 @@
 
 import React from "react";
 import { useCourseParams } from "~/hooks/use-course-params";
+import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
+import { markLessonRead } from "~/lib/lesson-progress";
 import { AndamioBadge } from "~/components/andamio/andamio-badge";
 import { AndamioCard, AndamioCardContent, AndamioCardDescription, AndamioCardHeader, AndamioCardTitle } from "~/components/andamio/andamio-card";
 import {
@@ -46,6 +48,18 @@ export default function LessonDetailPage() {
 
   // Fetch all SLTs for this module to build prev/next navigation
   const { data: slts } = useSLTs(courseId, moduleCode);
+
+  // Opening a lesson is what "read" means here. Progress is per device: there is
+  // no server-side read record, only commitments (which are about assignments).
+  const { user } = useAndamioAuth();
+  const alias = user?.accessTokenAlias ?? null;
+  React.useEffect(() => {
+    if (!alias || !moduleIndexParam) return;
+    const index = Number(moduleIndexParam);
+    if (Number.isFinite(index)) {
+      markLessonRead(alias, courseId, moduleCode, index);
+    }
+  }, [alias, courseId, moduleCode, moduleIndexParam]);
 
   // Build navigation list: SLTs that have lessons, sorted by index
   const lessonsWithNav: LessonNavItem[] = React.useMemo(() => {
