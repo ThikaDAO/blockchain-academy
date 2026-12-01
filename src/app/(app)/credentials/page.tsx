@@ -128,7 +128,7 @@ export default function CredentialsPage() {
       <div className="border-border flex gap-1 border-b">
         {(
           [
-            ["assets", `Assets (${wallet.tokens.length})`],
+            ["assets", `Coins (${wallet.tokens.length})`],
             ["single", `NFTs (${wallet.singleCopies.length})`],
             ["credentials", `Credentials (${completedCourses.length})`],
           ] as const
@@ -151,8 +151,8 @@ export default function CredentialsPage() {
         <div className="divide-border divide-y">
           {wallet.tokens.length === 0 ? (
             <WalletAssetEmpty
-              title="No tokens"
-              description="Tokens and project assets you hold in this wallet will appear here."
+              title="No coins"
+              description="Fungible tokens you hold in this wallet appear here."
               href="/course"
               cta="Browse courses"
             />
