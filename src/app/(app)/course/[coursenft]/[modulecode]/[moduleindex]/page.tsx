@@ -4,7 +4,8 @@ import React from "react";
 import { useCourseParams } from "~/hooks/use-course-params";
 import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
 import { markLessonRead } from "~/lib/lesson-progress";
-import { useScrollProgress } from "~/hooks/ui/use-scroll-progress";
+import { useReadingMetrics } from "~/hooks/ui/use-scroll-progress";
+import { ReadingScrubber } from "~/components/lesson/reading-scrubber";
 import { AndamioBadge } from "~/components/andamio/andamio-badge";
 import {
   AndamioCard,
@@ -64,7 +65,7 @@ export default function LessonDetailPage() {
   const { data: slts } = useSLTs(courseId, moduleCode);
 
   const [pageNode, setPageNode] = React.useState<HTMLDivElement | null>(null);
-  const progress = useScrollProgress(pageNode);
+  const { seek, ...metrics } = useReadingMetrics(pageNode);
 
   // Opening a lesson is what "read" means here. Progress is per device: there is
   // no server-side read record, only commitments (which are about assignments).
@@ -151,23 +152,6 @@ export default function LessonDetailPage() {
 
   return (
     <div ref={setPageNode} className="w-full">
-      {/* Scroll progress: one band, no box, no label. It measures the reading,
-          not the lesson list, so "lesson 1 of 1" no longer shows a full bar
-          before anything has been read. */}
-      <div
-        className="bg-muted sticky top-0 z-20 h-[3px] w-full"
-        role="progressbar"
-        aria-label="Reading progress"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(progress * 100)}
-      >
-        <div
-          className="bg-foreground h-full transition-[width] duration-75"
-          style={{ width: `${Math.round(progress * 100)}%` }}
-        />
-      </div>
-
       <div className="mx-auto w-full max-w-[46rem] space-y-6 pt-6">
         {/* Breadcrumb Navigation */}
         {course && courseModule && (
@@ -245,6 +229,7 @@ export default function LessonDetailPage() {
           courseId={courseId}
           moduleCode={moduleCode}
         />
+        <ReadingScrubber metrics={metrics} onSeek={seek} />
       </div>
     </div>
   );
