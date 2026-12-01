@@ -107,7 +107,6 @@ export function SidebarHeader({
           width={120}
           height={28}
           priority
-          className="h-7 w-auto"
         />
       </Link>
     </div>

@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter, useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import { AndamioImage } from "~/components/andamio/andamio-image";
 import { useStudioHeader } from "~/components/layout/studio-header";
 import { RequireCourseAccess } from "~/components/auth/require-course-access";
 import { StudioFormSection } from "~/components/studio/studio-editor-pane";
@@ -122,7 +122,7 @@ function ImagePreview({ url, alt }: { url: string; alt: string }) {
 
   return (
     <div className="relative h-24 overflow-hidden rounded-lg border bg-muted/30">
-      <Image
+      <AndamioImage
         src={url}
         alt={alt}
         fill

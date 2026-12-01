@@ -1,65 +1,16 @@
 import Image, { type ImageProps } from "next/image";
 
-/**
- * Allowed origins for next/image optimization.
- * Must stay in sync with images.remotePatterns in next.config.js.
- *
- * Each entry is { protocol, hostname } matching the config exactly:
- * - protocol: "https" or "http"
- * - hostname: exact hostname or single-label wildcard (*.example.com)
- *   Next.js * matches exactly one label, so *.andamio.io matches
- *   sub.andamio.io but not sub.sub.andamio.io.
- */
-const ALLOWED_ORIGINS: { protocol: string; hostname: string }[] = [
-  { protocol: "https", hostname: "*.andamio.io" },
-  { protocol: "https", hostname: "andamio.io" },
-  { protocol: "https", hostname: "storage.googleapis.com" },
-  { protocol: "https", hostname: "drive.google.com" },
-  { protocol: "https", hostname: "cdn.discordapp.com" },
-  { protocol: "https", hostname: "raw.githubusercontent.com" },
-  { protocol: "https", hostname: "gimbalabs.com" },
-  { protocol: "https", hostname: "meshjs.dev" },
-  { protocol: "https", hostname: "img.freepik.com" },
-  { protocol: "https", hostname: "i.imgur.com" },
-  { protocol: "https", hostname: "cdn.corenexis.com" },
-  { protocol: "https", hostname: "*.ftcdn.net" },
-  // Development only — matches next.config.js which only adds this in dev
-  ...(process.env.NODE_ENV === "development"
-    ? [{ protocol: "http", hostname: "localhost" }]
-    : []),
-];
-
-function isAllowedOrigin(src: string): boolean {
-  let parsed: URL;
-  try {
-    parsed = new URL(src);
-  } catch {
-    // Relative path — Next.js Image handles these fine
-    return true;
-  }
-
-  const { protocol, hostname } = parsed;
-  // URL.protocol includes the trailing colon (e.g. "https:")
-  const proto = protocol.replace(/:$/, "");
-
-  return ALLOWED_ORIGINS.some(({ protocol: allowedProto, hostname: pattern }) => {
-    if (proto !== allowedProto) return false;
-    if (pattern.startsWith("*.")) {
-      // Single-label wildcard: *.example.com matches sub.example.com
-      // but NOT example.com or sub.sub.example.com
-      const base = pattern.slice(2);
-      return hostname.endsWith(`.${base}`) && hostname.split(".").length === base.split(".").length + 1;
-    }
-    return hostname === pattern;
-  });
-}
+import { shouldOptimiseImage } from "~/lib/image-host";
 
 /**
  * Drop-in replacement for `next/image`.
  *
- * - Uses `next/image` (with optimization) for origins in ALLOWED_ORIGINS.
- * - Falls back to a plain `<img>` for all other URLs so the app never
- *   throws "hostname not configured" errors on user-submitted content.
+ * - Uses `next/image` (with optimization) when `shouldOptimiseImage` allows it.
+ * - Falls back to a plain `<img>` for every other URL so the app never throws
+ *   "hostname not configured" errors on user-submitted content.
+ *
+ * The allowlist lives in `~/config/image-hosts.json`, shared with
+ * `next.config.js`, so the optimizer config and this check cannot drift.
  *
  * Usage is identical to `next/image`:
  *   <AndamioImage src={url} alt="..." fill className="object-cover" />
@@ -69,10 +20,16 @@ export function AndamioImage({
   alt,
   className,
   onError,
+  fill,
+  priority,
+  width,
+  height,
+  onClick,
+  title,
   ...props
 }: ImageProps) {
   const srcString = typeof src === "string" ? src : "";
-  const useOptimized = !srcString || isAllowedOrigin(srcString);
+  const useOptimized = !srcString || shouldOptimiseImage(srcString);
 
   if (useOptimized) {
     return (
@@ -81,15 +38,21 @@ export function AndamioImage({
         alt={alt}
         className={className}
         onError={onError}
+        fill={fill}
+        priority={priority}
+        width={width}
+        height={height}
+        onClick={onClick}
+        title={title}
         {...props}
       />
     );
   }
 
-  // Plain <img> for untrusted/unknown origins — bypasses Next.js proxy.
-  // Translate the `fill` prop to equivalent inline styles.
-  const isFill = "fill" in props && props.fill;
-  const imgStyle = isFill
+  // Plain <img> for untrusted/unknown origins, bypassing the Next.js proxy.
+  // Only carry over props that are valid on an <img>: the rest (sizes, quality,
+  // loader, placeholder) are Next-specific and would warn in the DOM.
+  const imgStyle = fill
     ? { position: "absolute" as const, inset: 0, width: "100%", height: "100%" }
     : undefined;
 
@@ -100,6 +63,12 @@ export function AndamioImage({
       alt={alt}
       className={className}
       style={imgStyle}
+      width={fill ? undefined : width}
+      height={fill ? undefined : height}
+      onClick={onClick}
+      title={title}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
       onError={onError}
     />
   );

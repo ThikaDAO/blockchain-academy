@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
-import Image from "next/image";
+import { AndamioImage } from "./andamio-image";
 import { AndamioInput } from "./andamio-input";
 import { AndamioLabel } from "./andamio-label";
 import { ImagePlaceholderIcon, UploadIcon, LoadingIcon, CloseIcon } from "~/components/icons";
@@ -205,7 +205,7 @@ export function AndamioImageUrlField({
             aria-label="Replace cover image"
             {...dropzoneInteractionProps}
           >
-            <Image
+            <AndamioImage
               src={value}
               alt={alt}
               fill
