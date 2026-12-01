@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { env } from "~/env";
+import { shouldCacheRead, TtlCache } from "~/lib/gateway-cache";
 
 /**
  * Unified Andamio Gateway API Proxy
@@ -14,7 +15,7 @@ import { env } from "~/env";
  * - CORS-free access to the gateway API
  * - App-level billing (usage billed to app developer, not end users)
  * - Centralized API key management
- * - Upstream gateway handles caching
+ * - Read cache in front of the gateway (see CACHE_TTL_MS below)
  *
  * Two-Layer Authentication Model:
  * 1. App Authentication (X-API-Key) - Always required for all v2 endpoints
@@ -35,10 +36,40 @@ import { env } from "~/env";
  * @see .claude/skills/audit-api-coverage/unified-api-endpoints.md
  */
 
+/** Raised so a failed upstream call can never be stored in the cache. */
+class GatewayHttpError extends Error {
+  constructor(
+    readonly status: number,
+    readonly details: string,
+  ) {
+    super(`Gateway API error: ${status}`);
+    this.name = "GatewayHttpError";
+  }
+}
+
+/**
+ * Read cache in front of the gateway.
+ *
+ * The catalogue barely changes between edits, and one module page view fans out
+ * to several reads. Without this, reloading a page ten times while fixing a
+ * layout costs ten times the quota; the free tier is 500 requests a day.
+ *
+ * Deliberate limits:
+ * - **GET only, and only without an Authorization header.** A response shaped by
+ *   a user's JWT must never be served to a different user, so user-specific
+ *   reads pass straight through.
+ * - **Failures are never stored.** A 429 has to be able to succeed later in the
+ *   day without a restart.
+ * - **Bypassable per request** with `x-gateway-cache: no-store`, for when an
+ *   operator has just changed something and needs to see it.
+ */
+const CACHE_TTL_MS = Number(process.env.GATEWAY_CACHE_TTL_MS ?? 120_000);
+const readCache = new TtlCache<unknown>(CACHE_TTL_MS, 300);
+
 async function proxyRequest(
   request: NextRequest,
   params: Promise<{ path: string[] }>,
-  method: "GET" | "POST"
+  method: "GET" | "POST",
 ) {
   const isDev = process.env.NODE_ENV === "development";
 
@@ -51,12 +82,14 @@ async function proxyRequest(
     const gatewayUrl = `${env.NEXT_PUBLIC_ANDAMIO_GATEWAY_URL}/${fullPath}`;
 
     if (isDev) {
-      console.log(`[Gateway Proxy] Forwarding ${method} request to: ${gatewayUrl}`);
+      console.log(
+        `[Gateway Proxy] Forwarding ${method} request to: ${gatewayUrl}`,
+      );
     }
 
     const headers: Record<string, string> = {
       "Content-Type": "application/json;charset=utf-8",
-      "Accept": "application/json;charset=utf-8",
+      Accept: "application/json;charset=utf-8",
       // App-level authentication - always required
       "X-API-Key": env.ANDAMIO_API_KEY,
     };
@@ -80,47 +113,68 @@ async function proxyRequest(
       fetchOptions.body = bodyText;
     }
 
-    const response = await fetch(gatewayUrl, fetchOptions);
+    const load = async (): Promise<unknown> => {
+      const response = await fetch(gatewayUrl, fetchOptions);
+      if (!response.ok) {
+        const errorBody = await response.text();
+        throw new GatewayHttpError(response.status, errorBody);
+      }
+      return (await response.json()) as unknown;
+    };
 
-    if (!response.ok) {
-      const errorBody = await response.text();
-      console.error(`[Gateway Proxy] Error response:`, {
-        status: response.status,
-        statusText: response.statusText,
-        body: errorBody,
-      });
-      return NextResponse.json(
-        { error: `Gateway API error: ${response.status} ${response.statusText}`, details: errorBody },
-        { status: response.status }
-      );
-    }
+    // Only anonymous reads are shared: a response shaped by someone's JWT stays
+    // theirs.
+    const bypassCache = request.headers.get("x-gateway-cache") === "no-store";
+    const cacheable = shouldCacheRead({
+      method,
+      hasAuthorization: Boolean(authHeader),
+      bypass: bypassCache,
+    });
 
-    const data: unknown = await response.json();
+    const data = cacheable
+      ? await readCache.getOrLoad(fullPath, load)
+      : await load();
 
     if (isDev) {
       console.log(`[Gateway Proxy] Success response from ${gatewayPath}`);
     }
 
-    return NextResponse.json(data);
+    return NextResponse.json(data, {
+      headers: { "x-gateway-cache": cacheable ? "ttl" : "bypass" },
+    });
   } catch (error) {
+    if (error instanceof GatewayHttpError) {
+      console.error(`[Gateway Proxy] Error response:`, {
+        status: error.status,
+        body: error.details,
+      });
+      return NextResponse.json(
+        { error: `Gateway API error: ${error.status}`, details: error.details },
+        { status: error.status },
+      );
+    }
+
     console.error("[Gateway Proxy] Error:", error);
     return NextResponse.json(
-      { error: "Failed to fetch from Gateway", details: error instanceof Error ? error.message : "Unknown error" },
-      { status: 500 }
+      {
+        error: "Failed to fetch from Gateway",
+        details: error instanceof Error ? error.message : "Unknown error",
+      },
+      { status: 500 },
     );
   }
 }
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ path: string[] }> }
+  { params }: { params: Promise<{ path: string[] }> },
 ) {
   return proxyRequest(request, params, "GET");
 }
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: Promise<{ path: string[] }> }
+  { params }: { params: Promise<{ path: string[] }> },
 ) {
   return proxyRequest(request, params, "POST");
 }
