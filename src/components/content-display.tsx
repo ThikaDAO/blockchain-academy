@@ -75,6 +75,9 @@ export function ContentDisplay({
         showBorder && "border rounded-lg",
         "p-4",
         bgClass,
+        // Read-only content is a reading surface: serif, 18px/1.65 phone,
+        // 20px/1.7 desktop, 66-72 characters per line. See docs/DESIGN.md.
+        "prose-content",
         className,
       )}
     >
