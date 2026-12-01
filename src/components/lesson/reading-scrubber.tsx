@@ -12,11 +12,13 @@ export interface ReadingScrubberProps {
 }
 
 /**
- * Kindle's bottom bar: where you are, how much is left, and a way to move.
+ * Kindle's bar, minus the part we cannot honestly copy.
  *
- * A lesson is continuous text, so the unit is a screenful rather than a page:
- * "Screen 2 of 5 · 38%". The track doubles as a scrubber, because a progress bar
- * that cannot be dragged is decoration.
+ * Kindle can say "Location 157 of 583" because pages in a book are real. A lesson
+ * here is one continuous scroll: counting screenfuls produced a number the reader
+ * could never act on ("screen 2 of 3" with nowhere to go), and it disagreed with
+ * the bar it sat next to. Percent is the honest unit, and the track doubles as a
+ * scrubber, because a progress bar you cannot move is decoration.
  *
  * The track is a div rather than <input type="range">: a native range needs
  * appearance-none plus vendor pseudo-elements to look like a hairline, and the
@@ -24,7 +26,9 @@ export interface ReadingScrubberProps {
  * arrow keys are enough for a position indicator.
  */
 export function ReadingScrubber({ metrics, onSeek }: ReadingScrubberProps) {
-  const percent = Math.round(metrics.progress * 100);
+  // Floor rather than round: 99.5% is not 100%, and the number must not
+  // claim a page you have not finished.
+  const percent = Math.floor(metrics.progress * 100);
   const trackRef = React.useRef<HTMLDivElement>(null);
 
   const seekFromPointer = (clientX: number) => {
@@ -46,7 +50,7 @@ export function ReadingScrubber({ metrics, onSeek }: ReadingScrubberProps) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent}
-          aria-valuetext={`${percent}% through the lesson`}
+          aria-valuetext={`${percent}% of the lesson read`}
           onClick={(event) => seekFromPointer(event.clientX)}
           onKeyDown={(event) => {
             if (event.key === "ArrowRight") {
@@ -70,7 +74,7 @@ export function ReadingScrubber({ metrics, onSeek }: ReadingScrubberProps) {
           variant="small"
           className="text-muted-foreground shrink-0 font-mono text-[11px] tabular-nums"
         >
-          Screen {metrics.screen} of {metrics.screens} · {percent}%
+          {percent}% read
         </AndamioText>
       </div>
     </div>

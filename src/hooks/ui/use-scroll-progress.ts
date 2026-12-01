@@ -2,10 +2,7 @@
 
 import React from "react";
 
-import {
-  computeScreenPosition,
-  computeScrollProgress,
-} from "~/lib/scroll-progress";
+import { computeScrollProgress } from "~/lib/scroll-progress";
 
 /** Walk up until an ancestor actually scrolls. */
 function findScrollParent(node: HTMLElement | null): HTMLElement {
@@ -21,9 +18,6 @@ function findScrollParent(node: HTMLElement | null): HTMLElement {
 export interface ReadingMetrics {
   /** 0 at the top, 1 at the bottom. */
   progress: number;
-  /** Which screenful the reader is on, Kindle-style. */
-  screen: number;
-  screens: number;
 }
 
 /**
@@ -40,11 +34,7 @@ export interface ReadingMetrics {
 export function useReadingMetrics(
   node: HTMLElement | null,
 ): ReadingMetrics & { seek: (fraction: number) => void } {
-  const [metrics, setMetrics] = React.useState<ReadingMetrics>({
-    progress: 0,
-    screen: 1,
-    screens: 1,
-  });
+  const [metrics, setMetrics] = React.useState<ReadingMetrics>({ progress: 0 });
   const scrollerRef = React.useRef<HTMLElement | null>(null);
 
   React.useEffect(() => {
@@ -59,7 +49,6 @@ export function useReadingMetrics(
       const { scrollTop, scrollHeight, clientHeight } = scroller;
       setMetrics({
         progress: computeScrollProgress(scrollTop, scrollHeight, clientHeight),
-        ...computeScreenPosition(scrollTop, scrollHeight, clientHeight),
       });
     };
 
