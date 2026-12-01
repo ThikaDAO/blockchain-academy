@@ -10,7 +10,7 @@ import {
 import { CourseIcon, SuccessIcon, PendingIcon, InfoIcon } from "~/components/icons";
 import { useActiveCourses, useStudentCourses } from "~/hooks/api";
 import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
-import { CourseCard } from "~/components/courses/course-card";
+import { CourseRow } from "~/components/courses/course-row";
 import { AndamioBadge } from "~/components/andamio/andamio-badge";
 
 /**
@@ -121,10 +121,10 @@ export default function CoursePage() {
         )}
       </div>
 
-      {/* Course cards grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Catalogue list: rows, not cards. See issue #7 and docs/DESIGN.md. */}
+      <div className="rounded-lg border border-border px-3 sm:px-4">
         {courses.map((course) => (
-          <CourseCard
+          <CourseRow
             key={course.courseId}
             course={course}
             enrollmentStatus={enrollmentMap.get(course.courseId)}

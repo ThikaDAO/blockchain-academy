@@ -9,6 +9,7 @@ import {
   AndamioEmptyState,
 } from "~/components/andamio";
 import { CourseIcon, SLTIcon } from "~/components/icons";
+import { AndamioBadge } from "~/components/andamio/andamio-badge";
 import { AndamioText } from "~/components/andamio/andamio-text";
 import { AndamioHeading } from "~/components/andamio/andamio-heading";
 import { useAndamioAuth } from "~/hooks/auth/use-andamio-auth";
@@ -147,29 +148,28 @@ function CourseDetailContent() {
         currentPage="course"
       />
 
-      {/* Course Header */}
+      {/* Course Header: title, meta chips, description at reading measure */}
       <div>
-        <div className="flex flex-col xs:flex-row xs:items-center gap-2 xs:gap-3 mb-2">
-          <AndamioHeading level={1} size="2xl">{courseTitle}</AndamioHeading>
+        <div className="flex flex-col xs:flex-row xs:items-center gap-2 xs:gap-3 mb-3">
+          <AndamioHeading level={1} size="2xl" className="font-serif">{courseTitle}</AndamioHeading>
           <OnChainSltsBadge courseId={courseId} />
         </div>
-        {courseDescription && (
-          <AndamioText variant="lead">{courseDescription}</AndamioText>
-        )}
-        <div className="flex flex-wrap gap-3 sm:gap-4 mt-4">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <CourseIcon className="h-4 w-4 shrink-0" />
-            <span>{resolvedModules.length} {resolvedModules.length === 1 ? "Module" : "Modules"}</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <SLTIcon className="h-4 w-4 shrink-0" />
-            <span>{totalSlts} Learning {totalSlts === 1 ? "Target" : "Targets"}</span>
-          </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <AndamioBadge variant="secondary" className="gap-1.5 text-xs font-normal">
+            <CourseIcon className="h-3.5 w-3.5" />
+            {resolvedModules.length} {resolvedModules.length === 1 ? "module" : "modules"}
+          </AndamioBadge>
+          <AndamioBadge variant="secondary" className="gap-1.5 text-xs font-normal">
+            <SLTIcon className="h-3.5 w-3.5" />
+            {totalSlts} learning {totalSlts === 1 ? "target" : "targets"}
+          </AndamioBadge>
         </div>
+        {courseDescription && (
+          <div className="prose-content mt-5">
+            <p>{courseDescription}</p>
+          </div>
+        )}
       </div>
-
-      {/* Progress — only renders for enrolled/completed users */}
-      <UserCourseStatus courseId={courseId} />
 
       {/* Course Outline + Course Team — 2-column layout on desktop */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 lg:gap-8">
@@ -224,8 +224,9 @@ function CourseDetailContent() {
           </div>
         </div>
 
-        {/* Sidebar column: Course Team (sticky on desktop) */}
-        <div className="lg:sticky lg:top-4 lg:self-start lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
+        {/* Rail: the one primary action and progress, then who teaches it */}
+        <div className="space-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto">
+          <UserCourseStatus courseId={courseId} />
           <CourseTeachersCard courseId={courseId} />
         </div>
       </div>
