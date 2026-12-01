@@ -171,8 +171,10 @@ function CourseDetailContent() {
         )}
       </div>
 
-      {/* Course Outline + Course Team — 2-column layout on desktop */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 lg:gap-8">
+      {/* Course Outline + Course Team — 2-column layout on desktop.
+          The rail is 320px so the transaction card, hash and CTA fit without
+          overflowing; it was 280px and clipped them. */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_360px]">
         {/* Main column: Course Outline */}
         <div className="space-y-6">
           <div>

@@ -88,11 +88,11 @@ export function TransactionStatus({
       <div className="rounded-sm border border-primary/30 bg-primary/5 p-4" role="status" aria-live="polite">
         <div className="flex items-start gap-3">
           <VerifiedIcon className="h-5 w-5 text-primary shrink-0" />
-          <div className="flex-1 space-y-2">
+          <div className="min-w-0 flex-1 space-y-2">
             <AndamioText variant="small" className="font-medium text-foreground">{text.success}</AndamioText>
             {result.txHash && (
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <code className="font-mono">{result.txHash.slice(0, 16)}...{result.txHash.slice(-8)}</code>
+              <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <code className="min-w-0 break-all font-mono">{result.txHash.slice(0, 16)}...{result.txHash.slice(-8)}</code>
                 {result.blockchainExplorerUrl && (
                   <a
                     href={result.blockchainExplorerUrl}

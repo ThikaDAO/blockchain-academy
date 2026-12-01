@@ -68,8 +68,8 @@ export function CourseModuleCard({
   return (
     <AndamioCard className="overflow-hidden">
       <Link href={linkPath}>
-        <AndamioCardHeader className="cursor-pointer hover:bg-muted/50 transition-colors">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <AndamioCardHeader className="min-w-0 cursor-pointer transition-colors hover:bg-muted/50">
+          <div className="flex min-w-0 flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
               <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold text-xs sm:text-sm">
                 {displayCode}
@@ -85,11 +85,13 @@ export function CourseModuleCard({
                 </AndamioCardTitle>
               </div>
             </div>
-            <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+            {/* No shrink-0 here: in a narrow column the row must be allowed to
+                wrap rather than force the card wider than its container. */}
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 sm:justify-end sm:gap-3">
               {commitmentStatus ? (
                 <AssignmentStatusBadge status={commitmentStatus} />
               ) : (
-                <AndamioButton size="sm" rightIcon={<NextIcon className="h-3.5 w-3.5" />}>
+                <AndamioButton size="sm" rightIcon={<NextIcon className="h-3.5 w-3.5" />} className="shrink-0">
                   Earn Credential
                 </AndamioButton>
               )}
