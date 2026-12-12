@@ -142,3 +142,39 @@ This repo includes [Agent Skills](https://agentskills.io) — portable instructi
 | `/task-lifecycle` | The commit → submit → review → assess flow and how to adapt it |
 
 Skills are in `.skills/*/SKILL.md`. See the [Agent Skills spec](https://agentskills.io/specification) for the format.
+
+<!-- gortex:communities:start -->
+## Community Skills
+
+| Area | Description | Explore |
+|------|-------------|---------|
+| Components Courses 28 Dirs | 675 symbols | `analyze(operation:"communities", id:"community-2")` |
+| Components Ui 22 Dirs | 433 symbols | `analyze(operation:"communities", id:"community-252")` |
+| Wizard Steps 14 Dirs | 389 symbols | `analyze(operation:"communities", id:"community-82")` |
+| Components Tx 12 Dirs | 378 symbols | `analyze(operation:"communities", id:"community-250")` |
+| Api Course 20 Dirs | 351 symbols | `analyze(operation:"communities", id:"community-143")` |
+| Client Server 8 Dirs | 282 symbols | `analyze(operation:"communities", id:"community-14")` |
+| Components Auth 9 Dirs | 224 symbols | `analyze(operation:"communities", id:"community-196")` |
+| Api Project 23 Dirs | 172 symbols | `analyze(operation:"communities", id:"community-3")` |
+| Data 11 Dirs | 170 symbols | `analyze(operation:"communities", id:"community-83")` |
+| Components Tx 8 Dirs | 160 symbols | `analyze(operation:"communities", id:"community-199")` |
+| Components Learner 13 Dirs | 147 symbols | `analyze(operation:"communities", id:"community-7")` |
+| Components Tx 16 Dirs | 142 symbols | `analyze(operation:"communities", id:"community-249")` |
+| Api Project 9 Dirs | 118 symbols | `analyze(operation:"communities", id:"community-20")` |
+| Data 7 Dirs | 117 symbols | `analyze(operation:"communities", id:"community-9")` |
+| 8 Dirs | 94 symbols | `analyze(operation:"communities", id:"community-10")` |
+| Data Module Draft Store Checkisdirty | 85 symbols | `analyze(operation:"communities", id:"community-86")` |
+| Src Lib 5 Dirs | 82 symbols | `analyze(operation:"communities", id:"community-163")` |
+| Components Learner 7 Dirs | 81 symbols | `analyze(operation:"communities", id:"community-227")` |
+| Components Dashboard 4 Dirs | 78 symbols | `analyze(operation:"communities", id:"community-202")` |
+| Api Course 3 Dirs Modulewizard | 65 symbols | `analyze(operation:"communities", id:"community-160")` |
+
+<!-- gortex:communities:end -->
+
+## Using Gortex
+- Use relations/search for callers and structure.
+- Use text search to list every endpoint; exclude docs/.
+- Gather all evidence before explore(localize).
+- For a new question after answer_ready, call explore with options.new_user_task=true.
+- Avoid broad analyze calls unless asked.
+- Confirm zero-caller or dead-code results with a text search.

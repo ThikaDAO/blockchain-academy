@@ -231,5 +231,118 @@ Expected deliverable size: **~1,000–1,400 LOC Go production code** (vs 638 LOC
 
 ## 6. Testing strategy
 
-1. **Characterization/contract tests first (Go):** `httptest` fake upstreams asserting (§3): upstream URL+query construction, `X-API-Key` injection, `Authorization` passthrough/absence, body byte-preservation (POST `{}` dashboard, no-body GET, empty-body POST), success passthrough, error-envelope + flat-detail + plain-text translation, network-failure 500 shape, Koios cache header + network base selection, SSE chunk flushing + client-disconnect cancellation + 15s→504 `fallback:"polling"`, feedback matrix (503-unconfigured → 401 → 429 → 400 caps → 200; escape/UA/r
-...[truncated 6329 chars]
+1. **Characterization/contract tests first (Go):** `httptest` fake upstreams asserting (§3): upstream URL+query construction, `X-API-Key` injection, `Authorization` passthrough/absence, body byte-preservation (POST `{}` dashboard, no-body GET, empty-body POST), success passthrough, error-envelope + flat-detail + plain-text translation, network-failure 500 shape, Koios cache header + network base selection, SSE chunk flushing + client-disconnect cancellation + 15s→504 `fallback:"polling"`, feedback matrix (503-unconfigured → 401 → 429 → 400 caps → 200; escape/UA/rate-limit helpers — `@`→`﹫`, `#`→`﹟` escaping and UA summarisation per §3.5).
+2. **Feedback unit tests (§3.5):** ordering matrix against fake gateway/GitHub (`httptest`): 503-unconfigured checked **before** auth, 401 missing/non-Bearer, gateway auth-check non-2xx → 401, alias default `"unknown"`; malformed JSON → 400; boundary caps (`title` 100/101, `happened`/`expected` 2000/2001, empty-after-trim → 400, `path` truncated at 200); rate limit 3/alias/10min including window reset (inject a clock); GitHub non-2xx → 500 shape; success → 200 `{"ok":true}`; table tests for escape/UA helpers.
+3. **Golden-fixture replay (Phase 0, row 0.2):** fixtures captured from the current Next proxies become `testdata/` contract inputs. Assert status, body shape and key headers; compare **parsed JSON / exact `details` string** (§3.2), not whitespace — §3.1 permits byte-streaming success bodies where Next re-serialised. Cover empty-body POST, malformed body, upstream 401/404/5xx, plain-text upstream error, and network failure.
+4. **SSE tests (§3.3):** first chunk flushes before upstream closes (`FlushInterval: -1`), exact response headers, client disconnect cancels the upstream request, header timeout (shortened in tests via an injected transport — do not wait a real 15s) → `504` + `fallback:"polling"`, other connect errors → 502, upstream non-2xx and missing body → 502. Localhost-green is necessary, not sufficient: the staging soak through the real ingress is the Phase 3 exit (§5, row 3.2).
+5. **Config/health/version tests (§3.6):** fail-fast on missing `ANDAMIO_API_KEY`, invalid `ANDAMIO_GATEWAY_URL`, and `CARDANO_NETWORK` outside `{mainnet,preprod,preview}`; GitHub pair both-or-none warning; `/api/health` payload parity (`"service":"andamio-frontend"`); `/api/version` `build_id = version+commit`.
+6. **Frontend regression gate:** the existing 19 client test files (TX watcher, SSE parser, polling/indexer fallback, status normalisation, recovery — §1.1) run unchanged in CI; they are the only coverage of `confirmed` ≠ terminal / `updated` semantics (§1.4). The manual wallet pass (Phase 2 exit, row 3.2) remains required: CIP-30 login, browse courses/projects, ≥1 TX per family, feedback submit, developer pages.
+7. **CI gates:** `go vet ./...`, `go test ./...` (race detector on for the feedback limiter), `golangci-lint` (row 3.1). Judge by contract-matrix coverage (§8.1–8.3 routes exercised), not a coverage percentage — server-route coverage today is zero (§1.1).
+
+---
+
+## 7. Risks, decisions & open questions
+
+### 7.1 Decisions required (Phase 0, unless stated)
+
+| Decision | Options | Default / recommendation |
+|---|---|---|
+| `/api/upload` (§1.3.1) | Implement in Go (auth check, `image-validation.ts` type/size policy, GCS/S3 storage) vs explicitly disable/remove the hook in the editor | Decide explicitly — do **not** silently keep today's 404 as "parity". Blocks Phase 2 scope (rows 2.4a/2.4b). |
+| Open gateway proxy (§1.3.5) | Parity: forward any `[...path]` with the app API key vs hardening: allowlist the `/api/v2/*` prefix | Parity for Phases 1–3. Allowlisting is a behaviour change requiring sign-off and a contract-test update (§6). |
+| `/api/koios/*` (§1.3.4) | Port anyway vs delete (zero callers found today) | Port (cheap, §3.4); revisit deletion in Phase 3 only with confirmation. |
+| JSON-proxy timeouts (§3.6) | Go `ResponseHeaderTimeout` 30–60s vs today's effective ~300s (undici) | Any shortening is a behaviour change: call it out and watch slow-gateway behaviour (incl. the client's 15s TX-register timeout) in staging. |
+| Request-body size limit (§3.1) | None beyond server defaults (parity; module-draft payloads can be large) vs an explicit `MaxBytesReader` cap | Default: none. Add a cap only by explicit decision. |
+
+### 7.2 Risks & mitigations
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| SSE buffering/timeout at the ingress (§3.3) — **highest risk** | TX confirmation silently degrades to polling or stalls; localhost-green/staging-red is the classic failure (row 3.2) | `FlushInterval: -1`, no overall `WriteTimeout` on the SSE route, disable response buffering at intermediaries, staging soak with polling fallback forced on/off (§6.4, §8.4) |
+| Error-shape drift (§3.2) | Three separate client parsers (§1.4) break if the envelope or stringified-`details` shape changes | Replicate §3.2 exactly; contract tests for envelope, flat-detail, plain-text and network-failure errors (§6.3) |
+| Gateway error-shape / latency surprises surfacing only in staging (row 3.2) | Phase 3.2 becomes the long pole; cutover slips | Phase 0 golden fixtures (§6.3) plus staging verification before cutover; rollback path in §7.3 |
+| "Fixing" feedback ordering quirks (§3.5) | Reordering 503-before-auth or rate-limit-before-validation changes observable behaviour | Port the ordering as specified; any reorder is a separate behaviour-change decision |
+| In-memory feedback rate limiter (§3.5) | 3-per-10min per alias is not enforced across replicas | Same caveat as today; Redis is explicitly out of scope (§5.1) — revisit only for multi-instance. |
+| Secret leakage (§3.6) | `X-API-Key` or user JWTs in logs = credential compromise | Strip any client-sent `X-API-Key`; key from env/secret manager only; never log `Authorization` (§8.4 check) |
+| Open-proxy abuse (§1.3.5) | Anyone able to reach the Go service can spend the app's gateway quota | Parity is the Phase 1–3 default (§7.1); mitigate at the ingress if Go is publicly reachable, allowlist option retained |
+| Duplicate generated-types drift (§1.3.3) | Frontend confusion, esp. if Phase 4 happens | Go is unaffected (no DTOs, §4); fix generation to a single output directory opportunistically in a separate PR |
+
+### 7.3 Cutover & rollback gates
+
+- The Phase exits in §5 are the gates: Phase 1 = `go vet`/`go test` green + curl parity vs Phase 0 fixtures (§6.3); Phase 2 = full staging manual pass (wallet login, browse, one TX per family, feedback, developer pages); Phase 3 = contract suite green in CI (§6), SSE-through-ingress soak, parity sign-off.
+- Cutover routes `/api/*` to Go while the Next frontend **and** the Next routes stay intact until the rollback window closes. Rollback = flip routing back to Next — there is no data migration (Go is stateless, §1.1), and `/api/health` keeps its current payload during the switch (§3.6).
+- Cleanup (deleting Next routes, the tRPC scaffold/`TRPCReactProvider` wrapper, types dedup — row 3.4) happens only after sign-off, in separate PRs, and only once the Phase 4 decision is made.
+- Phase 4 (optional single-artifact hosting) is post-parity only: static export + `embed.FS` + `/api/config`, with routing/`next/image`/font equivalents re-tested (§5, Phase 4). It is not required for backend parity.
+
+---
+
+## 8. Appendices — endpoint inventories & smoke checklist
+
+> §§6 (cont.)–8 completed Dec 2026 (the original §6 tail was lost to a truncated write — see git history). Inventories below were **re-derived from `src/` literals** at completion time; `{param}` marks a path segment interpolated by the caller. The Go backend adds no per-endpoint code for §8.1–8.3 — §3.1 forwards them transparently — these lists exist so contract tests (§6) and the Phase 0 fixture matrix (§5) can be checked for completeness against them.
+
+### 8.1 Gateway suffixes under `GATEWAY_API_BASE` (`/api/gateway/api/v2`, via §3.1 proxy)
+
+- **Course — owner** (`/course/owner/`): `course/create`, `course/delete`, `course/register`, `course/update`, `courses/list`
+- **Course — student** (`/course/student/`): `assignment-commitment/get`, `assignment-commitments/list`, `commitment/submit`, `commitment/update`, `courses/list`, `credentials/list`
+- **Course — teacher** (`/course/teacher/`): `assignment-commitments/list`, `course-module/create`, `course-module/delete`, `course-module/register`, `course-module/update`, `course-module/update-status`, `course-modules/list`, `courses/list`, `modules/list`
+- **Course — user** (`/course/user/`): `assignment/{courseId}/{moduleCode}`, `course/get/{courseId}`, `courses/list`, `introduction/{courseId}/{moduleCode}`, `lesson/{courseId}/{moduleCode}/{sltIndex}`, `modules/{courseId}`, `slts/{courseId}/{moduleCode}`
+- **Project — contributor** (`/project/contributor/`): `commitment/create`, `commitment/get`, `commitment/submit`, `commitments/list`, `projects/list`
+- **Project — manager** (`/project/manager/`): `commitments/list`, `contributors/get-qualified?project_id={projectId}`, `projects/list`, `task/create`, `task/delete`, `task/update`, `tasks/batch-status`, `tasks/list`
+- **Project — owner** (`/project/owner/`): `project/create`, `project/register`, `project/update`, `projects/list`
+- **Project — user** (`/project/user/`): `project/{projectId}`, `projects/list`, `tasks/list`
+- **TX / user** (no prefix): `/tx/pending`, `/tx/register`, `/tx/status/{txHash}`, `/user/access-token-alias`, `/user/dashboard`
+- **Literal fetch** (same proxy, not via the `GATEWAY_API_BASE` template): `GET /user/exists/{alias}` — callers check the `{exists:boolean}` body, not only the status (§1.4)
+- **SSE** (via `/api/gateway-stream/*`, §3.3): `GET /tx/stream/{txHash}`
+
+Count reconciliation: the 52 template-literal suffixes above + `user/exists/{alias}` + `tx/stream/{txHash}` = the **54 distinct suffixes** cited in §1.4 (a count of 53 elsewhere in working notes excludes the SSE stream suffix). Method is forwarded as sent (§3.1 registers GET|POST only); most call sites are POST — including POST-read list/get endpoints (§1.4) — so Go must never normalise method, re-serialise bodies, or drop/alter the query string.
+
+### 8.2 Transaction build endpoints (18, via the same §3.1 proxy)
+
+Source: `TRANSACTION_ENDPOINTS` in `src/client-server/transaction-ui.ts`. Each returns unsigned CBOR; the browser Zod-validates, signs (`signTxReturnFullTx(cbor, partial=true)`), submits, then calls `POST /api/v2/tx/register` (§1.4) — Go must not retry or alter statuses (the client owns the 3× retry on register).
+
+| TransactionType key | Endpoint |
+|---|---|
+| `GLOBAL_GENERAL_ACCESS_TOKEN_MINT` | `/api/v2/tx/global/user/access-token/mint` |
+| `GLOBAL_USER_ACCESS_TOKEN_CLAIM` | `/api/v2/tx/global/user/access-token/claim` |
+| `INSTANCE_COURSE_CREATE` | `/api/v2/tx/instance/owner/course/create` |
+| `INSTANCE_PROJECT_CREATE` | `/api/v2/tx/instance/owner/project/create` |
+| `COURSE_OWNER_TEACHERS_MANAGE` | `/api/v2/tx/course/owner/teachers/manage` |
+| `COURSE_TEACHER_MODULES_MANAGE` | `/api/v2/tx/course/teacher/modules/manage` |
+| `COURSE_TEACHER_ASSIGNMENTS_ASSESS` | `/api/v2/tx/course/teacher/assignments/assess` |
+| `COURSE_STUDENT_ASSIGNMENT_COMMIT` | `/api/v2/tx/course/student/assignment/commit` |
+| `COURSE_STUDENT_ASSIGNMENT_UPDATE` | `/api/v2/tx/course/student/assignment/update` |
+| `COURSE_STUDENT_CREDENTIAL_CLAIM` | `/api/v2/tx/course/student/credential/claim` |
+| `PROJECT_OWNER_MANAGERS_MANAGE` | `/api/v2/tx/project/owner/managers/manage` |
+| `PROJECT_OWNER_BLACKLIST_MANAGE` | `/api/v2/tx/project/owner/contributor-blacklist/manage` |
+| `PROJECT_MANAGER_TASKS_MANAGE` | `/api/v2/tx/project/manager/tasks/manage` |
+| `PROJECT_MANAGER_TASKS_ASSESS` | `/api/v2/tx/project/manager/tasks/assess` |
+| `PROJECT_CONTRIBUTOR_TASK_COMMIT` | `/api/v2/tx/project/contributor/task/commit` |
+| `PROJECT_CONTRIBUTOR_TASK_ACTION` | `/api/v2/tx/project/contributor/task/action` |
+| `PROJECT_CONTRIBUTOR_CREDENTIAL_CLAIM` | `/api/v2/tx/project/contributor/credential/claim` |
+| `PROJECT_USER_TREASURY_ADD_FUNDS` | `/api/v2/tx/project/user/treasury/add-funds` |
+
+Lifecycle endpoints around the builds (also §8.1): `POST /tx/register`, `GET /tx/status/{txHash}` (polling fallback), `GET /tx/stream/{txHash}` (SSE), `GET /tx/pending`.
+
+### 8.3 Auth & developer endpoints (via the same §3.1 proxy)
+
+All under `/api/gateway/api/v2`, called from `src/client-server/andamio-auth.ts` (`API_PROXY` base). Paths listed; methods are whatever the client sends — Go forwards them as sent (§3.1) and needs **no auth-specific code** (§1.4), except the feedback auth-check in §3.5 which reuses `POST /user/dashboard` with `{}`.
+
+- **User (wallet):** `/auth/login/session` → CIP-30 sign nonce → `/auth/login/validate`
+- **Developer (wallet):** `/auth/developer/register/session`, `/auth/developer/register/complete`, `/auth/developer/login/session`, `/auth/developer/login/complete`, `/auth/developer/token/refresh`
+- **Developer API keys / profile** (dev JWT via `devFetch`, transparent refresh on 401): `/apikey/developer/key/request`, `/apikey/developer/key/delete`, `/apikey/developer/profile/get`, `/apikey/developer/usage/get`, `/apikey/developer/account/delete`
+- **Developer email verification:** `/auth/developer/email-status`, `/auth/developer/resend-verification`
+
+### 8.4 Smoke checklist (Phase 3 cutover, staging then prod-preprod)
+
+- [ ] Boot: missing/invalid required env fails fast (§3.6); with valid env, `GET /api/health` returns the parity payload and `GET /api/version` returns `build_id = version+commit`.
+- [ ] Gateway JSON parity: dashboard `POST /user/dashboard` with `{}` empty body; a courses list POST-read; `GET /user/exists/{alias}` (200 `{exists:boolean}`, both true and false); one upstream-error case per §3.2 shape (envelope, plain-text, network failure) compared against the §6.3 fixtures.
+- [ ] Auth flows end-to-end through Go: wallet login (session → CIP-30 sign → validate), developer register/login + token refresh, API-key request/profile/usage (§8.3). Wallet-switch auto-logout still behaves (browser-only, §1.1).
+- [ ] TX flow: build → sign → submit → register for at least one TX per family (§8.2), confirmation arriving via SSE `updated` (not merely `confirmed`, §1.4); reload mid-flight and confirm pending-registration recovery.
+- [ ] SSE through the **real ingress** (not localhost): stream connects and flushes promptly, survives longer than any intermediary idle timeout in play; forced header-timeout returns `504` + `fallback:"polling"` and the UI falls back cleanly; client disconnect cancels the upstream stream.
+- [ ] Feedback: `GET /api/feedback` configured true/false; unauthenticated POST → 401; valid POST creates a GitHub issue labelled `user-feedback` with `@`/`#` escaped and a summarised UA; 4th submission inside 10 minutes for the same alias is rate-limited (429 path, §6.2).
+- [ ] Koios: `GET /api/koios/*` reaches the network-selected base (§3.4) and carries `Cache-Control: public, s-maxage=10, stale-while-revalidate=30` on GET success.
+- [ ] Security/observability: no `X-API-Key` or JWT values in Go logs; a client-sent `X-API-Key` header does not reach the upstream (server key wins, §3.6); structured logs show upstream status + path for proxy 5xx and SSE 504s (row 3.3).
+- [ ] Rollback rehearsed: flip `/api/*` routing back to Next and confirm the app works unchanged (§7.3) before the rollback window is declared closed.
+
+---
+
+*End of plan. Phases 0–3 (§5) are the committed parity scope; Phase 4 remains optional and post-parity.*
